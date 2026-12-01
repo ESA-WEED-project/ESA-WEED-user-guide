@@ -39,6 +39,28 @@ Obtain the ecosystem map for the selected area and record the map year, model ap
 
 > **Important:** To trigger the computation of a map for an area that has not yet been calculated, use the WEED application first.
 
+#### 2.2.1 Country overiew
+
+To get an overview of the computed areas for a model in a country
+Select the country in the panel
+![alt text](country_selection.png)
+
+Choose the conutry overview option
+![alt text](country_overview.png)
+
+Select the model you're interested in
+![alt text](model_selection.png)
+
+You'll get an overview of:
+1. Areas computed for that model
+![alt text](areas_computed_overview.png)
+2. The priority areas to be observed (those shared as a priority by the CU) 
+![alt text](priority_areas_overview.png)
+3. The areas of priority areas not computed yet
+![alt text](priority_areas_computed_overview.png)
+With a legend for each model indicating prioirty areas already computed, areas outside the priority areas computed, and missing priority areas to be computed
+![alt text](priority_areas_computed_overview_legend.png)
+
 _**To be confirmed:** exact steps and observation names for requesting each ecosystem product; how to select the year, model and typology; how to know that computation is complete and the map is available for RDM validation._
 
 ### 2.3 Perform a visual assessment
