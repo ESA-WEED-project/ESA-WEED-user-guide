@@ -1,0 +1,325 @@
+[
+  {
+    "run": "1038",
+    "product": "GET RB",
+    "method": "Onsite",
+    "area": "Polygon",
+    "totals": [
+      28,
+      28,
+      28
+    ],
+    "oa": [
+      93,
+      93,
+      86
+    ],
+    "records": {
+      "Quantitative results": {
+        "new": 14,
+        "skipped": 0
+      },
+      "Findings": {
+        "new": 7,
+        "skipped": 0
+      },
+      "Reference review": {
+        "new": 4,
+        "skipped": 0
+      }
+    },
+    "repeatNew": 0
+  },
+  {
+    "run": "1048",
+    "product": "EUNIS ML",
+    "method": "Onsite",
+    "area": "Tiles",
+    "totals": [
+      87,
+      86,
+      6
+    ],
+    "oa": [
+      75,
+      69,
+      0
+    ],
+    "records": {
+      "Quantitative results": {
+        "new": 22,
+        "skipped": 0
+      },
+      "Findings": {
+        "new": 9,
+        "skipped": 0
+      },
+      "Reference review": {
+        "new": 34,
+        "skipped": 0
+      }
+    },
+    "repeatNew": 0
+  },
+  {
+    "run": "1049",
+    "product": "GET RB",
+    "method": "Offsite",
+    "area": "Polygon",
+    "totals": [
+      2003,
+      2003,
+      2003
+    ],
+    "oa": [
+      48,
+      24,
+      9
+    ],
+    "records": {
+      "Quantitative results": {
+        "new": 48,
+        "skipped": 0
+      },
+      "Findings": {
+        "new": 83,
+        "skipped": 0
+      },
+      "Reference review": {
+        "new": 0,
+        "skipped": 0
+      }
+    },
+    "repeatNew": 0
+  },
+  {
+    "run": "1050",
+    "product": "GET ML",
+    "method": "Onsite",
+    "area": "Polygon",
+    "totals": [
+      28,
+      28,
+      28
+    ],
+    "oa": [
+      93,
+      93,
+      93
+    ],
+    "records": {
+      "Quantitative results": {
+        "new": 11,
+        "skipped": 0
+      },
+      "Findings": {
+        "new": 7,
+        "skipped": 0
+      },
+      "Reference review": {
+        "new": 2,
+        "skipped": 0
+      }
+    },
+    "repeatNew": 0
+  },
+  {
+    "run": "1051",
+    "product": "GET ML",
+    "method": "Offsite",
+    "area": "Polygon",
+    "totals": [
+      2003,
+      1523,
+      1523
+    ],
+    "oa": [
+      48,
+      33,
+      13
+    ],
+    "records": {
+      "Quantitative results": {
+        "new": 29,
+        "skipped": 0
+      },
+      "Findings": {
+        "new": 47,
+        "skipped": 0
+      },
+      "Reference review": {
+        "new": 0,
+        "skipped": 0
+      }
+    },
+    "repeatNew": 0
+  },
+  {
+    "run": "1052",
+    "product": "EUNIS ML",
+    "method": "Offsite",
+    "area": "Tiles",
+    "totals": [
+      397,
+      384,
+      81
+    ],
+    "oa": [
+      11,
+      10,
+      0
+    ],
+    "records": {
+      "Quantitative results": {
+        "new": 45,
+        "skipped": 0
+      },
+      "Findings": {
+        "new": 37,
+        "skipped": 0
+      },
+      "Reference review": {
+        "new": 0,
+        "skipped": 0
+      }
+    },
+    "repeatNew": 0
+  }
+]
+PASS: six real exports, 18 matrix reconstructions, six repeat-plan tests, area association and ambiguity checks, cross-assessment collision and negative metadata/data checks. Google Drive/Sheets integration and triggers are NOT exercised.
+[
+  {
+    "file": "confusion_matrix_1038.xlsx",
+    "run": "1038",
+    "status": "Imported",
+    "detail": "Coordinator run mapping; Example is in row 5. Existing lookup formulas may omit it; new imported rows will use a lookup starting at row 5.",
+    "summary": {
+      "Quantitative results": {
+        "new": 14,
+        "skipped": 0
+      },
+      "Findings": {
+        "new": 7,
+        "skipped": 0
+      },
+      "Reference review": {
+        "new": 4,
+        "skipped": 0
+      }
+    },
+    "method": "Onsite",
+    "area": "Polygon",
+    "validationId": "Philippines_1038"
+  },
+  {
+    "file": "confusion_matrix_1048.xlsx",
+    "run": "1048",
+    "status": "Requires review",
+    "detail": "No approved context match; geometry/tile mapping needed; verified matrix totals 87/86/6",
+    "summary": null,
+    "method": "Onsite",
+    "area": "Tiles",
+    "validationId": ""
+  },
+  {
+    "file": "confusion_matrix_1038.xlsx",
+    "run": "1038",
+    "status": "Imported",
+    "detail": "Coordinator run mapping; Example is in row 5. Existing lookup formulas may omit it; new imported rows will use a lookup starting at row 5.",
+    "summary": {
+      "Quantitative results": {
+        "new": 14,
+        "skipped": 0
+      },
+      "Findings": {
+        "new": 7,
+        "skipped": 0
+      },
+      "Reference review": {
+        "new": 4,
+        "skipped": 0
+      }
+    },
+    "method": "Onsite",
+    "area": "Polygon",
+    "validationId": "Philippines_1038"
+  },
+  {
+    "file": "confusion_matrix_1038.xlsx",
+    "run": "1038",
+    "status": "Imported",
+    "detail": "Coordinator run mapping; Example is in row 5. Existing lookup formulas may omit it; new imported rows will use a lookup starting at row 5.",
+    "summary": {
+      "Quantitative results": {
+        "new": 14,
+        "skipped": 0
+      },
+      "Findings": {
+        "new": 7,
+        "skipped": 0
+      },
+      "Reference review": {
+        "new": 4,
+        "skipped": 0
+      }
+    },
+    "method": "Onsite",
+    "area": "Polygon",
+    "validationId": "Philippines_1038"
+  }
+]
+[
+  {
+    "file": "confusion_matrix_1038.xlsx",
+    "run": "1038",
+    "status": "Imported",
+    "detail": "Coordinator run mapping; Example is in row 5. Existing lookup formulas may omit it; new imported rows will use a lookup starting at row 5.",
+    "summary": {
+      "Quantitative results": {
+        "new": 14,
+        "skipped": 0
+      },
+      "Findings": {
+        "new": 7,
+        "skipped": 0
+      },
+      "Reference review": {
+        "new": 4,
+        "skipped": 0
+      }
+    },
+    "method": "Onsite",
+    "area": "Polygon",
+    "validationId": "Philippines_1038"
+  },
+  {
+    "file": "confusion_matrix_1048.xlsx",
+    "run": "1048",
+    "status": "Requires review",
+    "detail": "No approved context match; geometry/tile mapping needed; verified matrix totals 87/86/6",
+    "summary": null,
+    "method": "Onsite",
+    "area": "Tiles",
+    "validationId": ""
+  },
+  {
+    "file": "confusion_matrix_1038.xlsx",
+    "run": "1038",
+    "status": "Already imported",
+    "detail": "Identical file content for existing run",
+    "summary": null,
+    "method": "Onsite",
+    "area": "Polygon",
+    "validationId": "Philippines_1038"
+  },
+  {
+    "file": "confusion_matrix_1038.xlsx",
+    "run": "1038",
+    "status": "Requires review",
+    "detail": "Run ID already imported with a different file hash; do not overwrite.",
+    "summary": null,
+    "validationId": ""
+  }
+]
+[]
+PASS: mocked folder preview is read-only; commit, unmatched assessment, identical duplicate, conflicting file hash, unchanged-file skip verified.

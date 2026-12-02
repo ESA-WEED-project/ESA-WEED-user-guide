@@ -1,0 +1,5 @@
+*.xlsx
+fixtures*.json
+association.json
+.env
+__pycache__/
