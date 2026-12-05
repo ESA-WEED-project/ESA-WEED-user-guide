@@ -1,0 +1,72 @@
+/** Explicit, checksum-pinned coordinator batch. Existing monitor remains unchanged. */
+const RDM_GUARD_TEST_FOLDER='__WEED_TEST_FOLDER__';
+const RDM_GUARD_TARGETS={TEST:'__WEED_TEST_REGISTER__',PRODUCTION:'__WEED_PRODUCTION_REGISTER__'};
+function rdmGuardAssert(ok,msg){if(!ok)rdmFail('Guarded import: '+msg);}
+function rdmGuardCanonical(value){if(value instanceof Date)return value.toISOString();if(Array.isArray(value))return value.map(rdmGuardCanonical);if(value&&typeof value==='object')return Object.fromEntries(Object.keys(value).sort().map(k=>[k,rdmGuardCanonical(value[k])]));return value;}
+function rdmGuardDigest(value){return Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256,JSON.stringify(rdmGuardCanonical(value)),Utilities.Charset.UTF_8).map(b=>('0'+(b&255).toString(16)).slice(-2)).join('');}
+function rdmGuardState(ss){
+ // Read exact user-entered values, including formulas and numeric date serials,
+ // rather than comparing calculated values that can change after a write.
+ const widths={'Assessment register':20,'Quantitative results':20,'Findings':19,'Reference review':14,'Context inventory':14,'Actions':15},tables={},ranges=[];
+ for(const [name,width] of Object.entries(widths)){const sh=ss.getSheetByName(name);rdmGuardAssert(sh,'missing tab '+name);tables[name]={id:sh.getSheetId(),rows:Array.from({length:sh.getMaxRows()-4},()=>Array(width).fill(null))};ranges.push("'"+name+"'!A5:"+String.fromCharCode(64+width)+sh.getMaxRows());}
+ const data=Sheets.Spreadsheets.get(ss.getId(),{ranges,includeGridData:true,fields:'sheets(properties(sheetId,title),data(startRow,startColumn,rowData(values(userEnteredValue))))'});
+ rdmGuardAssert(data.sheets?.length===Object.keys(tables).length,'incomplete register snapshot');
+ for(const sh of data.sheets){const t=tables[sh.properties.title];rdmGuardAssert(t&&t.id===sh.properties.sheetId&&sh.data?.length===1,'unexpected snapshot tab');const d=sh.data[0];rdmGuardAssert(d.startRow===4&&(!d.startColumn||d.startColumn===0),'unexpected snapshot range');for(const [i,row] of (d.rowData||[]).entries())for(const [j,v] of (row.values||[]).entries())if(i<t.rows.length&&j<t.rows[i].length)t.rows[i][j]=v.userEnteredValue||null;}
+ const log=rdmLogSheet(ss,false);const history=log?(Sheets.Spreadsheets.Values.get(ss.getId(),"'RDM imports'!A2:W",{valueRenderOption:'UNFORMATTED_VALUE',dateTimeRenderOption:'SERIAL_NUMBER'}).values||[]).map(r=>Array.from({length:RDM_LOG_HEADERS.length},(_,i)=>r[i]??'')):[];return {tables,logId:log?log.getSheetId():null,history};
+}
+function rdmGuardExpected(state,requests){
+ const expected=JSON.parse(JSON.stringify(state.tables));const touched=new Set();
+ for(const q of requests){const u=q.updateCells;rdmGuardAssert(u&&u.rows.length===1,'unexpected planner request');const t=Object.values(expected).find(t=>t.id===u.start.sheetId);const row=t?.rows[u.start.rowIndex-4];rdmGuardAssert(row,'unexpected planner target');
+ for(const [j,v] of u.rows[0].values.entries()){const col=u.start.columnIndex+j,key=[u.start.sheetId,u.start.rowIndex,col].join(':');rdmGuardAssert(!touched.has(key),'overlapping planned cells');touched.add(key);row[col]=v.userEnteredValue||null;}}
+ return expected;
+}
+function rdmGuardPrepare(spec,cfg,ss){
+ rdmGuardAssert(spec&&spec.mode===cfg.mode&&spec.registerId===cfg.registerId&&RDM_GUARD_TARGETS[cfg.mode]===cfg.registerId,'wrong target');rdmAssertRegister(cfg,ss);rdmGuardAssert(typeof spec.uploadFolderId==='string'&&spec.uploadFolderId===cfg.folderId,'upload folder differs from explicit local target');
+ rdmGuardAssert(Array.isArray(spec.runIds)&&spec.runIds.length>0&&spec.runIds.length<=5&&new Set(spec.runIds).size===spec.runIds.length&&spec.runIds.every(rdmValidRunId),'select one to five distinct approved runs');
+ const base=rdmRules(cfg),overlay=rdmApprovalLoad(cfg,ss,base,true);rdmGuardAssert(overlay.sha===spec.reviewSha256&&overlay.plan.legacy_rules_sha256===spec.legacyRulesSha256,'approval checksum changed');
+ const rules=spec.runIds.map(id=>overlay.plan.rules.find(r=>r.runId===id));rdmGuardAssert(rules.every(Boolean),'unapproved run');
+ const state=rdmGuardState(ss),reservedRows={},requests=[],rows=[],logRows=[],metadataKeys=new Set();
+ const matches=new Map(rules.map(r=>[r.descriptor.sourceFilename,[]]));const files=DriveApp.getFolderById(cfg.folderId).getFiles();
+ while(files.hasNext()){const f=files.next();if(matches.has(f.getName()))matches.get(f.getName()).push(f);}
+ for(const rule of rules){
+  const d=rule.descriptor,list=matches.get(d.sourceFilename);rdmGuardAssert(list.length===1,'missing or ambiguous exact source filename: '+d.sourceFilename);
+  const file=list[0],id=file.getId(),modified=file.getLastUpdated().toISOString(),hash=rdmHash(file),url='https://drive.google.com/file/d/'+id+'/view';
+  rdmGuardAssert(!cfg.fileIds?.length||cfg.fileIds.includes(id),'source outside configured file selection');rdmGuardAssert(file.getMimeType()==='application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'&&hash===d.sourceSha256,'source type or checksum changed');
+  const prior=state.history.filter(r=>RDM_DONE.includes(r[16])&&rdmText(r[4])===rule.runId);
+  rdmGuardAssert(!state.history.some(r=>RDM_DONE.includes(r[16])&&rdmText(r[3])===hash&&rdmText(r[4])!==rule.runId),'source already used by another run');
+  rdmGuardAssert(prior.every(r=>rdmText(r[3])===hash&&rdmText(r[6])===rule.assessmentId),'conflicting completed run');
+  const identity=rdmExportIdentity(file.getName()),p=rdmParse(rdmSource(url).data,{runId:identity.runId}),assoc=rdmAssociateWithApproval(p,base,overlay,ss,identity,hash,file.getName());
+  rdmGuardAssert(assoc.status==='Matched'&&assoc.approvedRule&&assoc.assessmentId===rule.assessmentId,'source association changed');
+  rdmGuardAssert(rdmHash(file)===hash&&file.getLastUpdated().toISOString()===modified,'source changed while parsing');
+  let validationDate='';if(p.validationDate){const s=p.validationDate.slice(0,10),date=new Date(s+'T00:00:00Z');rdmGuardAssert(/^\d{4}-\d{2}-\d{2}$/.test(s)&&Number.isFinite(date.getTime())&&date.toISOString().slice(0,10)===s,'invalid validation date');validationDate=date.getTime()/86400000+25569;}
+  const plan=rdmPlan(ss,p,{runId:rule.runId,assessmentId:rule.assessmentId,url,validationDate,approvedRule:rule,reservedRows});
+  const n=Object.values(plan.summary).reduce((a,b)=>a+b.new,0);rdmGuardAssert(!prior.length||(!n&&!plan.metadataFilled.length),'completed run has missing evidence or metadata; investigate');
+  const status=prior.length?'Already imported':n?'Ready for import':'Requires review';rdmGuardAssert(status!=='Requires review','no new rows and no completed import log');
+  const metadataToFill=[];
+  if(!prior.length)for(const q of plan.requests){const u=q.updateCells,table=Object.entries(state.tables).find(([name,t])=>t.id===u.start.sheetId)?.[0];rdmGuardAssert(['Assessment register','Quantitative results','Findings','Reference review'].includes(table),'unrecognised planner table');if(table==='Assessment register'){const key=[u.start.sheetId,u.start.rowIndex,u.start.columnIndex].join(':');if(metadataKeys.has(key))continue;metadataKeys.add(key);metadataToFill.push(u.start.columnIndex===11?'Map year':'Map version / filename');}else{if(reservedRows[table]==null)reservedRows[table]=new Set();reservedRows[table].add(u.start.rowIndex+1);}requests.push(q);}
+  const row={fileId:id,file:d.sourceFilename,sourceSha256:hash,modified,run:rule.runId,assessmentId:rule.assessmentId,status,summary:plan.summary,metadataToFill,method:p.method,model:p.model};rows.push(row);
+  if(status==='Ready for import')logRows.push(['',id,modified,hash,rule.runId,assoc.validationId,rule.assessmentId,rule.country,p.model.product,p.model.year,p.model.version,p.method,p.methodSource,p.areaType,p.tiles.join(', '),url,'Imported',[assoc.source,...(metadataToFill.length?['Filled blank assessment metadata: '+metadataToFill.join(', ')]:[]),...plan.warnings].join('; ').slice(0,45000),cfg.revision+':'+RDM_IMPORT.version+':'+overlay.sha,RDM_IMPORT.version+'+guarded',plan.summary['Quantitative results'].new,plan.summary.Findings.new,plan.summary['Reference review'].new]);
+ }
+ rdmGuardAssert(rdmGuardDigest(rdmGuardState(ss))===rdmGuardDigest(state),'register changed during planning');
+ const expected=rdmGuardExpected(state,requests),report={schema:'weed-rdm-guarded-plan-v1',mode:cfg.mode,registerId:cfg.registerId,uploadFolderId:cfg.folderId,reviewSha256:overlay.sha,legacyRulesSha256:overlay.plan.legacy_rules_sha256,runIds:spec.runIds,rows,metadataCells:metadataKeys.size,registerStateSha256:rdmGuardDigest(state),registerModified:false};
+ report.planSha256=rdmGuardDigest({report,requests,logRows});return {report,state,expected,requests,logRows};
+}
+function rdmGuardRun(spec,commit){
+ const lock=LockService.getScriptLock();rdmGuardAssert(lock.tryLock(1000),'another importer is active');try{
+ const cfg=rdmConfig(),ss=SpreadsheetApp.openById(cfg.registerId),p=rdmGuardPrepare(spec,cfg,ss);if(!commit)return p.report;
+ rdmGuardAssert(cfg.mode!=='PRODUCTION'||cfg.folderId!==RDM_GUARD_TEST_FOLDER||spec.allowTestSourceForProduction===true,'production write from known TEST upload folder needs explicit opt-in');
+ rdmGuardAssert(spec.planSha256===p.report.planSha256,'preview plan changed; make a fresh guarded preview');rdmGuardAssert(p.logRows.length===spec.runIds.length,'all selected runs must be new; no writes performed');
+ rdmGuardAssert(rdmApprovalEqual(cfg,rdmConfig()),'configuration changed');const overlay=rdmApprovalLoad(cfg,ss,rdmRules(cfg),true);rdmGuardAssert(overlay.sha===spec.reviewSha256&&overlay.plan.legacy_rules_sha256===spec.legacyRulesSha256,'approval changed');
+ const sources=DriveApp.getFolderById(cfg.folderId).getFiles(),found=new Map(p.report.rows.map(r=>[r.file,[]]));while(sources.hasNext()){const f=sources.next();if(found.has(f.getName()))found.get(f.getName()).push(f);}
+ for(const row of p.report.rows){const fs=found.get(row.file),f=fs[0];rdmGuardAssert(fs.length===1&&f.getId()===row.fileId&&f.getLastUpdated().toISOString()===row.modified&&rdmHash(f)===row.sourceSha256,'source changed before commit');}
+ rdmGuardAssert(rdmGuardDigest(rdmGuardState(ss))===p.report.registerStateSha256,'register changed before commit');
+ // Initial log tab creation is separate. All evidence, metadata and log entries are one atomic batch.
+ const log=rdmLogSheet(ss,true),now=new Date().toISOString();SpreadsheetApp.flush();for(const r of p.logRows)r[0]=now;
+ const ready=rdmGuardState(ss);rdmGuardAssert(rdmGuardDigest(ready.tables)===rdmGuardDigest(p.state.tables)&&rdmGuardDigest(ready.history)===rdmGuardDigest(p.state.history)&&ready.logId===log.getSheetId(),'register or log changed before atomic batch');
+ const requests=[...p.requests,...p.logRows.map(r=>rdmLogRequest(log,r))];Sheets.Spreadsheets.batchUpdate({requests},cfg.registerId);
+ SpreadsheetApp.flush();const after=rdmGuardState(ss),verified=rdmGuardDigest(after.tables)===rdmGuardDigest(p.expected)&&rdmGuardDigest(after.history)===rdmGuardDigest([...p.state.history,...p.logRows]);
+ return {...p.report,registerModified:true,verified,rows:p.report.rows.map(r=>({...r,status:'Imported'})),status:verified?'Imported and verified':'Write completed; verification mismatch; do not retry'};
+ }finally{lock.releaseLock();}
+}
+function previewWEEDGuardedImport(spec){return rdmGuardRun(spec,false);}
+function processWEEDGuardedImport(spec){return rdmGuardRun(spec,true);}
