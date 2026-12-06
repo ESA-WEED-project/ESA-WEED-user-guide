@@ -1,0 +1,11 @@
+{
+  "TEST": {
+    "registerId": "",
+    "scriptId": "",
+    "uploadFolderId": ""
+  },
+  "PRODUCTION": {
+    "registerId": "",
+    "scriptId": ""
+  }
+}
