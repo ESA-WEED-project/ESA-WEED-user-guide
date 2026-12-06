@@ -1,0 +1,16 @@
+*.xlsx
+*.csv
+fixtures*.json
+association.json
+.env
+.env.*
+__pycache__/
+.pixi/
+node_modules/
+_output/
+.clasp.json
+.clasprc.json
+*secret*
+*.local.json
+*.private.json
+apps_script/rdm_guarded_import.gs
