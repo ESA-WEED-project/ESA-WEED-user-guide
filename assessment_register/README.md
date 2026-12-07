@@ -7,6 +7,13 @@ The run ID, source hash, approval and evidence remain linked to the existing
 assessment. The importer can fill approved blank map metadata fields and leaves
 assessment creation and context reconciliation to the coordinator.
 
+## Production upload instructions
+
+1. In RDM, open **Results**, select your completed run and choose **Excel**. The download is typically named `confusion_matrix_<run ID>.xlsx`.
+2. Upload one file per run to the production folder provided by the WEED technical team. Upload only the original XLSX downloaded from **Results**, with its filename and contents unchanged. Use the Results download when RDM also saves a copy during validation. Keep any analysis or Google Sheets conversion in a separate working copy.
+
+The WEED technical team confirms which assessment the submission belongs to before import.
+
 ## Local setup and tests
 
 From this directory, install the locked environment and Node dependencies.
