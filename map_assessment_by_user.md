@@ -168,7 +168,7 @@ _
      <em>Figure 6. Inspect the completed validation result.</em>
    </p>
 
-4. Select **Excel** to download the confusion matrix workbook.
+4. Select **Excel** in the completed run to download the original workbook. Keep the file and its original filename for submission. Use a separate working copy for calculations or filters.
 
    <p align="center">
      <img src="images/map_assessment/rdm_download_excel.png" alt="Download the Excel confusion matrix" width="850">
@@ -367,7 +367,11 @@ For instance, a recurring confusion between two ecosystem types may warrant a re
 
 #### Step 4 — Record quantitative results and reference data review
 
-If you generated a confusion matrix, save the original RDM Excel export in the shared Google Drive and enter the relevant run ID, validation method, sample counts, accuracy indicators and interpretation in [**Quantitative results**](https://docs.google.com/spreadsheets/d/1HfxkSCN03wiaF6ovjMcJL-lP-BW0GjPq0HjonPsWIrs/edit?gid=619313710#gid=619313710). Include the hierarchical level and class code where applicable. Leave undefined values blank and explain why; do not enter zero for an unavailable estimate. There is no need to transcribe the whole matrix.
+Upload one XLSX per run to the production upload folder provided by the WEED technical team. Upload only the original file downloaded from **RDM Results**, typically named `confusion_matrix_<run ID>.xlsx`. Keep the filename and file contents as downloaded. If RDM saved an automatic copy when you ran the validation, use the download from **Results** for submission. Use Excel or Google Sheets on a separate working copy if needed.
+
+Ask the WEED technical team how to notify them. Provide the **Assessment ID**, RDM run ID (if shown), product, map year and version or filename, method, reference dataset/version, and validation extent as available. Include any uncertainty about how the run matches the assessment.
+
+The WEED technical team confirms the association with an assessment before importing the metrics into [**Quantitative results**](https://docs.google.com/spreadsheets/d/1HfxkSCN03wiaF6ovjMcJL-lP-BW0GjPq0HjonPsWIrs/edit?gid=619313710#gid=619313710). Use the imported results to record your interpretation, including the hierarchy level and class code where relevant. Leave undefined values blank and explain why.
 
 Use [**Reference review**](https://docs.google.com/spreadsheets/d/1HfxkSCN03wiaF6ovjMcJL-lP-BW0GjPq0HjonPsWIrs/edit?gid=1917446777#gid=1917446777) to record proposed or implemented changes to reference data and link to evidence. Follow the RDM procedures in Section 3.7. Do not revise a reference label simply to make it agree with the map, unless you're sure about that change.
 
