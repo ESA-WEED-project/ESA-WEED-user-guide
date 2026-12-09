@@ -20,3 +20,128 @@ test('existing Step 8b audit protection replaced before adding the new one',()=>
 test('unknown whole-sheet protection fails preflight, without deleting it',()=>{const {meta,values}=withInventoryAudit();meta.sheets.at(-1).protectedRanges[0].description='Other owner policy';assert.throws(()=>plan(meta,values,[email],'TEST',pins),/Unmanaged whole-sheet protection in Inventory sync log/);});
 test('inventory audit cannot be replaced without editing permission',()=>{const {meta,values}=withInventoryAudit();meta.sheets.at(-1).protectedRanges[0].requestingUserCanEdit=false;assert.throws(()=>plan(meta,values,[email],'TEST',pins),/Cannot edit existing managed protection in Inventory sync log/);});
 test('refresh after applying policy creates no overlapping whole-sheet protections',()=>{const {meta,values}=withInventoryAudit();const p=plan(meta,values,[email],'TEST',pins);const after=simulateBatch(meta,p.requests);const refresh=plan(after,values,[email],'TEST',pins);const again=simulateBatch(after,refresh.requests);assert.equal(verify(refresh,again,values),true);assert(again.sheets.every(s=>s.protectedRanges.length===1));});
+
+
+const {planEditableHighlights}=require('../editable_highlight.cjs');
+
+function highlightFixture() {
+  const {meta,values}=fixture();
+  const after=simulateBatch(meta,plan(meta,values,[email],'TEST',pins).requests);
+  const policy=plan(after,values,[email],'TEST',pins);
+  assert(verify(policy,after,values));
+  return {meta:after,values,policy};
+}
+
+function applyHighlights(meta,requests) {
+  const next=structuredClone(meta);
+  for (const request of requests) {
+    if (request.addConditionalFormatRule) {
+      const {rule,index}=request.addConditionalFormatRule;
+      const sheet=next.sheets.find(item=>item.properties.sheetId===rule.ranges[0].sheetId);
+      (sheet.conditionalFormats??=[]).splice(index,0,rule);
+    } else {
+      const {sheetId,index}=request.deleteConditionalFormatRule;
+      next.sheets.find(item=>item.properties.sheetId===sheetId).conditionalFormats.splice(index,1);
+    }
+  }
+  return next;
+}
+
+test('format preview accepts either mode and has no write switch',()=>{
+  assert.deepEqual(args(['format-preview','--mode','PRODUCTION']),{command:'format-preview',mode:'PRODUCTION'});
+  assert.throws(()=>args(['format-preview','--mode','TEST','--confirm']));
+  assert.throws(()=>args(['format-apply','--mode','TEST','--confirm']));
+});
+
+test('highlights exactly the protected plan exceptions for existing, manual and imported rows',()=>{
+  const {meta,values,policy}=highlightFixture();
+  const before=structuredClone(meta);
+  const preview=planEditableHighlights(meta,policy);
+  assert.deepEqual(preview.sheets.map(item=>item.title),['Assessment register','Findings','Reference review','Actions']);
+  assert.equal(preview.requests.length,4);
+  for (const {title,ranges} of preview.sheets) {
+    const d=policy.desired.find(item=>item.description.endsWith(' | '+title));
+    assert.deepEqual(ranges,d.unprotectedRanges);
+    assert(ranges.every(range=>range.startRowIndex>=4&&range.startColumnIndex>0));
+  }
+  const findings=preview.sheets.find(item=>item.title==='Findings').ranges;
+  assert.deepEqual(findings.filter(r=>r.startRowIndex===4).map(r=>[r.startColumnIndex,r.endColumnIndex]),[[14,19]]);
+  assert.deepEqual(findings.filter(r=>r.startRowIndex===5).map(r=>[r.startColumnIndex,r.endColumnIndex]),[[1,2],[5,19]]);
+  const reference=preview.sheets.find(item=>item.title==='Reference review').ranges;
+  assert.deepEqual(reference.filter(r=>r.startRowIndex===4).map(r=>[r.startColumnIndex,r.endColumnIndex]),[[7,8],[10,11]]);
+  assert.deepEqual(reference.filter(r=>r.startRowIndex===5).map(r=>[r.startColumnIndex,r.endColumnIndex]),[[1,2],[4,11],[13,14]]);
+  assert.deepEqual(meta,before);
+  const after=applyHighlights(meta,preview.requests);
+  assert(verify(policy,after,values));
+  assert.deepEqual(planEditableHighlights(after,policy).requests,[]);
+});
+
+test('keeps existing rule priority and replaces stale or duplicate managed highlights only',()=>{
+  const {meta,policy}=highlightFixture();
+  const sheet=meta.sheets.find(item=>item.properties.title==='Findings');
+  const warning={ranges:[],booleanRule:{condition:{type:'NUMBER_GREATER'}}};
+  sheet.conditionalFormats=[warning];
+  const initial=planEditableHighlights(meta,policy);
+  const after=applyHighlights(meta,initial.requests);
+  const current=after.sheets.find(item=>item.properties.title==='Findings');
+  assert.deepEqual(current.conditionalFormats[0],warning);
+  const stale=structuredClone(current.conditionalFormats[1]);
+  stale.ranges.pop();
+  current.conditionalFormats.push(stale);
+  const refresh=planEditableHighlights(after,policy);
+  assert.deepEqual(refresh.requests.map(req=>req.deleteConditionalFormatRule?.index??req.addConditionalFormatRule.index),[2]);
+  const final=applyHighlights(after,refresh.requests);
+  assert.deepEqual(final.sheets.find(item=>item.properties.title==='Findings').conditionalFormats[0],warning);
+  assert.deepEqual(planEditableHighlights(final,policy).requests,[]);
+});
+
+test('rejects overlapping hard protections and refuses stale policy verification',()=>{
+  const {meta,values,policy}=highlightFixture();
+  const sheet=meta.sheets.find(item=>item.properties.title==='Findings');
+  const conflicting={range:{sheetId:sheet.properties.sheetId,startColumnIndex:14,endColumnIndex:15}};
+  sheet.protectedRanges.push(conflicting);
+  assert.throws(()=>planEditableHighlights(meta,policy),/overlaps editable cells in Findings/);
+  conflicting.warningOnly=true;
+  assert.equal(planEditableHighlights(meta,policy).requests.length,4);
+  sheet.protectedRanges[0].unprotectedRanges.pop();
+  assert.throws(()=>verify(policy,meta,values),/Protection readback mismatch/);
+});
+
+test('formatting validates input tabs without replacing the existing inventory audit protection',()=>{
+  const {meta,values}=withInventoryAudit();
+  const audit=structuredClone(meta.sheets.pop());
+  const after=simulateBatch(meta,plan(meta,values,[email],'TEST',pins).requests);
+  after.sheets.push(audit);
+  const policy=plan(after,values,[email],'TEST',pins);
+  const {editableHighlightPreview}=require('../register_protection.cjs');
+  const preview=editableHighlightPreview({meta:after,values},policy);
+  assert.equal(preview.requests.length,7);
+  assert(!preview.sheets.some(item=>item.title==='Inventory sync log'));
+  after.sheets.find(item=>item.properties.title==='Findings').protectedRanges[0].unprotectedRanges.pop();
+  assert.throws(()=>editableHighlightPreview({meta:after,values},policy),/Protection readback mismatch/);
+});
+
+test('adds a separate imported-evidence fill and retains live manual-entry colours',()=>{
+  const {meta,values,policy}=highlightFixture();
+  const blue=planEditableHighlights(meta,policy);
+  const existing=applyHighlights(meta,blue.requests);
+  const {editableHighlightPreview}=require('../register_protection.cjs');
+  const preview=editableHighlightPreview({meta:existing,values},policy);
+  assert.equal(preview.requests.length,3);
+  assert(preview.requests.every(request=>request.addConditionalFormatRule));
+  const evidence=Object.fromEntries(preview.sheets.map(sheet=>[sheet.title,sheet.protectedImportedRanges]));
+  const coords=ranges=>ranges.map(({startRowIndex,endRowIndex,startColumnIndex,endColumnIndex})=>
+    [startRowIndex,endRowIndex,startColumnIndex,endColumnIndex]);
+  assert.deepEqual(coords(evidence.Findings),[[4,5,0,14]]);
+  assert.deepEqual(coords(evidence['Reference review']),[[4,5,0,7],[4,5,8,10],[4,5,11,14]]);
+  assert.deepEqual(coords(evidence['Quantitative results']),[[4,5,0,20]]);
+  assert.deepEqual(evidence['Assessment register'],[]);
+  assert.deepEqual(evidence.Actions,[]);
+  for (const {addConditionalFormatRule:{rule}} of preview.requests) {
+    const {rgbColor}=rule.booleanRule.format.backgroundColorStyle;
+    assert.deepEqual(Object.values(rgbColor).map(c=>Math.round(c*255)),[221,210,238]);
+  }
+  const after=applyHighlights(existing,preview.requests);
+  assert(verify(policy,after,values));
+  assert.deepEqual(editableHighlightPreview({meta:after,values},policy).requests,[]);
+});
