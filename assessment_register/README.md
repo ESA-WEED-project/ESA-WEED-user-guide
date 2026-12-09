@@ -74,6 +74,31 @@ IDs and the known TEST upload folder ID. With those reviewed values,
 existing generated file. Use the materialized guard when comparing release
 source hashes.
 
+## Distinguish manual entry from imported evidence
+
+Use these column ranges on data rows starting at row 5. Existing assessment and action rows must have an ID. Manual Findings and Reference review rows have a blank ID while in draft or an assigned `MANUAL-…` ID. Treat other evidence rows as imported.
+
+| Tab | Row type | Editable ranges |
+| --- | --- | --- |
+| Assessment register | Existing assessment | H:K, N:P, R:T |
+| Findings | Manual or blank-ID draft | B, F:S |
+| Findings | Imported | O:S |
+| Reference review | Manual or blank-ID draft | B, E:K, N |
+| Reference review | Imported | H, K |
+| Actions | Existing action | J, N:O |
+
+Instructions, Dashboard, Context inventory, Quantitative results, RDM imports and Inventory sync log have no Champion User entry ranges.
+
+Prepare a read-only preview from this directory.
+
+```powershell
+pixi run --locked node register_protection.cjs format-preview --mode TEST
+```
+
+Use `--mode PRODUCTION` for a separate, read-only production preview. The command checks the current row IDs and headers against the managed protections on tabs with user entry fields. It stops if the protections differ from the policy or another hard protection overlaps an editable range. The private `02-editable-highlight-preview.json` journal contains the exact ranges and proposed Google Sheets requests for the pale-blue background (`#E0F3FF`). The same preview uses muted lavender (#DDD2EE) for protected data columns on populated imported rows in Findings, Reference review and Quantitative results. Editable fields on imported rows stay pale blue. Manual rows, headers and empty rows receive no imported-evidence fill. Existing conditional rules keep their priority, so a warning colour can still take precedence.
+
+Before any approved formatting write, verify a separate backup and regenerate the preview against the intended register. Compare the snapshot checksum and requests with the reviewed plan. Apply only the reviewed conditional-format requests with explicit approval. Afterwards, regenerate the preview, expect zero requests, check both colours with an ordinary-editor view, and compare the values, formulas and protections with the pre-write snapshot. Refresh protections and rerun the formatting preview when imports or new rows change which cells users can edit.
+
 ## Guarded operation
 
 `pixi run --locked node rdm_cli.cjs --help` shows the CLI entry points. Use

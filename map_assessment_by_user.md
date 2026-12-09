@@ -339,7 +339,7 @@ Champion Users can contribute to improving the quality and coverage of the refer
 
 Use the shared **WEED Champion User Assessment Register** ([open the assessment register](https://docs.google.com/spreadsheets/d/1HfxkSCN03wiaF6ovjMcJL-lP-BW0GjPq0HjonPsWIrs/edit?usp=sharing)) to record your work, report map and reference data issues, and follow up on improvements.
 
-All participating countries use the same register, providing a shared overview of assessment progress and contributions across the project. Only cells intended for reporting assessment results are editable. Please make sure not to overwrite or modify information entered by other countries.
+The register is shared. Edit only the fields listed below for your assessment. Where the colour key is enabled, **pale blue** marks fields for manual input, including review fields on imported rows. **Muted lavender** marks protected evidence loaded from RDM. Use the field names and row types below to confirm which fields you can edit. Ask the WEED team if a field you need is locked or you need a manual-entry row.
 
 > [!NOTE]
 > If you accidentally overwrite another user's contribution:
@@ -357,11 +357,13 @@ Open [**Assessment register**](https://docs.google.com/spreadsheets/d/1HfxkSCN03
 
 #### Step 2 — Record assessment progress
 
-For each selected map, record the assessor, date, map year and version or filename. Update the visual, quantitative and reference review statuses as you work. If a method is not feasible or not needed, record the reason in **Summary / limitations**. A completed visual review can be useful even where reliable quantitative results are unavailable. Mark the overall review **Complete** once the planned work and limitations have been documented.
+For an existing assessment, update **Selected?**, **Priority**, **Assessor** and **Assessment date**. As you work, update **Visual status**, **Quantitative status** and **Reference review status**. Use **Qualitative evaluation** for your judgement, **Summary / limitations** for the main observations and any methods you could not use, and **Evidence folder** for the link agreed with the team. The WEED team manages assessment identity, **Round**, **Map year**, **Map version / filename** and **Overall status**.
 
 #### Step 3 — Document findings and proposed actions
 
-In [**Findings**](https://docs.google.com/spreadsheets/d/1HfxkSCN03wiaF6ovjMcJL-lP-BW0GjPq0HjonPsWIrs/edit?gid=415791595#gid=415791595), create one row for each distinct issue, give it a unique finding ID (for example, `COL-F001`) and select the associated Assessment ID. Record whether the issue concerns an ecosystem class or biome, a geographical area, both, or reference data. Where possible, provide the hierarchical level, expected and mapped class codes, location or extent, description, confidence, severity, and a suggested action. Link supporting evidence, such as screenshots, field observations or authoritative local datasets. You do not need to identify the technical cause of a problem.
+In [**Findings**](https://docs.google.com/spreadsheets/d/1HfxkSCN03wiaF6ovjMcJL-lP-BW0GjPq0HjonPsWIrs/edit?gid=415791595#gid=415791595), use a manual-entry row for each distinct issue. Select the **Assessment ID** and enter **Scope**, **Level**, **Expected ecosystem code**, **Mapped ecosystem code**, **Issue category**, **Location / boundary link**, **Description / expected result**, **Method** and **Evidence link** as available. Add **Confidence**, **Severity**, **Action required?**, **Suggested action** and **Date** as relevant. The WEED team assigns the **Finding ID**.
+
+For an imported finding, add your judgement in **Confidence**, **Severity**, **Action required?**, **Suggested action** and **Date**. Use the existing row when following up on the same issue.
 
 For instance, a recurring confusion between two ecosystem types may warrant a review of the model for those classes. A local spatial artefact may instead warrant investigation of the data or mapping approach in that specific area. These are suggestions for investigation, not automatic diagnoses.
 
@@ -371,15 +373,17 @@ Upload one XLSX per run to the production upload folder provided by the WEED tec
 
 Ask the WEED technical team how to notify them. Provide the **Assessment ID**, RDM run ID (if shown), product, map year and version or filename, method, reference dataset/version, and validation extent as available. Include any uncertainty about how the run matches the assessment.
 
-The WEED technical team confirms the association with an assessment before importing the metrics into [**Quantitative results**](https://docs.google.com/spreadsheets/d/1HfxkSCN03wiaF6ovjMcJL-lP-BW0GjPq0HjonPsWIrs/edit?gid=619313710#gid=619313710). Use the imported results to record your interpretation, including the hierarchy level and class code where relevant. Leave undefined values blank and explain why.
+The WEED technical team confirms the association with an assessment before importing the metrics into [**Quantitative results**](https://docs.google.com/spreadsheets/d/1HfxkSCN03wiaF6ovjMcJL-lP-BW0GjPq0HjonPsWIrs/edit?gid=619313710#gid=619313710). Check the imported results and record your interpretation, including uncertainty, in **Summary / limitations** on your assessment.
 
-Use [**Reference review**](https://docs.google.com/spreadsheets/d/1HfxkSCN03wiaF6ovjMcJL-lP-BW0GjPq0HjonPsWIrs/edit?gid=1917446777#gid=1917446777) to record proposed or implemented changes to reference data and link to evidence. Follow the RDM procedures in Section 3.7. Do not revise a reference label simply to make it agree with the map, unless you're sure about that change.
+In [**Reference review**](https://docs.google.com/spreadsheets/d/1HfxkSCN03wiaF6ovjMcJL-lP-BW0GjPq0HjonPsWIrs/edit?gid=1917446777#gid=1917446777), use a manual-entry row to link the **Assessment ID** and enter **RDM point ID**, **Collection ID**, **Current label**, **Proposed label**, **Review reason**, **Evidence link** and **Proposed action** as available. Use **Comments** for additional context. The WEED team assigns the **Review ID** and records **Status** and **RDM update date**.
+
+For an imported reference review, edit **Proposed label** and **Proposed action**. Use independent evidence to support a proposed correction and follow the RDM procedures in Section 3.7.
 
 #### Step 5 — Review progress and follow up
 
 The [**Dashboard**](https://docs.google.com/spreadsheets/d/1HfxkSCN03wiaF6ovjMcJL-lP-BW0GjPq0HjonPsWIrs/edit?gid=1055619903#gid=1055619903) shows progress across the participating countries, including the number of selected and completed reviews and contributions of findings. It distinguishes coverage of available maps from progress against the areas selected for assessment. These indicators describe participation and assessment coverage, not the relative quality of national maps.
 
-The WEED technical team will review findings and document agreed improvements in [**Actions**](https://docs.google.com/spreadsheets/d/1HfxkSCN03wiaF6ovjMcJL-lP-BW0GjPq0HjonPsWIrs/edit?gid=1769594832#gid=1769594832), including the affected model or ecosystem, responsible partner, status and any need for reassessment. When revised products are available, reassess relevant areas or ecosystem classes as requested. Preserve earlier results and use a new follow-up assessment entry to document the revised map version and evidence; record any changes in validation method, reference dataset or geographical extent before comparing results.
+The WEED technical team reviews findings and records agreed improvements in [**Actions**](https://docs.google.com/spreadsheets/d/1HfxkSCN03wiaF6ovjMcJL-lP-BW0GjPq0HjonPsWIrs/edit?gid=1769594832#gid=1769594832). On an existing action, update **Status**, **Follow-up assessment ID / evidence** and **Outcome / notes**. When revised products are available, reassess relevant areas or ecosystem classes as requested. Preserve earlier results and use a new follow-up assessment entry to document the revised map version and evidence. Record any changes in validation method, reference dataset or geographical extent before comparing results.
 
 **Shared evidence:** upload supporting files to the agreed country folder in Google Drive and link them from the relevant register entry. Do not include credentials or sensitive personal data; contact _alessio.buclkaen@bc3research.org_ so he can restrict access to the folder, which is currently accessible by everyone involved in the WEED project.
 
