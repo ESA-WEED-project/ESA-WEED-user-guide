@@ -1,0 +1,10 @@
+{
+  "name": "weed-assessment-register",
+  "private": true,
+  "scripts": {
+    "test": "node --test tests/test_*.cjs"
+  },
+  "dependencies": {
+    "googleapis": "176.0.0"
+  }
+}

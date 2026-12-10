@@ -1,0 +1,12 @@
+[workspace]
+name = "weed-assessment-register"
+channels = ["conda-forge"]
+platforms = ["win-64", "linux-64", "osx-arm64"]
+
+[dependencies]
+nodejs = "22.*"
+python = "3.11.*"
+openpyxl = ">=3.1.5,<4"
+
+[tasks]
+test = "npm test"
