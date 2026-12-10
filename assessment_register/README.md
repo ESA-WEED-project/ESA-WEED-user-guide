@@ -120,3 +120,22 @@ before considering another run.
 One-time rollout and inventory migration tools remain in `weed_context_sync`
 with their historical checks. Use the offline discrepancy review for current
 context renames and reactivations. The versioned export has no write operation.
+
+### Preview country-specific Findings ranking
+
+`node plan_findings_ranking.cjs <local-register-snapshot.json>` produces a
+local JSON plan and makes no network calls. Use a fresh private snapshot with
+`meta.sheets` (including protected ranges and filter views) and
+`formulas.Findings` containing the displayed literals and original formulas.
+Review this plan before any register update.
+
+The plan sets up protected columns **Affected count**, **Count metric** and
+**RDM run ID** in U:W. It keeps existing country filter-view IDs, selects the
+exact country in each view, groups by metric, run and classification level,
+and puts higher counts first within each group. The existing all-Findings
+review-priority view still works. No source rows are moved.
+
+New imports populate the count columns once the headers are installed.
+Existing evidence and manual findings keep their current values. Counts for
+historic evidence require a separate backfill from verified sources. The
+importer continues to support registers where these columns are absent.
