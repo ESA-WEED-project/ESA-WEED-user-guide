@@ -1,69 +1,215 @@
 # WEED Champion User Guide: Assessing ecosystem map quality
 
-This guide explains how Champion Users can assess ecosystem maps produced by WEED (World Ecosystem Extent Dynamics) and help improve both the maps and the reference data used to evaluate them.
+This guide explains how to assess ecosystem maps produced by WEED (World Ecosystem Extent Dynamics) and help improve the maps and the reference data used to evaluate them. Start with your knowledge of the area and use the maps, input data and validation results available for the product.
 
-The assessment combines your knowledge of the ecosystems in the area of interest with the maps, input data and validation results available through WEED. You do not need to be a GIS or statistics specialist to contribute useful feedback.
+## 1. Plan your assessment in the register
 
-> **Draft for review:** The sections marked **To be confirmed** require additional information from the WEED team before this guide is published. They are not instructions to follow yet.
-
-## 1. Overview of the assessment process
-
-Map quality can vary across geographical areas and ecosystem types. Reference data, primarily points with an associated ecosystem label, can also vary in quality, spatial coverage, date and reliability. Champion Users can help identify where the maps or reference data should be improved.
-
-Two complementary tools are currently available:
-
-| Tool | What you can do |
+| Tool | What you do as a Champion User |
 | --- | --- |
-| **[WEED application](https://weed.integratedmodelling.org/modeler/#/login?app=esa.aries.en)** | Obtain and visualise ecosystem maps, inspect model input data and documentation, and download data at their original resolution. Use this application to request map computations for areas that have not yet been calculated. |
-| **[WEED Reference Data Module (RDM)](https://weed-rdm.iiasa.ac.at/)** | Generate quantitative validation results for available maps and review, contribute and manage reference data. |
+| **WEED application** | Open a local area, obtain the ecosystem map and assess it visually. |
+| **Reference Data Module (RDM)** | Where suitable maps and reference data are available, calculate agreement statistics and investigate disagreements at sampled locations. |
+| **Champion User Assessment Register** | Select areas and products to assess, record findings and progress, and link supporting evidence. |
 
-The project aims to bring these capabilities together by the end of the project. For now, use the following workflow:
+The WEED application handles map computation and the RDM calculates validation results. After the WEED technical team confirms which assessment an RDM workbook belongs to, the register import process records the approved results and their source. The technical team reviews findings, coordinates reference data proposals and assigns follow-up actions.
 
-1. **Start in the WEED application.** Select your area of interest, obtain the ecosystem map and visually assess the results. Where useful, explore the input data and investigate possible reference data issues.
-2. **Investigate in more detail.** Download the original-resolution data if you need to work in a GIS and/or use the RDM to generate a confusion matrix and review the reference points.
-3. **Provide feedback.** Document suspected mapping errors, check and improve reference data where appropriate, and communicate unresolved issues to the WEED team.
+1. Open the **Champion User Assessment Register** using the link shared by the WEED technical team. Check **Context inventory** for the area and its available products.
+2. In **Assessment register**, find the existing row for your country, **Context key** and **Product**. Use **Application label** to locate the area in WEED. Keep the **Assessment ID** with your notes and evidence so the team can find the same assessment even if the area label changes.
+3. Choose the areas and products most relevant to your national priorities, local knowledge and available evidence. Update **Selected?**, **Priority**, **Assessor** and **Assessment date** as appropriate. Where both GET ML and GET RB are available for an area, use the separate assessment row for each product you review.
+4. If the area or product is missing or ambiguous, contact the WEED technical team before attaching evidence. For a new area, follow the [guide to preparing and sharing an area boundary](define_area_of_interest.md) so the team can review the boundary and identify the correct assessment.
 
-Visual and quantitative assessment complement each other. A map can agree with most of the available reference points and still contain important errors elsewhere. Similarly, a disagreement with a reference point is not necessarily a mapping error: the reference label may be incorrect, outdated or uncertain.
+Coloured cells show where Champion Users provide input. The colour and editable fields depend on the tab and whether a row is a manual entry or was imported. Follow the field-specific guidance below.
 
-## 2. Access the WEED application and visually assess the maps
+![Assessment register with light-blue Selected, Priority, Assessor and Assessment date cells beside the managed Round column](images/map_assessment/register/assessment_register_example_1.png)
 
-### 2.1 Access the application and select an area of interest
+*Fill in the light-blue selection and assessor fields for the map you plan to assess.*
 
-[Open the WEED application](https://weed.integratedmodelling.org/modeler/#/login?app=esa.aries.en) using your [k.HUB credentials](https://github.com/integratedmodelling/esa.weed.aries/blob/2defd94cede67bed39139bf9433d8b6dbe0bf458/user_guide/access_to_rocket_chat.md#1-register-in-the-khub) and identify the geographical area you want to assess. If you need to prepare a boundary or draw a context in k.Explorer, [refer to the companion guide on preparing and sharing geographic boundaries](https://github.com/integratedmodelling/esa.weed.aries/blob/2defd94cede67bed39139bf9433d8b6dbe0bf458/user_guide/define_area_of_interest.md).
+## 2. Assess the map visually in the WEED application
 
-_**To be confirmed:** application URL, sign-in procedure, how Champion Users select a predefined or custom area, and the filename/link to the companion boundary guide._
+### 2.1 Open WEED and choose a country
 
-### 2.2 Obtain the ecosystem map
+Open WEED using your k.HUB credentials. See the [k.HUB registration instructions](access_to_rocket_chat.md#1-register-in-the-khub) if you need an account. [Open the WEED application](https://weed.integratedmodelling.org/modeler/#/login?app=esa.aries.en).
 
-Obtain the ecosystem map for the selected area and record the map year, model approach (RuleBased or Machine Learning), ecosystem typology and hierarchical level you are assessing. These details will help you identify the corresponding maps in the RDM later.
+In the left panel, expand your country. From there you can open the country overview to check computation coverage or choose a local area to inspect an ecosystem result.
 
-> **Important:** To trigger the computation of a map for an area that has not yet been calculated, use the WEED application first.
+![WEED start screen with the country list to the left of the map](images/aries_app_use/app_startup.png)
 
-#### 2.2.1 Country overiew
+*Choose your country from the list on the WEED start screen.*
 
-To get an overview of the computed areas for a model in a country
-Select the country in the panel
-![alt text](country_selection.png)
+![Cameroon highlighted in the country list in the left panel](images/aries_app_use/country_selection.png)
 
-Choose the conutry overview option
-![alt text](country_overview.png)
+*Cameroon selected as the country in this example.*
 
-Select the model you're interested in
-![alt text](model_selection.png)
+### 2.2 Check computation coverage in the country overview (optional)
 
-You'll get an overview of:
-1. Areas computed for that model
-![alt text](areas_computed_overview.png)
-2. The priority areas to be observed (those shared as a priority by the CU) 
-![alt text](priority_areas_overview.png)
-3. The areas of priority areas not computed yet
-![alt text](priority_areas_computed_overview.png)
-With a legend for each model indicating prioirty areas already computed, areas outside the priority areas computed, and missing priority areas to be computed
-![alt text](priority_areas_computed_overview_legend.png)
+In the expanded country menu, select its overview under **Context at national scale to check computed tiles**. Choose the model you want to check. The overview shows which priority areas are computed, which are still to be computed and where computations cover other areas. To review ecosystem classes, return to the country menu and open a local area.
 
-_**To be confirmed:** exact steps and observation names for requesting each ecosystem product; how to select the year, model and typology; how to know that computation is complete and the map is available for RDM validation._
+<details>
+<summary>Country overview example for Cameroon</summary>
 
-### 2.3 Perform a visual assessment
+![Cameroon overview option highlighted above the list of local contexts](images/aries_app_use/country_overview/0.%20country_overview.png)
+
+*Open the Cameroon overview from the country menu.*
+
+![Rule-Based and Machine Learning model choices in the Cameroon overview](images/aries_app_use/country_overview/1.%20model_selection.png)
+
+*Choose a model to check its computation coverage.*
+
+![Annotated Cameroon overview with a red uncomputed priority area and two shades of green for computed areas](images/aries_app_use/country_overview/5.%20priority_areas_computed_overview_legend.png)
+
+*Read the coverage legend for the model. In this example, red shows a priority area still to be computed.*
+
+</details>
+
+### 2.3 Select the local area and request a product
+
+1. Look under **New contexts** for priority areas added after Living Lab 2, or under **Contexts used in the LL2** where that group is available. Select the local area that matches the **Application label** and **Context key** from your assessment row. Check the context name displayed above the layers on the map. If the area name differs from the register and the match is unclear, ask the technical team to confirm it.
+2. Under **Query Ecosystem Types according to**, select the **results** checkbox for the product in your assessment row. For example, choose **Machine Learning (EUNIS classification) results** for EUNIS ML or **Rule-based (IUCN GET) results** for GET RB. GET ML is the corresponding IUCN GET machine-learning product. The available choices depend on the selected area.
+3. If you want to check whether the tile has already been computed or is still processing, use the product links below the context name. The Norway example provides **EUNIS (Machine Learning)**. The Cameroon example provides **IUCN GET (Machine Learning)** and **IUCN GET (Rule-Based)**. The status viewer shows categories such as finished, queued and running.
+4. Selecting the results checkbox requests the map. If WEED shows an on-demand computation notice, acknowledge it and allow the job to run in the background. Return to the selected context to view the result once the ecosystem layer is available. An empty basemap may be visible before the layer is ready or when the layer is turned off.
+
+<details>
+<summary>Where to find new and Living Lab 2 priority areas</summary>
+
+![Norway country menu with the New contexts group outlined in yellow](images/aries_app_use/priority_areas/new_priority_areas_section.png)
+
+*New contexts lists priority areas added after Living Lab 2.*
+
+![Norway country menu with the Contexts used in the LL2 group outlined in yellow](images/aries_app_use/priority_areas/LL2_priority_areas_section.png)
+
+*Earlier Living Lab 2 areas appear in their own group.*
+
+</details>
+
+<details>
+<summary>EUNIS machine-learning example for Norway</summary>
+
+![Vads in Finnmark highlighted in the Norway Living Lab 2 area list](images/aries_app_use/observation_selection/0.%20context%20and%20model%20selection/EU%20CUs/0.1.%20priority_area_selection.png)
+
+*Select the local area in the Norway menu.*
+
+![Selected Norway area shown above the layer list, with its boundary highlighted on the map](images/aries_app_use/observation_selection/0.%20context%20and%20model%20selection/EU%20CUs/0.2.%20priority_area_selection.png)
+
+*Check that the map is focused on the intended context.*
+
+![Norway product panel with Machine Learning EUNIS classification results and an EUNIS processing-status link](images/aries_app_use/observation_selection/0.%20context%20and%20model%20selection/EU%20CUs/0.3%20model_selection.png)
+
+*Select the EUNIS results checkbox. The link below the context name opens the processing status viewer.*
+
+![EUNIS processing status viewer with a colour-coded tile map, status filters and a status legend](images/aries_app_use/observation_selection/eunis_process_status.png)
+
+*The EUNIS status viewer shows which tiles are finished, not started, queued or running.*
+
+</details>
+
+<details>
+<summary>IUCN GET example for Cameroon</summary>
+
+![Lagdo Lake highlighted in the list of new Cameroon contexts](images/aries_app_use/observation_selection/0.%20context%20and%20model%20selection/non-EU%20CUs/0.1.%20priority_area_selection.png)
+
+*Select the local area from the Cameroon menu.*
+
+![Selected Lagdo Lake context shown above the map layers and centred on the local area](images/aries_app_use/observation_selection/0.%20context%20and%20model%20selection/non-EU%20CUs/0.2.%20priority_area_selection.png)
+
+*Check the context shown in the map panel.*
+
+![Cameroon product panel showing machine-learning and rule-based IUCN GET result options](images/aries_app_use/observation_selection/0.%20context%20and%20model%20selection/non-EU%20CUs/0.3%20model_selection.png)
+
+*Select the IUCN GET results that match your assessment. Cameroon has separate status links for the two models.*
+
+</details>
+
+### 2.4 Explore the result in Data, Documentation and Dataflow
+
+The three icons at the upper right switch between **View data**, **View documentation** and **View data flow**.
+
+#### View data
+
+1. Open **View data** and enable the ecosystem layer in the map panel if necessary. Click a map location to read its mapped class. Use the layer information and colour key to interpret the display, and check the dates shown on the time bar.
+2. Record the product, typology, hierarchy and date with your evidence. Use the product metadata to record the version or filename when available. Ask the technical team to update protected metadata in the register if needed.
+3. To inspect reference data, select **Reference data points from Global Validation dataset** for the relevant typology in the left panel. Use the map's layer controls to show the returned reference layers. Compare the mapped class and reference label at the same location and consider the reference date and supporting evidence. See [Review reference data](#36-review-reference-data) for how to investigate a disagreement.
+
+<details>
+<summary>Map, legend, time and reference layer in the Cameroon example</summary>
+
+![Cameroon Rule-Based IUCN GET results requested, with the ecosystem layer listed above the basemap](images/aries_app_use/observation_selection/1.%20data/non-EU%20CUs/1.%20non-european_champion_users_rb_iucn_get_view_data_map_2.png)
+
+*Turn on the ecosystem layer in the map panel when it is available.*
+
+![IUCN GET ecosystem map with a selected class and the layer information and colour key visible](images/aries_app_use/observation_selection/1.%20data/non-EU%20CUs/2.2%20non_european_champion_users_rb_iucn_get_view_data_map_legend.png)
+
+*Use the selected map class and layer information to interpret the result.*
+
+![Cameroon ecosystem classification map with the time bar highlighted below the layers](images/aries_app_use/observation_selection/1.%20data/non-EU%20CUs/2.3%20non_european_champion_users_rb_iucn_get_view_data_map_time.png)
+
+*Check the observation dates on the time bar.*
+
+![Cameroon result with the IUCN GET Global Validation dataset option selected in the left panel](images/aries_app_use/observation_selection/1.%20data/non-EU%20CUs/3.%20non-european_champion_users_rb_iunc_get_view_data_reference_data_1.png)
+
+*Request the reference data from the same observation panel.*
+
+</details>
+
+<details>
+<summary>Map, time bar and reference layers in the Norway example</summary>
+
+![Finnmark EUNIS Level 2 classification map with the selected layer and a date shown under the time bar](images/aries_app_use/observation_selection/1.%20data/EU%20CUs/9.%20european_champion_users_ml_eunis_view_data_time_start.png)
+
+*The active EUNIS layer shows the mapped classes. Check the displayed date on the time bar.*
+
+![Norway EUNIS map with the Sites group expanded and Global validation points listed in the layer panel](images/aries_app_use/observation_selection/1.%20data/EU%20CUs/6.%20european_champion_users_ml_eunis_view_data_reference_data_2.png)
+
+*Expand Sites to see the available reference points. Here the point details are closed.*
+
+</details>
+
+#### View documentation
+
+Open **View documentation** to read the narrative report. Use the contents panel to locate the methods and results. The report can contain a map figure with its legend. Use the figures view to inspect that map separately if it is available. Check that the report describes the product you selected before relying on its methods or labels.
+
+<details>
+<summary>Narrative report and map figures in the Cameroon example</summary>
+
+![Rule-based documentation view with a report contents panel and narrative methods](images/aries_app_use/observation_selection/2.%20documentation/non-EU%20%20CUs/1.%20non_european_champion_users_rb_iucn_get_view_documentation_report.png)
+
+*Use the report contents to navigate the methods and results.*
+
+![Rule-based documentation report scrolled to its ecosystem map figure and class legend](images/aries_app_use/observation_selection/2.%20documentation/non-EU%20%20CUs/2.%20non_european_champion_users_rb_iucn_get_view_documentation_report.png)
+
+*Open Results in the report to see the map alongside its explanation.*
+
+![Separate figures view showing the rule-based ecosystem map and its class legend](images/aries_app_use/observation_selection/2.%20documentation/non-EU%20%20CUs/3.%20non_european_champion_users_rb_iucn_get_view_documentation_map.png)
+
+*Use the figures view to inspect the map and legend.*
+
+</details>
+
+<details>
+<summary>EUNIS map figure in the Norway example</summary>
+
+![Norway documentation figures view showing the EUNIS Level 2 classification map and its colour legend](images/aries_app_use/observation_selection/2.%20documentation/EU%20%20CUs/3.%20european_champion_users_ml_eunis_view_documentation_map.png)
+
+*In View documentation, open the figures view to read the Norway EUNIS map and legend together.*
+
+</details>
+
+#### View data flow
+
+Open **View data flow** to see how the selected observation is constructed. Follow the arrows from resources to processing steps and outputs. The diagram can help identify which resource or processing step to ask the technical team about when investigating a result.
+
+![Cameroon dataflow showing the IUCN GET classification, change and global validation branches](images/aries_app_use/observation_selection/3.%20dataflow/non-EU%20%20CUs/non_european_champion_users_rb_iucn_get_view_documentation_dataflow_tab.png)
+
+*Example dataflow for the Cameroon rule-based result and reference layers.*
+
+<details>
+<summary>EUNIS dataflow in the Norway example</summary>
+
+![Norway dataflow diagram with STAC resources feeding classification steps for EUNIS Level 2 and ecosystem type change](images/aries_app_use/observation_selection/3.%20dataflow/EU%20%20CUs/european_champion_users_ml_eunis_view_dataflow_tab.png)
+
+*Follow the arrows from each STAC resource through the Classify step to its output.*
+
+</details>
+
+### 2.5 Perform a visual assessment
 
 Use your knowledge of the area to identify locations where the mapped ecosystem types or their spatial distribution appear inconsistent with local conditions. Review both the overall pattern and individual locations.
 
@@ -78,129 +224,62 @@ The following questions can help guide your assessment:
 | Human-modified ecosystems | Where relevant, are natural and human-modified ecosystems distinguished in a plausible way? |
 | Local detail | Are important small or narrow ecosystems represented? Consider the map's spatial resolution before interpreting an apparent omission. |
 
-These are prompts for investigation, not formal acceptance criteria. Natural ecosystems do not always have smooth boundaries, and sharp or blocky boundaries can sometimes be real. Coarse-resolution input data can also introduce artificial patterns into higher-resolution outputs. Do not attribute an error to a particular input or model until you have investigated it.
+Use these questions to guide your investigation. Sharp or blocky ecological boundaries can be real. Coarse-resolution input data can also introduce artificial patterns into higher-resolution outputs. Check the evidence before attributing an error to an input or model.
 
-When you identify a potential issue, record the location, mapped class, expected class (if known), the reason for your concern and a screenshot or other supporting evidence.
+When you identify a potential issue, record the location, mapped class, expected class (if known), the reason for your concern and a screenshot or other supporting evidence. See [Document a finding](#42-document-a-finding).
 
-### 2.4 Explore the input data and model documentation
+### 2.6 Compare maps in a GIS (optional)
 
-The WEED application also provides access to the underlying input data and model documentation. Use these to investigate whether an unexpected map pattern could be related to the inputs, the classification logic or the spatial and temporal characteristics of the data.
+If an original-resolution map is available to download, you can inspect it in a GIS such as QGIS and compare it with your own spatial data. Check the coordinate reference system, year, spatial resolution, extent and typology. Use the legend for the product and level you are assessing when interpreting class codes.
 
-For example, if the map displays rectangular ecosystem patches where you expect an irregular transition, compare the pattern with relevant input layers. A similar pattern in an input layer may help identify the origin of the issue, although this alone does not prove causation.
+## 3. Validate with the Reference Data Module (optional)
 
-_**To be confirmed:** exact interface steps for displaying input layers, inspecting their values and opening the model documentation._
+Use RDM when suitable maps and reference samples are available. You can produce a useful visual assessment even if a quantitative check is impractical. Document any limitations in the register.
 
-### 2.5 Consider the quality of the reference data
+### 3.1 Open RDM
 
-If a reference point appears inconsistent with the mapped ecosystem or with your local knowledge, identify it for further investigation. Consider whether the point is located correctly, whether its ecosystem label is plausible and whether the reference date is appropriate for the map year. A point near a boundary or in a mixed landscape may warrant additional caution.
+Open the Reference Data Module, choose **Sign in**, and authenticate with your Copernicus Data Space Ecosystem (CDSE) credentials. Open **Validation**. [Open the Reference Data Module](https://weed-rdm.iiasa.ac.at/).
 
-At this stage, the aim is to identify points that deserve review, not to modify them to match the map. The RDM workflow in Section 3 explains how to investigate the reference data and prepare corrections.
+![RDM home page with Sign in in the top navigation](images/map_assessment/rdm_home.png)
 
-_**To be confirmed:** whether and how reference points can currently be displayed and inspected directly in the WEED application. If they are not available there, perform this part of the assessment in the RDM._
+*RDM home page before sign-in.*
 
-## 3. Detailed assessment: download the data and/or use the RDM
+![Validation tab in the signed-in RDM navigation](images/map_assessment/rdm_validation_tab.png)
 
-Depending on the issues identified in Section 2, you can download the data for independent analysis, use the RDM to obtain quantitative results, or do both. These are complementary options; downloading the maps is not a prerequisite for using the RDM.
+*Validation tab in RDM.*
 
-### 3.1 Download data at their original resolution (optional)
+### 3.2 Configure the validation
 
-The WEED application allows you to download data at their original resolution. This is useful when you want to examine map values in more detail or compare the maps with your own spatial datasets using a GIS such as QGIS.
+1. Use **Draw Polygon** or **Upload GeoJSON** to define the validation area. Use an area consistent with the WEED assessment and keep a copy or description of the boundary used.
+2. Match **Ecosystem Model** and **Typology** to the assessment product. The example shows **RuleBased** with **GET** (IUCN Global Ecosystem Typology). The product may instead use **Machine Learning** with **GET** or **EUNIS**.
+3. Choose the **Validation Method** agreed for your assessment and record the selected option, **Onsite** or **Offsite**. Check with the WEED technical team if you are unsure which to use.
+4. Check the selected TIF footprints and file count. Verify the map year and version against the WEED product using the available map metadata and file names. Keep the validation boundary, selected footprints and the scope documented in the run with your evidence. Ask the team to confirm the scope or product if either is unclear.
 
-When making comparisons, check the coordinate reference system, map year, spatial resolution, geographic extent and ecosystem typology. Make sure that class codes are interpreted using the corresponding legend or classification mapping. Differences in these characteristics can explain some apparent disagreements.
+![RDM Validation page showing the area, model, typology, method and selected map footprints](images/map_assessment/rdm_validation_settings.png)
 
-_**To be confirmed:** exact download procedure is a work in progress, available formats, how the class legend or encoding is provided, and which output and input layers can be downloaded will be provided soon._
+*Example validation settings and selected tile footprints.*
 
-### 3.2 Access the Reference Data Module (RDM)
+<!-- Screenshot pending: images/map_assessment/rdm_assessment_validation.png -->
 
-1. Open [https://weed-rdm.iiasa.ac.at/](https://weed-rdm.iiasa.ac.at/).
+### 3.3 Generate and download the result
 
-   <p align="center">
-     <img src="images/map_assessment/rdm_home.png" alt="RDM home page" width="850">
-   </p>
+1. Select **Generate Confusion Matrix**.
 
-   <p align="center">
-     <em>Figure 1. RDM home page.</em>
-   </p>
+   ![Generate Confusion Matrix control on the Validation page](images/map_assessment/rdm_generate_matrix.png)
 
-2. Select **Sign in** and authenticate with your Copernicus Data Space Ecosystem (CDSE) credentials.
-3. Open the **Validation** tab.
+   *Start the accuracy calculation from Validation.*
 
-   <p align="center">
-     <img src="images/map_assessment/rdm_validation_tab.png" alt="Open the Validation tab" width="850">
-   </p>
+2. Open **Results** and wait for your run to complete.
 
-   <p align="center">
-     <em>Figure 2. Open the Validation tab.</em>
-   </p>
+   ![An RDM calculation in progress and the Results tab in the navigation](images/map_assessment/rdm_processing.png)
 
-### 3.3 Configure the validation analysis
+   *Open Results to find the running validation.*
 
-The **Validation** tab allows you to generate a confusion matrix using the available validation dataset and selected ecosystem maps.
+3. Open your completed run and check the area, map files and available reference points. Select **Excel** in the completed run to download the original workbook. Keep the file and its original filename for submission. Use a separate working copy for calculations or filters.
 
-1. Define the geographic area to analyse using **Draw Polygon** or **Upload GeoJSON**. Use an area consistent with the one assessed in the WEED application.
-2. Select the appropriate settings:
+<!-- Screenshot pending: images/map_assessment/rdm_assessment_result.png -->
 
-   | Setting | Available choices / guidance |
-   | --- | --- |
-   | **Ecosystem Model** | `RuleBased` or `Machine Learning`. Select the model corresponding to the map you wish to evaluate. |
-   | **Typology** | `GET` (IUCN Global Ecosystem Typology; use outside the EU) or `EUNIS` (EU only). Match the map typology. |
-   | **Validation Method** | `Onsite` or `Offsite`. **To be confirmed:** definitions and guidance for choosing between the two methods. |
-
-3. Check the selected map footprints and the number of TIF files selected. The screenshot below shows an example in which ten TIF files are selected. Verify that the selected maps correspond to the intended assessment.
-
-<p align="center">
-  <img src="images/map_assessment/rdm_validation_settings.png" alt="Define the validation area and settings" width="850">
-</p>
-
-<p align="center">
-  <em>Figure 3. Define the validation area and settings.</em>
-</p>
-
-_**To be confirmed:** whether GET is also selectable within the EU, how to choose a map year/version, what validation method to select, and whether the analysis is clipped to the drawn polygon or includes all samples within the selected TIF footprints.
-_
-### 3.4 Generate and retrieve the validation results
-
-1. Select **Generate Confusion Matrix** to trigger the accuracy calculation.
-
-   <p align="center">
-     <img src="images/map_assessment/rdm_generate_matrix.png" alt="Generate the confusion matrix" width="850">
-   </p>
-
-   <p align="center">
-     <em>Figure 4. Generate the confusion matrix.</em>
-   </p>
-
-2. When the calculation has been triggered, navigate to the **Results** tab. Wait until the relevant result is completed.
-
-   <p align="center">
-     <img src="images/map_assessment/rdm_processing.png" alt="Accuracy calculation in progress and Results tab" width="850">
-   </p>
-
-   <p align="center">
-     <em>Figure 5. Accuracy calculation in progress and Results tab.</em>
-   </p>
-
-3. Select your result from the list. Check the area of interest, map files and available reference points. The example Results interface also shows class distributions and links to the output files.
-
-   <p align="center">
-     <img src="images/map_assessment/rdm_results.png" alt="Inspect the completed validation result" width="850">
-   </p>
-
-   <p align="center">
-     <em>Figure 6. Inspect the completed validation result.</em>
-   </p>
-
-4. Select **Excel** in the completed run to download the original workbook. Keep the file and its original filename for submission. Use a separate working copy for calculations or filters.
-
-   <p align="center">
-     <img src="images/map_assessment/rdm_download_excel.png" alt="Download the Excel confusion matrix" width="850">
-   </p>
-
-   <p align="center">
-     <em>Figure 7. Download the Excel confusion matrix.</em>
-   </p>
-
-### 3.5 Understand the Excel workbook
+### 3.4 Understand the Excel workbook
 
 The example Excel export contains four worksheets:
 
@@ -213,28 +292,20 @@ The example Excel export contains four worksheets:
 
 The results worksheets also contain an **Overview** of accuracy and sample count and an **Inputs** section listing the map files, geographic area (GeoJSON), reference dataset and typology mappings used for that result. Check these before interpreting the accuracy figures.
 
-<p align="center">
-  <img src="images/map_assessment/rdm_excel_example.png" alt="Example Level 3 confusion matrix in Excel" width="850">
-</p>
-
-<p align="center">
-  <em>Figure 8. Example Level 3 confusion matrix in Excel.</em>
-</p>
-
 #### How to read a confusion matrix
 
 A confusion matrix compares the ecosystem type assigned by the map with the ecosystem type recorded in the reference data at sampled locations.
 
-In the RDM example workbook:
+The RDM example workbook uses the following layout.
 
-- **Rows (Map):** the ecosystem type predicted by the map.
-- **Columns (Reference):** the ecosystem type recorded in the reference data.
-- **Diagonal cells:** the number of samples where map and reference agree.
-- **Off-diagonal cells:** the number of samples where map and reference disagree.
-- **Row totals:** the number of samples mapped as each class.
-- **Column totals:** the number of reference samples for each class.
+- **Rows (Map)** list ecosystem types predicted by the map.
+- **Columns (Reference)** list ecosystem types recorded in the reference data.
+- **Diagonal cells** count samples where map and reference agree.
+- **Off-diagonal cells** count samples where map and reference disagree.
+- **Row totals** count samples mapped as each class.
+- **Column totals** count reference samples for each class.
 
-Read an off-diagonal cell by combining its row and column labels. For example, a value of 1 in the `T7.3 Plantations` row and the `MFT1.2 Intertidal forests and shrublands` column means that one reference sample labelled MFT1.2 was mapped as T7.3. It does not establish which label is correct.
+Read an off-diagonal cell by combining its row and column labels. For example, a value of 1 in the `T7.3 Plantations` row and the `MFT1.2 Intertidal forests and shrublands` column means that one reference sample labelled MFT1.2 was mapped as T7.3. Use independent evidence to assess which label best represents the site.
 
 #### Understand the accuracy indicators
 
@@ -243,15 +314,15 @@ Read an off-diagonal cell by combining its row and column labels. For example, a
 | **Overall Accuracy (OA)** | All matching samples / all assessed samples | How often the mapped and reference labels agree across the assessed samples. |
 | **User Accuracy (UA)**, also called user's accuracy | Matching samples of a class / row total for that class | Of the samples mapped as this class, how many have the same reference label? Lower UA indicates more commission disagreement. |
 | **Producer Accuracy (PA)**, also called producer's accuracy | Matching samples of a class / column total for that class | Of the reference samples of this class, how many are mapped as the same class? Lower PA indicates more omission disagreement. |
-| **Overall Accuracy (CI) ±** | **To be confirmed:** RDM confidence interval method and confidence level. | Intended to express uncertainty associated with the overall accuracy estimate, not accuracy of an individual pixel or class. |
+| **Overall Accuracy (CI) ±** | Check the method and confidence level in the documentation for your RDM run. | Reports uncertainty associated with the overall accuracy estimate. |
 
 Multiply the first three ratios by 100 to express them as percentages. In conventional accuracy terminology, commission error is 100% minus UA, and omission error is 100% minus PA, when the corresponding denominator is non-zero and the reference labels are treated as correct.
 
-If a class has **no reference samples**, PA cannot be estimated for that class. If a class has **no mapped samples**, UA cannot be estimated for that class. The supplied workbook displays some such values as 0%; do not interpret those entries as evidence of zero accuracy. Check the totals first.
+If a class has **no reference samples**, PA cannot be estimated for that class. If a class has **no mapped samples**, UA cannot be estimated for that class. Check the totals first. The example workbook displays some undefined values as 0%.
 
-#### Worked example: Level 3 results
+#### Worked example for Level 3
 
-The following matrix is taken from `confusion_matrix_1038.xlsx`, worksheet `Level3Results`. The class codes are abbreviated in the table for readability. The map files indicate the RuleBased GET product for 2024.
+This legacy example uses `confusion_matrix_1038.xlsx`, worksheet `Level3Results`. The map files indicate the RuleBased GET product for 2024.
 
 | Map / Reference | MFT1.1 | MFT1.2 | MFT1.3 | MT2.1 | T7.3 | Total | UA (%) |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -265,25 +336,17 @@ The following matrix is taken from `confusion_matrix_1038.xlsx`, worksheet `Leve
 
 *Table 1. Confusion matrix for Level 3 of the IUCN Global Ecosystem Typology (GET), based on 28 assessed samples from the 2024 RuleBased map. Source: `confusion_matrix_1038.xlsx`, `Level3Results`.*
 
-To interpret this matrix:
+The bold diagonal cells contain the 24 agreements. Each non-zero off-diagonal cell contains one disagreement.
 
-- **Rows (Map):** ecosystem types predicted by the WEED map.
-- **Columns (Reference):** ecosystem types assigned to the reference samples.
-- **Diagonal cells:** agreement between map and reference; the two non-zero agreement counts (22 and 2) are highlighted in bold.
-- **Off-diagonal cells:** disagreements between map and reference; these require investigation rather than automatically being treated as map errors.
-- **UA (%) — User's Accuracy:** the percentage of samples mapped as a given class that have the same reference label (diagonal count divided by row total).
-- **PA (%) — Producer's Accuracy:** the percentage of reference samples of a given class that are mapped as that class (diagonal count divided by column total).
-- **N/A:** producer's accuracy cannot be calculated for a class with no reference samples. This is not the same as 0% accuracy.
+N/A denotes an undefined ratio, displayed as 0 in the example export.
 
-Class names: MFT1.1 Coastal river deltas; MFT1.2 Intertidal forests and shrublands; MFT1.3 Coastal saltmarshes and reedbeds; MT2.1 Coastal shrublands and grasslands; T7.3 Plantations. N/A denotes an undefined ratio (displayed as 0 in the example export).
+**Overall accuracy** is approximately 86%, with agreement at 24 of 28 samples.
 
-**Overall accuracy:** 24 of 28 samples agree (22 + 2), giving approximately 86% overall accuracy. Four samples disagree at Level 3.
+For **MFT1.2 Intertidal forests and shrublands**, UA is 100% (22/22) because all 22 mapped samples have the same reference label. PA is 85% (22/26, rounded) because four reference samples were mapped as other ecosystem types. Investigate these potential omissions.
 
-**MFT1.2 — Intertidal forests and shrublands:** UA is 100% (22/22): all 22 samples mapped as this class have the same reference label. PA is 85% (22/26, rounded): four of the 26 reference samples were mapped as other ecosystem types. This suggests potential omission errors that deserve investigation.
+For **T7.3 Plantations**, UA is 67% (2/3, rounded) and PA is 100% (2/2). One sample mapped as a plantation has a reference label of MFT1.2. The PA is based on two reference samples.
 
-**T7.3 — Plantations:** UA is 67% (2/3, rounded) and PA is 100% (2/2). One sample mapped as a plantation has a reference label of MFT1.2. Only two reference samples represent plantations, so the apparently perfect PA is based on very limited evidence.
-
-**Other classes:** MFT1.1, MFT1.3 and MT2.1 each have one mapped sample but no reference samples. Their UA is 0% for the assessed samples, but their PA is undefined. We cannot establish how well these classes are detected across the area.
+**MFT1.1 Coastal river deltas**, **MFT1.3 Coastal saltmarshes and reedbeds** and **MT2.1 Coastal shrublands and grasslands** each have one mapped sample and zero reference samples. Their UA is 0% for the assessed samples. Their PA is undefined.
 
 #### Compare accuracy across hierarchical levels
 
@@ -293,87 +356,73 @@ Class names: MFT1.1 Coastal river deltas; MFT1.2 Intertidal forests and shrublan
 | `Level2Results` | 26 | 28 | 93% |
 | `Level3Results` | 24 | 28 | 86% |
 
-Two of the four Level 3 disagreements occur between ecosystem types within the same Level 2 class, MFT1 Brackish tidal. They therefore count as agreements at Level 2 and Level 1. Always report the hierarchical level when communicating an accuracy value; a high broad-level accuracy does not necessarily imply equally high accuracy at a more detailed level.
+Two of the four Level 3 disagreements occur between ecosystem types within the same Level 2 class, MFT1 Brackish tidal. They therefore count as agreements at Level 2 and Level 1. Report the hierarchical level with every accuracy value and compare results at the same level.
 
 #### Consider the limitations of the quantitative results
 
-Before drawing conclusions about an entire map or comparing different maps, examine the following:
+Before drawing conclusions about an entire map or comparing products, examine the sample coverage and the assumptions behind the accuracy estimate.
 
-- **Number of samples:** this example uses only 28 assessed records. A single disagreement can noticeably affect the results.
-- **Class representation:** 26 reference samples are MFT1.2 and only two are T7.3. The overall accuracy therefore largely reflects agreement for MFT1.2 rather than all ecosystem types in the area.
-- **Spatial representation:** inspect the location of the reference points. Concentrations of points or large areas without reference coverage may limit what can be concluded.
-- **Temporal consistency:** the workbook contains 25 reference records timestamped 1999 and three timestamped 2024, while the map filenames indicate 2024. Check what the timestamps represent and whether reference labels remain applicable to the map year. 
-- **Reference quality and independence:** the usefulness of a quantitative assessment depends on reliable reference labels and the suitability of the validation data.
-- **Sampling and uncertainty:** the count-based OA is agreement among the assessed samples. Without a suitable sampling design and estimation procedure, it should not be presented as an area-wide, unbiased accuracy estimate. The workbook reports an OA CI of ±7 at each level; its method and confidence level need confirmation before interpretation.
+- **Sample size** affects how strongly each record influences the result. A single disagreement changes the Level 3 agreement rate by about four percentage points.
+- **Class representation** is uneven. Of the 28 reference samples, 26 are MFT1.2 and two are T7.3, so OA largely reflects agreement for MFT1.2.
+- **Spatial representation** depends on where samples are located. Check for concentrations of points and gaps in coverage.
+- **Temporal consistency** matters when comparing reference labels with the map. In this example, 25 records are timestamped 1999 and three are timestamped 2024. The map filenames indicate 2024. Check what the timestamps represent and whether the reference labels remain applicable to the map year.
+- **Reference quality and independence** affect how confidently the results can be interpreted. Check the provenance and suitability of the validation data.
+- **Sampling and uncertainty** affect what can be inferred for the whole area. The count-based OA describes agreement among the assessed samples. An area-wide accuracy estimate requires a suitable sampling design and estimation procedure. The workbook reports an OA CI of ±7 at each level. Confirm the method and confidence level before interpreting that value.
 
-A high accuracy score is not sufficient to conclude that the map is accurate everywhere. A low score also does not automatically mean that the map is wrong. Investigate the source of disagreements before reaching a conclusion.
-
-### 3.6 Identify individual disagreements and assess reference data quality
+### 3.5 Identify individual disagreements and assess reference data quality
 
 Use the `InputData` worksheet to investigate the locations contributing to off-diagonal cells in the confusion matrix.
 
 1. Open `InputData` in Excel.
-2. Identify the mapped and reference classes at the relevant hierarchical level using the following columns:
-
-   | Level | Mapped class | Reference class |
-   | --- | --- | --- |
-   | 1 | `tif_level1` | `ref_eo_level1` |
-   | 2 | `tif_level2` | `ref_eo_level2` |
-   | 3 | `tif_level3` | `ref_eo_level3` |
-
-3. Compare the two columns, or add a temporary helper column in your local copy of the workbook. In the example export, the Level 3 classes are in columns P and T. Enter `=IF(P2=T2,"Agreement","Disagreement")` in a new column and copy it down. Filter for `Disagreement`. If your export has a different column order, adjust the formula accordingly.
+2. Find the mapped and reference columns for the level you are assessing. Use `tif_level1` and `ref_eo_level1` for Level 1, `tif_level2` and `ref_eo_level2` for Level 2, or `tif_level3` and `ref_eo_level3` for Level 3.
+3. Compare records that have both labels. To use a formula, make a separate working copy of the workbook. The example uses columns P and T for Level 3. Enter `=IF(OR(P2="",T2=""),"Missing label",IF(P2=T2,"Agreement","Disagreement"))` in a new column and copy it down. Filter for `Disagreement`. Adjust the column letters if your export has a different layout.
 4. Use `Id`, `lat`, `lng`, `timestamp`, `collectionId` and `tif_filename` to identify the record, locate it on a map and document the relevant input data. Preserve the original workbook and IDs so the issue can be traced.
 5. Compare the location with reliable evidence, such as field observations, appropriate-date imagery, authoritative local ecosystem datasets or expert knowledge.
 
-For example, the four Level 3 disagreements in the supplied workbook are:
+In the worked example, all four Level 3 disagreements have the reference label MFT1.2. The map assigns one disagreement to each of MFT1.1, MFT1.3, MT2.1 and T7.3. Use the workbook for the locations and record IDs when investigating an assessment.
 
-| Latitude | Longitude | Reference timestamp year | Map class | Reference class |
-| ---: | ---: | ---: | --- | --- |
-| 8.756155 | 117.376089 | 2024 | MFT1.3 | MFT1.2 |
-| 8.653222 | 117.545667 | 1999 | MFT1.1 | MFT1.2 |
-| 8.635222 | 117.535667 | 1999 | T7.3 | MFT1.2 |
-| 8.579889 | 117.539666 | 1999 | MT2.1 | MFT1.2 |
+For each disagreement, consider whether it is likely to be a map classification issue, an incorrect reference label, a temporal mismatch, a location or spatial-representation issue, a difference in typology interpretation, or an unresolved case. Record the evidence and the proposed action. Support any proposed reference label change with independent evidence.
 
-Coordinates are rounded for illustration; use the full coordinates and record IDs from the workbook when investigating or reporting points.
+### 3.6 Review reference data
 
-For each disagreement, consider whether it is likely to be a map classification issue, an incorrect reference label, a temporal mismatch, a location or spatial-representation issue, a difference in typology interpretation, or an unresolved case. Record the evidence and the proposed action. Do not change a reference label merely to make it agree with the map.
+Use independent evidence to assess a suspect point. Check its location, ecosystem label, date and surroundings. A point near a boundary, a mixed pixel or a site that has changed over time may need further review. Keep the original label and point details with your evidence. If the evidence supports a change, record a proposed label and reason in [Propose a reference data review](#44-propose-a-reference-data-review).
 
-### 3.7 Review, correct and contribute reference data in the RDM
+The WEED technical team can advise on RDM permissions and coordinate corrections or contributions. If you have data to contribute, describe its source, dates, typology, coverage and suitability for validation. A proposal entered in the register records a review request. Applying a change in RDM and incorporating it into a validation dataset are separate steps coordinated by the team.
 
-Champion Users can contribute to improving the quality and coverage of the reference data in several ways:
+<!-- Screenshot pending: images/map_assessment/rdm_reference_point.png -->
 
-- **Review ecosystem labels:** if independent evidence indicates that the point is associated with a different ecosystem type, identify the proposed correct label and the reason for the correction.
-- **Review confidence:** the RDM provides High, Medium and Low labels for confidence assessment. **To be confirmed:** precise meaning and criteria for each confidence category, whether the interface labels these as confidence or uncertainty, and how they affect validation.
-- **Create new reference points:** contribute observations in areas or ecosystem types for which reliable reference data are lacking.
-- **Upload an existing reference dataset:** go to **Data > Upload New** in the RDM. Verify the dataset's typology, coordinates, dates, source and suitability for validation before contributing it.
+## 4. Document evidence and follow up in the register
 
-<p align="center">
-  <img src="images/map_assessment/rdm_upload_dataset.png" alt="Access Data and Upload New to contribute a reference dataset" width="850">
-</p>
+### Register overview
 
-<p align="center">
-  <em>Figure 9. Access Data and Upload New to contribute a reference dataset.</em>
-</p>
+Use the table below to find the right sheet and see who fills in each field.
 
-**To be confirmed:** the exact workflow for finding and editing existing points, permissions to edit or propose changes, confidence labels, steps for creating new points, accepted upload formats and required attributes, and how changes become available in validation datasets. Until this is clarified, document proposed changes rather than assuming they have been applied to the validation data.
 
-### 3.8 Report the assessment and follow up
+| **Sheet** | What it’s for | What you do | What the team or importer does |
+| --- | --- | --- | --- |
+| _Context inventory_ | Lists the geographic contexts available for assessment in WEED, with their app labels, boundary information, grid, temporal context. | Use it to find the right context. Ask the WEED techncial team to remove/add a context, change an app button label or the geometry of a context. The team reviews the request and synchronises approved changes between the register and the WEED application | — |
+| _Assessment register_ | Lists the assessments available for each combination of context (from the _Context inventory_) and the model(s) available for that context. An **Assessment ID** identifies one assessment and links its findings, results and follow-up. **Round** distinguishes reassessments. | Select the assessment you’ll work on and update its priority, assessor, date, progress, qualitative evaluation and evidence. | The WEED technical team manages the assessment ID and map metadata. |
+| _Findings_ | Records specific observations tied to an **Assessment ID**, including where the map agrees with the evidence and where it appears to disagree. An import from a confusion matrix saved in the production folder can also add potential findings for review. | Use a manual-entry row to record a specific observation and link its evidence. Put an overall judgement about map quality in **Qualitative evaluation**. On imported findings, add judgement in **Confidence**, **Severity**, **Action required?**, **Suggested action** and **Date**. | The WEED technical team assigns IDs to manual findings. |
+| _Quantitative results_ | Shows the sample counts and accuracy metrics for an RDM run, by classification level and, where applicable, by ecosystem class. Each result links to the original XLSX. | **Use this tab for review only.** Check the RDM run ID, validation method, classification level and Excel export link. Record your own interpretation and limitations in **Summary / limitations** on the **Assessment register**. | The importer adds the results after the WEED team approves and runs the import. |
+| _Reference review_ | Records individual reference observations that need checking and the evidence for a proposed correction. | On a **manual row**, enter the **Assessment ID**, point and collection IDs, current and proposed labels, reason, evidence link and proposed action as available. Add **Comments** if useful. On an **imported row**, edit **Proposed label** and **Proposed action**. | Eligible Onsite imports can create draft reviews with the point details, original label and observed disagreement. The team records the final review status and any update date. The WEED team coordinates updates to points in RDM. |
+| _Actions_ | Tracks what the team has agreed to investigate, fix or reassess, and links that work back to the findings. | On an **existing action**, update **Status**, **Follow-up assessment ID / evidence** and **Outcome / notes** when you’re responsible for the follow-up. | The WEED team creates and assigns actions after reviewing the evidence. RDM imports do not create them. |
 
-Use the shared **WEED Champion User Assessment Register** ([open the assessment register](https://docs.google.com/spreadsheets/d/1HfxkSCN03wiaF6ovjMcJL-lP-BW0GjPq0HjonPsWIrs/edit?usp=sharing)) to record your work, report map and reference data issues, and follow up on improvements.
+### Register colour legend
 
-The register is shared. Edit only the fields listed below for your assessment. Where the colour key is enabled, **pale blue** marks fields for manual input, including review fields on imported rows. **Muted lavender** marks protected evidence loaded from RDM. Use the field names and row types below to confirm which fields you can edit. Ask the WEED team if a field you need is locked or you need a manual-entry row.
+Use the light-blue cells for fields you can edit. The colours below identify other field roles and highlight warnings such as duplicate IDs.
 
-> [!NOTE]
-> If you accidentally overwrite another user's contribution:
-> - Use **Undo** (`Ctrl + Z` or `Cmd + Z` on Mac) if you have just made the change.
-> - If you discover the issue later, right-click the affected cell and select **Show edit history** to identify its previous value and restore it manually.
-> - If multiple cells have been affected, contact the WEED team. Previous versions of the workbook can be accessed through **File > Version history > See version history**.
->
-> Please do not restore an entire previous version of the workbook yourself, as this could overwrite valid contributions made by other users in the meantime.
+| Background colour | Use in the register |
+| --- | --- |
+| Light blue `#E0F3FF` #E0F3FF	| Champion User entry cells. Use these for manual findings and other fields identified in this guide. On imported findings, the editable **Confidence**, **Severity**, **Action required?**, **Suggested action** and **Date** fields use the same fill. |
+| Light grey `#D9D9D9` #D9D9D9	| Protected fields filled by the register, including imported findings and quantitative results from approved confusion matrices. |
+| Darker grey `#B7B7B7` | Coordinator-managed fields, including **Map year** and reference review **Status**. An approved import can fill a blank **Map year** when the original workbook identifies the year unambiguously. Existing map years are preserved. |
+| Pale mint `#F2F6F3` | Context and lookup information, such as fields in **Context inventory** and assessment identity fields. |
+| Pale red `#FCE1DC` | Automatic warning for a duplicate ID. |
+| Pale amber `#FBE6C8` | Automatic warning when a context annotation is not found. |
+| Dark teal `#173C42` and dark slate `#24445C` | Table headers. The dark-slate shade appears on **RDM imports**. |
+| White `#FFFFFF` | Blank sheet background and unused cells. |
 
-You are not expected to assess every geographical area available in the WEED application. Select the areas and products most relevant to your national priorities, local knowledge and available evidence. Where useful, assess GET ML and GET RB over the same context to facilitate comparison.
-
-#### Open your country view
+### Open your country view
 
 Open the link for your country and the sheet you need. A filter view applies to your session, so colleagues can work in their own country views at the same time. Edits to the same cell are shared. If you need a blank row for a manual entry, close the view to locate an unused row and check the Assessment ID before entering evidence.
 
@@ -391,30 +440,40 @@ Open the link for your country and the sheet you need. A filter view applies to 
 | Uganda | [Open](https://docs.google.com/spreadsheets/d/1HfxkSCN03wiaF6ovjMcJL-lP-BW0GjPq0HjonPsWIrs/edit#gid=1698637199&fvid=1786382395) | [Open](https://docs.google.com/spreadsheets/d/1HfxkSCN03wiaF6ovjMcJL-lP-BW0GjPq0HjonPsWIrs/edit#gid=415791595&fvid=29776617) | [Open](https://docs.google.com/spreadsheets/d/1HfxkSCN03wiaF6ovjMcJL-lP-BW0GjPq0HjonPsWIrs/edit#gid=619313710&fvid=1622138987) | [Open](https://docs.google.com/spreadsheets/d/1HfxkSCN03wiaF6ovjMcJL-lP-BW0GjPq0HjonPsWIrs/edit#gid=1917446777&fvid=259705080) |
 | Vietnam | [Open](https://docs.google.com/spreadsheets/d/1HfxkSCN03wiaF6ovjMcJL-lP-BW0GjPq0HjonPsWIrs/edit#gid=1698637199&fvid=1382071129) | [Open](https://docs.google.com/spreadsheets/d/1HfxkSCN03wiaF6ovjMcJL-lP-BW0GjPq0HjonPsWIrs/edit#gid=415791595&fvid=2129414450) | [Open](https://docs.google.com/spreadsheets/d/1HfxkSCN03wiaF6ovjMcJL-lP-BW0GjPq0HjonPsWIrs/edit#gid=619313710&fvid=1331160494) | [Open](https://docs.google.com/spreadsheets/d/1HfxkSCN03wiaF6ovjMcJL-lP-BW0GjPq0HjonPsWIrs/edit#gid=1917446777&fvid=690781771) |
 
-#### Step 1 — Select areas and products
+### 4.1 Update assessment progress
 
-Open [**Assessment register**](https://docs.google.com/spreadsheets/d/1HfxkSCN03wiaF6ovjMcJL-lP-BW0GjPq0HjonPsWIrs/edit?gid=1698637199#gid=1698637199&fvid=908526403) and select your country's named filter view. The available contexts and mapping products are already listed. Mark the rows you intend to assess as **Yes** under **Selected?** and indicate their priority. Leave unselected areas as No or Undecided. If you need to assess a custom area, contact the WEED team to add it to the register with its boundary and a unique identifier.
+Open your country view and select the existing **Assessment ID** for the context and model you plan to assess. If the combination is missing, ask the WEED technical team to check it. Fill in **Selected?**, **Priority**, **Assessor** and **Assessment date**.
 
-#### Step 2 — Record assessment progress
+![In the _Assessment register_ the light-blue cells are the filled in by the user (**Selected?**, **Priority**, **Assessor**, **Assessment Date**)](images/map_assessment/register/assessment_register_example_1.png)
+*Use the light-blue fields to select the assessment and record who will assess it.*
 
-For an existing assessment, update **Selected?**, **Priority**, **Assessor** and **Assessment date**. As you work, update **Visual status**, **Quantitative status** and **Reference review status**. Use **Qualitative evaluation** for your judgement, **Summary / limitations** for the main observations and any methods you could not use, and **Evidence folder** for the link agreed with the team. The register calculates **Overall status**. The WEED team manages assessment identity, **Round**, **Map year** and **Map version / filename**. An approved import can fill blank map metadata when the workbook identifies it unambiguously.
+![When a drop down menu is available, complete by selecting one of the options](images/map_assessment/register/assessment_register_example_2.png)
+*Update **Visual status**, **Quantitative status** and **Reference review status** as you work. Choose an option from the dropdown where available.*
 
-#### Step 3 — Document findings and proposed actions
+Use **Qualitative evaluation** for your judgement, **Summary / limitations** for the main observations and any methods you could not use, and **Evidence folder** to link to the location agreed with the team. The assessment identity, **Round**, **Map year** and **Map version / filename** are managed fields. The register calculates **Overall status**.
+
+![Light-blue Qualitative evaluation, Summary / limitations and Evidence folder fields in the Assessment register](images/map_assessment/register/assessment_register_example_3.png)
+
+*Record your judgement, summarise limitations and link the agreed evidence folder.*
+
+The register is shared. Use search or an available filter view to locate your work. If you accidentally change someone else's data and can undo the edit immediately, use **Undo**. Contact the technical team to review any edits you discover later.
+
+### 4.2 Document a finding
 
 In [**Findings**](https://docs.google.com/spreadsheets/d/1HfxkSCN03wiaF6ovjMcJL-lP-BW0GjPq0HjonPsWIrs/edit?gid=415791595#gid=415791595), use a manual-entry row for each distinct issue. Select the **Assessment ID** and enter **Scope**, **Level**, **Expected ecosystem code**, **Mapped ecosystem code**, **Issue category**, **Location / boundary link**, **Description / expected result**, **Method** and **Evidence link** as available. Add **Confidence**, **Severity**, **Action required?**, **Suggested action** and **Date** as relevant. The register uses **Assessment ID** to look up **Country**, **Model** and **Context key**. The WEED team assigns the **Finding ID**.
 
-An approved import creates the **Finding ID** and **Assessment ID** link, looks up the context details, and fills the relevant scope, level, class codes, issue category, description, method and evidence links. These findings flag disagreements or limitations for review. Add your judgement in **Confidence**, **Severity**, **Action required?**, **Suggested action** and **Date**. The importer can prefill **Action required?** and **Suggested action** as a starting point. Use the existing row when following up on the same issue.
+An approved import creates the **Finding ID** and **Assessment ID** link, looks up the context details, and fills the relevant scope, level, class codes, issue category, description and method. The **Evidence link** points to the original RDM Excel workbook. These findings flag disagreements or limitations for review. Add your judgement in **Confidence**, **Severity**, **Action required?**, **Suggested action** and **Date**. The importer can prefill **Action required?** and **Suggested action** as a starting point. Use the existing row when following up on the same issue.
 
-For instance, a recurring confusion between two ecosystem types may warrant a review of the model for those classes. A local spatial artefact may instead warrant investigation of the data or mapping approach in that specific area. These are suggestions for investigation, not automatic diagnoses.
-
-#### Step 4 — Record quantitative results and reference data review
+### 4.3 Submit and review quantitative results
 
 1. In **RDM Results**, open your completed run and select **Excel**. Upload one original XLSX per run to the production folder provided by the WEED technical team. The filename typically follows the pattern `confusion_matrix_<run ID>.xlsx`. Keep its original filename and contents. Use a separate working copy for analysis.
 2. Tell the WEED technical team which **Assessment ID** the workbook belongs to and give the **RDM run ID** or exact filename. Flag any uncertainty about the match. The importer reads the method, map details, reference dataset and validation scope available in the workbook.
 3. The technical team previews the workbook, confirms its assessment match and runs the approved import. The upload submits the workbook for review. Once the team confirms processing, find your run in **RDM imports**. **Imported** or **Already imported** means the results are recorded. For **Requires review**, contact the team with the run ID.
 4. In [**Quantitative results**](https://docs.google.com/spreadsheets/d/1HfxkSCN03wiaF6ovjMcJL-lP-BW0GjPq0HjonPsWIrs/edit?gid=619313710#gid=619313710), check the imported **RDM run ID**, **Assessment ID**, **Validation method**, **Level**, **Result scope**, sample counts, accuracy and **Excel export link**. The importer records overall accuracy at each level and user’s and producer’s accuracy by class where defined. It also records the available validation metadata, scope and interpretation notes. Record your interpretation in **Summary / limitations** on your assessment.
 
-In [**Reference review**](https://docs.google.com/spreadsheets/d/1HfxkSCN03wiaF6ovjMcJL-lP-BW0GjPq0HjonPsWIrs/edit?gid=1917446777#gid=1917446777), use a manual row or review a draft created by an eligible import. Follow the RDM procedures in Section 3.7.
+### 4.4 Propose a reference data review
+
+In [**Reference review**](https://docs.google.com/spreadsheets/d/1HfxkSCN03wiaF6ovjMcJL-lP-BW0GjPq0HjonPsWIrs/edit?gid=1917446777#gid=1917446777), use a manual row or review a draft created by an eligible import. Follow the steps in [Review reference data](#36-review-reference-data).
 
 On a **manual row**, link the **Assessment ID**. Enter the **RDM point ID**, **Collection ID**, **Current label**, **Proposed label**, **Review reason**, **Evidence link** and **Proposed action** as available. Add **Comments** for useful context. The technical team assigns the **Review ID** and manages **Status** and **RDM update date**.
 
@@ -422,18 +481,10 @@ For an **Onsite** import with identifiable disagreements, the importer can add d
 
 On an **imported row**, use **Proposed label** and **Proposed action** to record your recommendation. Check independent evidence before proposing a correction. Changes in the register do not update RDM.
 
-#### Step 5 — Review progress and follow up
+### 4.5 Review progress and follow up
 
 The [**Dashboard**](https://docs.google.com/spreadsheets/d/1HfxkSCN03wiaF6ovjMcJL-lP-BW0GjPq0HjonPsWIrs/edit?gid=1055619903#gid=1055619903) shows progress across the participating countries, including the number of selected and completed reviews and contributions of findings. It distinguishes coverage of available maps from progress against the areas selected for assessment. These indicators describe participation and assessment coverage, not the relative quality of national maps.
 
 The WEED technical team reviews findings and records agreed improvements in [**Actions**](https://docs.google.com/spreadsheets/d/1HfxkSCN03wiaF6ovjMcJL-lP-BW0GjPq0HjonPsWIrs/edit?gid=1769594832#gid=1769594832). On an existing action, update **Status**, **Follow-up assessment ID / evidence** and **Outcome / notes**. When revised products are available, reassess relevant areas or ecosystem classes as requested. Preserve earlier results and use a new follow-up assessment entry to document the revised map version and evidence. Record any changes in validation method, reference dataset or geographical extent before comparing results.
 
 **Shared evidence:** upload supporting files to the agreed country folder in Google Drive and link them from the relevant register entry. Do not include credentials or sensitive personal data; contact _alessio.buclkaen@bc3research.org_ so he can restrict access to the folder, which is currently accessible by everyone involved in the WEED project.
-
-_**To be confirmed before publication:** link to the shared register and evidence folder, responsible contacts, and timing of technical follow-up._
-
----
-
-### Example and screenshots
-
-The RDM screenshots and quantitative example are based on the supplied WEED user-guide draft and the example RDM Excel export `confusion_matrix_1038.xlsx`. Interface labels may change as WEED develops.
