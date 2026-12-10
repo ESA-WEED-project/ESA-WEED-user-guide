@@ -46,7 +46,9 @@ function invValidatePlan(p,registerId){
 }
 function invRead(ss,name,headers,key,inspect){
  const sh=ss.getSheetByName(name);invAssert(sh,'Missing tab: '+name);
- invAssert(invEqual(sh.getRange(4,1,1,headers.length).getDisplayValues()[0],headers),'Unexpected headers: '+name);
+ const actual=sh.getRange(4,1,1,headers.length).getDisplayValues()[0];
+ const model=name==='Assessment register'&&headers[4]==='Product'&&actual[4]==='Model'&&!actual.includes('Product')&&actual.filter(v=>v==='Model').length===1;
+ invAssert(headers.every((v,i)=>v===actual[i]||(model&&i===4)),'Unexpected headers: '+name);
  const count=sh.getMaxRows()-4;invAssert(count>0,'No data rows: '+name);
  const range=sh.getRange(5,1,count,headers.length),values=range.getDisplayValues();
  const formulas=inspect?range.getFormulas():null,validations=inspect?range.getDataValidations():null,rich=inspect?range.getRichTextValues():null,raw=inspect?range.getValues():null;
