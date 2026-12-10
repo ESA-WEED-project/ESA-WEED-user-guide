@@ -379,23 +379,32 @@ Open [**Assessment register**](https://docs.google.com/spreadsheets/d/1HfxkSCN03
 
 #### Step 2 — Record assessment progress
 
-For each selected map, record the assessor, date, map year and version or filename. Update the visual, quantitative and reference review statuses as you work. If a method is not feasible or not needed, record the reason in **Summary / limitations**. A completed visual review can be useful even where reliable quantitative results are unavailable. Mark the overall review **Complete** once the planned work and limitations have been documented.
+For each selected map, record the assessor and assessment date. Update the visual, quantitative and reference review statuses as you work. If a method is not feasible or not needed, record the reason in **Summary / limitations**. A completed visual review can be useful even where reliable quantitative results are unavailable. The register calculates **Overall status**. The technical team manages **Map year** and **Map version / filename**. An approved import can fill blank map metadata when the workbook identifies it unambiguously.
 
 #### Step 3 — Document findings and proposed actions
 
-In [**Findings**](https://docs.google.com/spreadsheets/d/1HfxkSCN03wiaF6ovjMcJL-lP-BW0GjPq0HjonPsWIrs/edit?gid=415791595#gid=415791595), create one row for each distinct issue, give it a unique finding ID (for example, `COL-F001`) and select the associated Assessment ID. Record whether the issue concerns an ecosystem class or biome, a geographical area, both, or reference data. Where possible, provide the hierarchical level, expected and mapped class codes, location or extent, description, confidence, severity, and a suggested action. Link supporting evidence, such as screenshots, field observations or authoritative local datasets. You do not need to identify the technical cause of a problem.
+To record your own observation in [**Findings**](https://docs.google.com/spreadsheets/d/1HfxkSCN03wiaF6ovjMcJL-lP-BW0GjPq0HjonPsWIrs/edit?gid=415791595#gid=415791595), use an available manual-entry row or ask the team where to record it. Select the **Assessment ID** from the **Assessment register**. The register uses it to look up **Country**, **Product** and **Context key**.
+
+For each distinct manual finding, record **Scope**, **Level**, **Issue category**, **Location / boundary link**, **Description / expected result**, **Method** and an **Evidence link** as available. Include the **Expected ecosystem code** and **Mapped ecosystem code** if known. The technical team assigns the manual **Finding ID**.
+
+An approved import creates the **Finding ID** and **Assessment ID** link, looks up the context details, and fills the relevant scope, level, class codes, issue category, description, method and evidence links. These findings flag disagreements or limitations for review. Review the evidence and add your judgement in **Confidence**, **Severity**, **Action required?**, **Suggested action** and **Date**. The importer can prefill **Action required?** and **Suggested action** as a starting point.
 
 For instance, a recurring confusion between two ecosystem types may warrant a review of the model for those classes. A local spatial artefact may instead warrant investigation of the data or mapping approach in that specific area. These are suggestions for investigation, not automatic diagnoses.
 
 #### Step 4 — Record quantitative results and reference data review
 
-Upload one XLSX per run to the production upload folder provided by the WEED technical team. Upload only the original file downloaded from **RDM Results**, typically named `confusion_matrix_<run ID>.xlsx`. Keep the filename and file contents as downloaded. If RDM saved an automatic copy when you ran the validation, use the download from **Results** for submission. Use Excel or Google Sheets on a separate working copy if needed.
+1. In **RDM Results**, open your completed run and select **Excel**. Upload one original XLSX per run to the production folder provided by the WEED technical team. The filename typically follows the pattern `confusion_matrix_<run ID>.xlsx`. Keep its original filename and contents. Use a separate working copy for analysis.
+2. Tell the WEED technical team which **Assessment ID** the workbook belongs to and give the **RDM run ID** or exact filename. Flag any uncertainty about the match. The importer reads the method, map details, reference dataset and validation scope available in the workbook.
+3. The technical team previews the workbook, confirms its assessment match and runs the approved import. The upload submits the workbook for review. Once the team confirms processing, find your run in **RDM imports**. **Imported** or **Already imported** means the results are recorded. For **Requires review**, contact the team with the run ID.
+4. In [**Quantitative results**](https://docs.google.com/spreadsheets/d/1HfxkSCN03wiaF6ovjMcJL-lP-BW0GjPq0HjonPsWIrs/edit?gid=619313710#gid=619313710), check the imported **RDM run ID**, **Assessment ID**, **Validation method**, **Level**, **Result scope**, sample counts, accuracy and **Excel export link**. The importer records overall accuracy at each level and user’s and producer’s accuracy by class where defined. It also records the available validation metadata, scope and interpretation notes. Record your interpretation in **Summary / limitations** on your assessment.
 
-Ask the WEED technical team how to notify them. Provide the **Assessment ID**, RDM run ID (if shown), product, map year and version or filename, method, reference dataset/version, and validation extent as available. Include any uncertainty about how the run matches the assessment.
+In [**Reference review**](https://docs.google.com/spreadsheets/d/1HfxkSCN03wiaF6ovjMcJL-lP-BW0GjPq0HjonPsWIrs/edit?gid=1917446777#gid=1917446777), use a manual row or review a draft created by an eligible import. Follow the RDM procedures in Section 3.7.
 
-The WEED technical team confirms the association with an assessment before importing the metrics into [**Quantitative results**](https://docs.google.com/spreadsheets/d/1HfxkSCN03wiaF6ovjMcJL-lP-BW0GjPq0HjonPsWIrs/edit?gid=619313710#gid=619313710). Use the imported results to record your interpretation, including the hierarchy level and class code where relevant. Leave undefined values blank and explain why.
+On a **manual row**, link the **Assessment ID**. Enter the **RDM point ID**, **Collection ID**, **Current label**, **Proposed label**, **Review reason**, **Evidence link** and **Proposed action** as available. Add **Comments** for useful context. The technical team assigns the **Review ID** and manages **Status** and **RDM update date**.
 
-Use [**Reference review**](https://docs.google.com/spreadsheets/d/1HfxkSCN03wiaF6ovjMcJL-lP-BW0GjPq0HjonPsWIrs/edit?gid=1917446777#gid=1917446777) to record proposed or implemented changes to reference data and link to evidence. Follow the RDM procedures in Section 3.7. Do not revise a reference label simply to make it agree with the map, unless you're sure about that change.
+For an **Onsite** import with identifiable disagreements, the importer can add draft rows with point and collection details, the current reference label, the observed disagreement and links to the source evidence. For runs with more than 100 point disagreements, review the points in the original workbook. Quantitative results can still be imported. **Offsite** runs do not generate individual point-review rows.
+
+On an **imported row**, use **Proposed label** and **Proposed action** to record your recommendation. Check independent evidence before proposing a correction. Changes in the register do not update RDM.
 
 #### Step 5 — Review progress and follow up
 
