@@ -99,6 +99,8 @@ Use `--mode PRODUCTION` for a separate, read-only production preview. The comman
 
 Before any approved formatting write, verify a separate backup and regenerate the preview against the intended register. Compare the snapshot checksum and requests with the reviewed plan. Apply only the reviewed conditional-format requests with explicit approval. Afterwards, regenerate the preview, expect zero requests, check both colours with an ordinary-editor view, and compare the values, formulas and protections with the pre-write snapshot. Refresh protections and rerun the formatting preview when imports or new rows change which cells users can edit.
 
+The Assessment register displays **Model**. The local readers also accept the legacy **Product** header at that position and retain the existing approval field names. Other sheet headers keep their existing terminology.
+
 ## Guarded operation
 
 `pixi run --locked node rdm_cli.cjs --help` shows the CLI entry points. Use

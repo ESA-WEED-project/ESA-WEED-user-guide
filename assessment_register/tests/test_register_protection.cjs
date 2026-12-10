@@ -145,3 +145,49 @@ test('adds a separate imported-evidence fill and retains live manual-entry colou
   assert(verify(policy,after,values));
   assert.deepEqual(editableHighlightPreview({meta:after,values},policy).requests,[]);
 });
+
+test('accepts Model only in the canonical production Assessment register column',()=>{
+  const {meta,values}=fixture('PRODUCTION');
+  values['Assessment register'][3][4]='Model';
+  assert.doesNotThrow(()=>plan(meta,values,[email],'PRODUCTION',pins));
+  values['Assessment register'][3][19]='Product';
+  assert.throws(()=>plan(meta,values,[email],'PRODUCTION',pins),/Header mismatch/);
+  values['Assessment register'][3]=HEADERS['Assessment register'].split('|');
+  values.Findings[3][3]='Model';
+  assert.throws(()=>plan(meta,values,[email],'PRODUCTION',pins),/Header mismatch in Findings/);
+});
+
+test('Apps Script checks approved assessment identity under either live header',()=>{
+  const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
+  const context=vm.createContext({});
+  for(const name of ['rdm_import.gs','inventory_sync.gs','rdm_approved_associations.gs'])
+    vm.runInContext(fs.readFileSync(path.join(__dirname,'..','apps_script',name),'utf8'),context);
+  const assessmentHeaders=HEADERS['Assessment register'].split('|');
+  const inventoryHeaders=vm.runInContext('RDM_APPROVAL_INV',context);
+  const assessment={
+    'Assessment ID':'A-1',Country:'Example','Context key':'context-1','Application label':'Label',
+    Product:'GET RB','Context URN':'example.site',Round:'Initial','Map year':'2024','Map version / filename':'V502'
+  };
+  const inventory=Object.fromEntries(inventoryHeaders.map(field=>[field,assessment[field]??'']));
+  const rule={assessmentId:'A-1',contextKey:'context-1',assessmentSnapshot:assessment,inventorySnapshot:inventory};
+  const sheet=(headers,record)=>({
+    getMaxRows:()=>5,
+    getRange:(row,column,rows,width)=>{
+      const values=headers.slice(0,width).map(h=>record[h==='Model'?'Product':h]??'');
+      return row===4?{getDisplayValues:()=>[headers.slice(0,width)]}:
+        {getValues:()=>[values],getFormulas:()=>[values.map(()=> '')],getDisplayValues:()=>[values]};
+    }
+  });
+  const register={getSheetByName:name=>name==='Assessment register'
+    ?sheet(assessmentHeaders,assessment):sheet(inventoryHeaders,inventory)};
+  for(const header of ['Product','Model']){
+    assessmentHeaders[4]=header;
+    assert.equal(context.rdmReadTable(register,'Assessment register').h[4],'Product');
+    assert.doesNotThrow(()=>context.invRead(register,'Assessment register',assessmentHeaders.slice(0,7).map(h=>h==='Model'?'Product':h),0,false));
+    assert.doesNotThrow(()=>context.rdmApprovalCheckTarget(register,rule));
+  }
+  assessmentHeaders[4]='Invented';
+  assert.throws(()=>context.rdmReadTable(register,'Assessment register'),/Unexpected register headers/);
+  assert.throws(()=>context.invRead(register,'Assessment register',HEADERS['Assessment register'].split('|').slice(0,7),0,false),/Unexpected headers/);
+  assert.throws(()=>context.rdmApprovalCheckTarget(register,rule),/Unexpected register headers/);
+});
