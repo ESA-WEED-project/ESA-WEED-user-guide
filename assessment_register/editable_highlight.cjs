@@ -5,7 +5,7 @@ const {isDeepStrictEqual} = require('node:util');
 const editableMarker = '=N("WEED editable cells v1")=0';
 const importedMarker = '=N("WEED protected imported evidence v1")=0';
 const editableFill = {red: 224/255, green: 243/255, blue: 1}; // #E0F3FF
-const importedFill = {red: 221/255, green: 210/255, blue: 238/255}; // #DDD2EE
+const importedFill = {red: 217/255, green: 217/255, blue: 217/255}; // #D9D9D9
 
 function markerOf(rule) {
   const {condition} = rule.booleanRule ?? {};
@@ -72,7 +72,7 @@ function formatRule(ranges, marker, fill) {
 function ruleChanges(sheetId, rules, desired) {
   const indices = rules.flatMap((rule,index) => isManaged(rule) ? [index] : []);
   const unmanaged = rules.length - indices.length;
-  // Retain already-correct rules at the end, preserving the existing blue rule when adding lavender.
+  // Retain already-correct rules at the end, preserving the existing blue rule when adding grey.
   let keep = 0;
   while (keep < desired.length && indices[keep] === unmanaged + keep &&
     equivalent(rules[indices[keep]], desired[keep])) keep++;

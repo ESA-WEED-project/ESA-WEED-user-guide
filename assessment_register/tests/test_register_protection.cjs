@@ -121,7 +121,7 @@ test('formatting validates input tabs without replacing the existing inventory a
   assert.throws(()=>editableHighlightPreview({meta:after,values},policy),/Protection readback mismatch/);
 });
 
-test('adds a separate imported-evidence fill and retains live manual-entry colours',()=>{
+test('uses the production imported-evidence grey and retains live manual-entry colours',()=>{
   const {meta,values,policy}=highlightFixture();
   const blue=planEditableHighlights(meta,policy);
   const existing=applyHighlights(meta,blue.requests);
@@ -139,7 +139,7 @@ test('adds a separate imported-evidence fill and retains live manual-entry colou
   assert.deepEqual(evidence.Actions,[]);
   for (const {addConditionalFormatRule:{rule}} of preview.requests) {
     const {rgbColor}=rule.booleanRule.format.backgroundColorStyle;
-    assert.deepEqual(Object.values(rgbColor).map(c=>Math.round(c*255)),[221,210,238]);
+    assert.deepEqual(Object.values(rgbColor).map(c=>Math.round(c*255)),[217,217,217]);
   }
   const after=applyHighlights(existing,preview.requests);
   assert(verify(policy,after,values));
