@@ -9,7 +9,7 @@ Use the links below to open your country-filtered register views. The table show
 
 Choose your country and the sheet you need. Each link opens a named filter view for that country. The view applies to your session, so colleagues can use their own country views at the same time. Cell edits remain shared.
 
-| Country | Assessment register | Findings | Quantitative results | Reference review |
+| Country | [Assessment register](https://docs.google.com/spreadsheets/d/1HfxkSCN03wiaF6ovjMcJL-lP-BW0GjPq0HjonPsWIrs/edit#gid=1698637199) | [Findings](https://docs.google.com/spreadsheets/d/1HfxkSCN03wiaF6ovjMcJL-lP-BW0GjPq0HjonPsWIrs/edit#gid=415791595) | [Quantitative results](https://docs.google.com/spreadsheets/d/1HfxkSCN03wiaF6ovjMcJL-lP-BW0GjPq0HjonPsWIrs/edit#gid=619313710) | [Reference review](https://docs.google.com/spreadsheets/d/1HfxkSCN03wiaF6ovjMcJL-lP-BW0GjPq0HjonPsWIrs/edit#gid=1917446777) |
 | --- | --- | --- | --- | --- |
 | Cameroon | [Open](https://docs.google.com/spreadsheets/d/1HfxkSCN03wiaF6ovjMcJL-lP-BW0GjPq0HjonPsWIrs/edit#gid=1698637199&fvid=610970784) | [Open](https://docs.google.com/spreadsheets/d/1HfxkSCN03wiaF6ovjMcJL-lP-BW0GjPq0HjonPsWIrs/edit#gid=415791595&fvid=254800576) | [Open](https://docs.google.com/spreadsheets/d/1HfxkSCN03wiaF6ovjMcJL-lP-BW0GjPq0HjonPsWIrs/edit#gid=619313710&fvid=649632924) | [Open](https://docs.google.com/spreadsheets/d/1HfxkSCN03wiaF6ovjMcJL-lP-BW0GjPq0HjonPsWIrs/edit#gid=1917446777&fvid=663053092) |
 | Colombia | [Open](https://docs.google.com/spreadsheets/d/1HfxkSCN03wiaF6ovjMcJL-lP-BW0GjPq0HjonPsWIrs/edit#gid=1698637199&fvid=1491785343) | [Open](https://docs.google.com/spreadsheets/d/1HfxkSCN03wiaF6ovjMcJL-lP-BW0GjPq0HjonPsWIrs/edit#gid=415791595&fvid=1723481904) | [Open](https://docs.google.com/spreadsheets/d/1HfxkSCN03wiaF6ovjMcJL-lP-BW0GjPq0HjonPsWIrs/edit#gid=619313710&fvid=226766237) | [Open](https://docs.google.com/spreadsheets/d/1HfxkSCN03wiaF6ovjMcJL-lP-BW0GjPq0HjonPsWIrs/edit#gid=1917446777&fvid=1829603994) |
@@ -28,33 +28,33 @@ If you need a blank row for a manual entry, close the filter view to locate an u
 
 ## Register overview
 
+The sheet names link to the corresponding tabs for the four assessment sheets. The country-specific links above open filtered views of those same tabs. For **Context inventory** and **Actions**, open the [register workbook](https://docs.google.com/spreadsheets/d/1HfxkSCN03wiaF6ovjMcJL-lP-BW0GjPq0HjonPsWIrs/edit) and select the named tab; direct tab links for these supporting sheets are not included here.
+
 | Sheet | Champion User role | Automated or technical-team role |
 | --- | --- | --- |
-| **Context inventory** | Find the context and application label that correspond to the area in WEED. Request missing or unclear contexts from the team. | The WEED technical team reviews context, label and boundary changes and coordinates approved updates. |
-| **Assessment register** | Select assessment rows, record assessor and date, update progress, add a qualitative evaluation, summarize limitations and link evidence. | The register maintains the assessment identity and calculates **Overall status**. The technical team manages IDs and map metadata. |
-| **Findings** | Enter a distinct manual finding or review an imported finding. Record evidence and your confidence, severity and recommended action. | The technical team assigns IDs to manual findings. An approved import can add candidate findings from an RDM workbook. |
-| **Quantitative results** | Review imported run metadata, sample counts, metrics and the original workbook link. Summarize your interpretation and limitations on the **Assessment register**. | The technical team validates a submission and performs an approved import when that workflow is available. Imported evidence is retained with its source. |
-| **Reference review** | Record a proposed review or assess a draft row. Check independent evidence before proposing a label or action. | Eligible imports may create draft reviews. The technical team reviews proposals, manages status and coordinates any RDM update. A register edit does not change RDM. |
-| **Actions** | Update an existing action's status and follow-up evidence when assigned. | The technical team reviews findings and creates or assigns agreed actions. RDM imports do not create actions. |
+| [**Context inventory (select tab)**](https://docs.google.com/spreadsheets/d/1HfxkSCN03wiaF6ovjMcJL-lP-BW0GjPq0HjonPsWIrs/edit?gid=196497568#gid=196497568) | Find the context and application label that correspond to the area in WEED. Request missing or unclear contexts from the team. | The WEED technical team reviews context, label and boundary changes and coordinates approved updates. |
+| [**Assessment register**](https://docs.google.com/spreadsheets/d/1HfxkSCN03wiaF6ovjMcJL-lP-BW0GjPq0HjonPsWIrs/edit#gid=1698637199) | Select assessment rows, record assessor and date, update progress, add a qualitative evaluation, summarize limitations and link evidence. | The register maintains the assessment identity and calculates **Overall status**. The technical team manages IDs and map metadata. |
+| [**Findings**](https://docs.google.com/spreadsheets/d/1HfxkSCN03wiaF6ovjMcJL-lP-BW0GjPq0HjonPsWIrs/edit#gid=415791595) | Enter a distinct manual finding or review an imported finding. Record evidence and your confidence, severity and recommended action. | The technical team assigns IDs to manual findings. An approved import can add candidate findings from an RDM workbook. |
+| [**Quantitative results**](https://docs.google.com/spreadsheets/d/1HfxkSCN03wiaF6ovjMcJL-lP-BW0GjPq0HjonPsWIrs/edit#gid=619313710) | Review imported run metadata, sample counts, metrics and the original workbook link. Summarize your interpretation and limitations on the **Assessment register**. | The technical team validates a submission and performs an approved import when that workflow is available. Imported evidence is retained with its source. |
+| [**Reference review**](https://docs.google.com/spreadsheets/d/1HfxkSCN03wiaF6ovjMcJL-lP-BW0GjPq0HjonPsWIrs/edit#gid=1917446777) | Record a proposed review or assess a draft row. Check independent evidence before proposing a label or action. | Eligible imports may create draft reviews. The technical team reviews proposals, manages status and coordinates any RDM update. A register edit does not change RDM. |
+| [**Actions (select tab)**](https://docs.google.com/spreadsheets/d/1HfxkSCN03wiaF6ovjMcJL-lP-BW0GjPq0HjonPsWIrs/edit?gid=1769594832#gid=1769594832) | Update an existing action's status and follow-up evidence when assigned. | The technical team reviews findings and creates or assigns agreed actions. RDM imports do not create actions. |
 
 ## Register colour legend
 
 Use light-blue cells for Champion User entry. Fill colour identifies the role of a cell; it does not by itself mean that every cell can be edited. Protected ranges and dropdowns still apply.
 
-| Background | Meaning |
-| --- | --- |
-| Light blue `#E0F3FF` | Champion User entry cells. Manual Findings fields use this fill. On imported Findings rows, **Confidence**, **Severity**, **Action required?**, **Suggested action** and **Date** are editable and use the same fill. |
-| Light grey `#D9D9D9` | Protected imported evidence in populated **Findings**, **Quantitative results** and **Reference review** rows in the current production register. |
-| Pale mint `#F2F6F3` | Context and lookup information. |
-| Very pale blue `#EAF4FC` | Base fill used by some managed fields, including **Map year**, **Map version / filename** and **Overall status**. It does not indicate user input. |
-| Medium grey `#B7B7B7` | Managed IDs and status fields, including the generated **Finding ID** and **Review ID**, and **Reference review** status/date fields. |
-| Light green `#B7E1CD` | Conditional highlight on a few populated cells. It is not a Champion User entry cue; confirm the purpose of the isolated highlights with the register owner. |
-| Pale red `#FCE1DC` | Automatic warning for a duplicate ID. |
-| Pale amber `#FBE6C8` | Automatic warning when a context annotation is not found. |
-| Dark teal `#173C42` and dark slate `#24445C` | Table header fills; dark slate is used on RDM import views. |
-| White `#FFFFFF` | Blank background or unused cells. |
-
-<!-- Screenshot pending: ../images/map_assessment/register/assessment_registry/assessment_progress_sanitized.png. Show assessment selection and status fields; remove names, IDs, private links and unrelated rows. -->
+| Background |Cell colour| Meaning |
+| --- | --- | --- |
+|Light blue |![Light blue swatch #E0F3FF](../images/map_assessment/register/swatch-e0f3ff.svg) | Champion User entry cells. Manual Findings fields use this fill. On imported Findings rows, **Confidence**, **Severity**, **Action required?**, **Suggested action** and **Date** are editable and use the same fill. |
+|Light grey |![Light grey swatch #D9D9D9](../images/map_assessment/register/swatch-d9d9d9.svg) | Protected imported evidence in populated **Findings**, **Quantitative results** and **Reference review** rows in the current production register. |
+|Pale mint |![Pale mint swatch #F2F6F3](../images/map_assessment/register/swatch-f2f6f3.svg) | Context and lookup information. |
+|Pale blue |![Very pale blue swatch #EAF4FC](../images/map_assessment/register/swatch-eaf4fc.svg) | Base fill used by some managed fields, including **Map year**, **Map version / filename** and **Overall status**. It does not indicate user input. |
+|Medium grey |![Medium grey swatch #B7B7B7](../images/map_assessment/register/swatch-b7b7b7.svg) | Managed IDs and status fields, including the generated **Finding ID** and **Review ID**, and **Reference review** status/date fields. |
+|Light green |![Light green swatch #B7E1CD](../images/map_assessment/register/swatch-b7e1cd.svg) | Conditional highlight on a few populated cells. It is not a Champion User entry cue; confirm the purpose of isolated highlights with the register owner. |
+|Pale red |![Pale red swatch #FCE1DC](../images/map_assessment/register/swatch-fce1dc.svg) | Automatic warning for a duplicate ID. |
+Pale amber |![Pale amber swatch #FBE6C8](../images/map_assessment/register/swatch-fbe6c8.svg) | Automatic warning when a context annotation is not found. |
+|Dark teal & dark slate |![Dark teal swatch #173C42](../images/map_assessment/register/swatch-173c42.svg) ![Dark slate swatch #24445C](../images/map_assessment/register/swatch-24445c.svg) | Table header fills; dark slate is used on RDM import views. |
+| White |![White swatch #FFFFFF](../images/map_assessment/register/swatch-ffffff.svg) | Blank background or unused cells. |
 
 ## Update assessment progress
 
@@ -62,9 +62,32 @@ Find the existing **Assessment ID** for the context and model you plan to assess
 
 Update **Visual status**, **Quantitative status** and **Reference review status** as work progresses, using the dropdown options where provided. Use **Qualitative evaluation** for your judgement, **Summary / limitations** for your main observations and any methods you could not use, and **Evidence folder** for the agreed evidence location. The register calculates **Overall status**; assessment identity, **Round**, **Map year** and **Map version / filename** are managed fields.
 
-<!-- Screenshot pending: ../images/map_assessment/register/assessment_registry/assessment_evidence_sanitized.png. Show Qualitative evaluation, Summary / limitations and Evidence folder fields; hide names, IDs and private links. -->
+| Field / column | Open the register column |
+| --- | --- |
+| **Selected?** | [Open column H](https://docs.google.com/spreadsheets/d/1HfxkSCN03wiaF6ovjMcJL-lP-BW0GjPq0HjonPsWIrs/edit#gid=1698637199&range=H4) |
+| **Priority** | [Open column I](https://docs.google.com/spreadsheets/d/1HfxkSCN03wiaF6ovjMcJL-lP-BW0GjPq0HjonPsWIrs/edit#gid=1698637199&range=I4) |
+| **Assessor** | [Open column J](https://docs.google.com/spreadsheets/d/1HfxkSCN03wiaF6ovjMcJL-lP-BW0GjPq0HjonPsWIrs/edit#gid=1698637199&range=J4) |
+| **Assessment date** | [Open column K](https://docs.google.com/spreadsheets/d/1HfxkSCN03wiaF6ovjMcJL-lP-BW0GjPq0HjonPsWIrs/edit#gid=1698637199&range=K4) |
+| **Visual status** | [Open column N](https://docs.google.com/spreadsheets/d/1HfxkSCN03wiaF6ovjMcJL-lP-BW0GjPq0HjonPsWIrs/edit#gid=1698637199&range=N4) |
+| **Quantitative status** | [Open column O](https://docs.google.com/spreadsheets/d/1HfxkSCN03wiaF6ovjMcJL-lP-BW0GjPq0HjonPsWIrs/edit#gid=1698637199&range=O4) |
+| **Reference review status** | [Open column P](https://docs.google.com/spreadsheets/d/1HfxkSCN03wiaF6ovjMcJL-lP-BW0GjPq0HjonPsWIrs/edit#gid=1698637199&range=P4) |
+| **Qualitative evaluation** | [Open column R](https://docs.google.com/spreadsheets/d/1HfxkSCN03wiaF6ovjMcJL-lP-BW0GjPq0HjonPsWIrs/edit#gid=1698637199&range=R4) |
+| **Summary / limitations** | [Open column S](https://docs.google.com/spreadsheets/d/1HfxkSCN03wiaF6ovjMcJL-lP-BW0GjPq0HjonPsWIrs/edit#gid=1698637199&range=S4) |
+| **Evidence folder** | [Open column T](https://docs.google.com/spreadsheets/d/1HfxkSCN03wiaF6ovjMcJL-lP-BW0GjPq0HjonPsWIrs/edit#gid=1698637199&range=T4) |
 
-<!-- Screenshot pending: ../images/map_assessment/register/assessment_registry/assessment_status_sanitized.png. Show the user-editable fields and managed Overall status together; crop or redact personal details and assessment identifiers. -->
+![Assessment register selection and assessor fields](../images/map_assessment/register/assessment_register_sheet_overview_1.png)
+
+*Assessment register: selection and assessor columns are highlighted. The screenshot is an example of the layout; use the live register and your own country-filtered view.*
+
+![Assessment register status and evidence fields](../images/map_assessment/register/assessment_register_sheet_overview_2.png)
+
+*Assessment register: progress status, qualitative evaluation, summary and evidence columns. Overall status is managed by the register.*
+
+![Assessment register status dropdown](../images/map_assessment/register/assessment_register_sheet_overview_3_dropdown_menu.png)
+
+*Assessment register: an example of the Visual status dropdown options.*
+
+<!-- Publication review: the source captures show example IDs, a Champion User name, sample evidence filenames, and/or Google links. Replace with sanitized authentic captures before publishing these images publicly. -->
 
 ## Document a finding
 
@@ -72,8 +95,25 @@ Use one manual-entry row for each distinct issue. Select the **Assessment ID** a
 
 An approved import can add candidate findings from an RDM workbook. Imported evidence fields are protected; the light-blue **Confidence**, **Severity**, **Action required?**, **Suggested action** and **Date** fields are for Champion User review. An import may prefill **Action required?** and **Suggested action** as a starting point. Check the source workbook and add your own judgement.
 
-<!-- Screenshot pending: ../images/map_assessment/register/findings/findings_manual_sanitized.png. Show a blank manual Findings row with light-blue entry fields and no real IDs, names, evidence URLs or sensitive data. -->
-<!-- Screenshot pending: ../images/map_assessment/register/findings/findings_imported_sanitized.png. Show a sanitized imported row, distinguishing protected light-grey evidence from the editable light-blue Confidence, Severity, Action required?, Suggested action and Date fields. -->
+| Field / column | Open the Findings column |
+| --- | --- |
+| **Assessment ID** | [Open column B](https://docs.google.com/spreadsheets/d/1HfxkSCN03wiaF6ovjMcJL-lP-BW0GjPq0HjonPsWIrs/edit#gid=415791595&range=B4) |
+| **Scope** | [Open column F](https://docs.google.com/spreadsheets/d/1HfxkSCN03wiaF6ovjMcJL-lP-BW0GjPq0HjonPsWIrs/edit#gid=415791595&range=F4) |
+| **Level** | [Open column G](https://docs.google.com/spreadsheets/d/1HfxkSCN03wiaF6ovjMcJL-lP-BW0GjPq0HjonPsWIrs/edit#gid=415791595&range=G4) |
+| **Expected ecosystem code** | [Open column H](https://docs.google.com/spreadsheets/d/1HfxkSCN03wiaF6ovjMcJL-lP-BW0GjPq0HjonPsWIrs/edit#gid=415791595&range=H4) |
+| **Mapped ecosystem code** | [Open column I](https://docs.google.com/spreadsheets/d/1HfxkSCN03wiaF6ovjMcJL-lP-BW0GjPq0HjonPsWIrs/edit#gid=415791595&range=I4) |
+| **Issue category** | [Open column J](https://docs.google.com/spreadsheets/d/1HfxkSCN03wiaF6ovjMcJL-lP-BW0GjPq0HjonPsWIrs/edit#gid=415791595&range=J4) |
+| **Location / boundary link** | [Open column K](https://docs.google.com/spreadsheets/d/1HfxkSCN03wiaF6ovjMcJL-lP-BW0GjPq0HjonPsWIrs/edit#gid=415791595&range=K4) |
+| **Description / expected result** | [Open column L](https://docs.google.com/spreadsheets/d/1HfxkSCN03wiaF6ovjMcJL-lP-BW0GjPq0HjonPsWIrs/edit#gid=415791595&range=L4) |
+| **Method** | [Open column M](https://docs.google.com/spreadsheets/d/1HfxkSCN03wiaF6ovjMcJL-lP-BW0GjPq0HjonPsWIrs/edit#gid=415791595&range=M4) |
+| **Evidence link** | [Open column N](https://docs.google.com/spreadsheets/d/1HfxkSCN03wiaF6ovjMcJL-lP-BW0GjPq0HjonPsWIrs/edit#gid=415791595&range=N4) |
+| **Confidence**, **Severity**, **Action required?**, **Suggested action**, **Date** | [Open columns O–S](https://docs.google.com/spreadsheets/d/1HfxkSCN03wiaF6ovjMcJL-lP-BW0GjPq0HjonPsWIrs/edit#gid=415791595&range=O4:S4) |
+
+![Findings sheet with editable review fields](../images/map_assessment/register/findings_sheet_overview.png)
+
+*Findings sheet: the light-blue review fields are outlined; imported evidence fields remain protected.*
+
+<!-- Publication review: this source capture includes example finding IDs, evidence links and imported values. Replace with a sanitized authentic capture before publishing. -->
 
 ## Submit and review quantitative results
 
@@ -81,7 +121,11 @@ Keep each original RDM Excel export unchanged and retain its original filename. 
 
 The technical team checks the workbook, confirms the assessment match and carries out an approved import when the controlled import workflow is available. Do not treat uploading a workbook as confirmation that it has been imported. After the team confirms processing, review the run in **RDM imports**. **Imported** or **Already imported** indicates a recorded result; contact the team about **Requires review**. In **Quantitative results**, check the run ID, Assessment ID, validation method, level, scope, sample counts, accuracy metrics and original Excel link. Record your interpretation and limitations in **Summary / limitations** on the assessment row.
 
-<!-- Screenshot pending: ../images/map_assessment/register/quantitative_results_sanitized.png. Show a sanitized imported result and its metadata; remove run IDs, personal data and private workbook URLs. -->
+![Quantitative results sheet](../images/map_assessment/register/quantitative_results_sheet_overview.png)
+
+*Quantitative results sheet: review imported run metadata and metrics here; this sheet is protected, and user interpretations belong in the Assessment register.*
+
+<!-- Publication review: this source capture includes a run ID, example assessment identifiers and reference data metadata. Replace with a sanitized authentic capture before publishing. -->
 
 ## Propose a reference data review
 
@@ -89,12 +133,25 @@ Use a manual row or review a draft created by an eligible import. On a manual ro
 
 For an eligible **Onsite** import with identifiable disagreements, the importer may create draft review rows with point and collection details, the current reference label, the observed disagreement and source evidence links. For runs with more than 100 point disagreements, review them in the original workbook; quantitative results may still be imported. **Offsite** runs do not generate individual point-review rows. On an imported row, use the designated editable **Proposed label** and **Proposed action** fields to record your recommendation. Check independent evidence before proposing a correction. Register entries do not update RDM.
 
-<!-- Screenshot pending: ../images/map_assessment/register/reference_review_sanitized.png. Show the user-editable proposal fields and managed status clearly, with IDs and personal or location-sensitive details removed. -->
+| Field / column | Open the Reference review column |
+| --- | --- |
+| **Assessment ID** | [Open column B](https://docs.google.com/spreadsheets/d/1HfxkSCN03wiaF6ovjMcJL-lP-BW0GjPq0HjonPsWIrs/edit#gid=1917446777&range=B4) |
+| **RDM point ID**, **Collection ID**, **Current label** | [Open columns E–G](https://docs.google.com/spreadsheets/d/1HfxkSCN03wiaF6ovjMcJL-lP-BW0GjPq0HjonPsWIrs/edit#gid=1917446777&range=E4:G4) |
+| **Proposed label** | [Open column H](https://docs.google.com/spreadsheets/d/1HfxkSCN03wiaF6ovjMcJL-lP-BW0GjPq0HjonPsWIrs/edit#gid=1917446777&range=H4) |
+| **Review reason**, **Evidence link** | [Open columns I–J](https://docs.google.com/spreadsheets/d/1HfxkSCN03wiaF6ovjMcJL-lP-BW0GjPq0HjonPsWIrs/edit#gid=1917446777&range=I4:J4) |
+| **Proposed action** | [Open column K](https://docs.google.com/spreadsheets/d/1HfxkSCN03wiaF6ovjMcJL-lP-BW0GjPq0HjonPsWIrs/edit#gid=1917446777&range=K4) |
+| **Comments** | [Open column N](https://docs.google.com/spreadsheets/d/1HfxkSCN03wiaF6ovjMcJL-lP-BW0GjPq0HjonPsWIrs/edit#gid=1917446777&range=N4) |
+
+![Reference review sheet with proposal fields](../images/map_assessment/register/reference_review_sheet_overview.png)
+
+*Reference review sheet: proposed label and proposed action are editable; status and RDM update date are managed.*
+
+<!-- Publication review: this source capture includes point identifiers, evidence links and imported review details. Replace with a sanitized authentic capture before publishing. -->
 
 ## Review progress and follow up
 
 Use the **Dashboard** to review participation and assessment coverage. Its indicators describe progress against selected areas and available maps; they are not a ranking of national map quality.
 
-The WEED technical team reviews findings and records agreed improvements in **Actions**. If you are responsible for follow-up, update an existing action's **Status**, **Follow-up assessment ID / evidence** and **Outcome / notes**. When revised products are available, reassess relevant areas or ecosystem classes as requested. Preserve earlier results and use the designated follow-up assessment to record the revised map version and evidence. Record changes in validation method, reference dataset or geographic extent before comparing results.
+The WEED technical team reviews findings and records agreed improvements in **Actions**. If you are responsible for follow-up, update an existing action's **[Status](https://docs.google.com/spreadsheets/d/1HfxkSCN03wiaF6ovjMcJL-lP-BW0GjPq0HjonPsWIrs/edit)**, **[Follow-up assessment ID / evidence](https://docs.google.com/spreadsheets/d/1HfxkSCN03wiaF6ovjMcJL-lP-BW0GjPq0HjonPsWIrs/edit)** and **[Outcome / notes](https://docs.google.com/spreadsheets/d/1HfxkSCN03wiaF6ovjMcJL-lP-BW0GjPq0HjonPsWIrs/edit)**. These links open the workbook; select the **Actions** tab because a direct tab/column link has not been verified. When revised products are available, reassess relevant areas or ecosystem classes as requested. Preserve earlier results and use the designated follow-up assessment to record the revised map version and evidence. Record changes in validation method, reference dataset or geographic extent before comparing results.
 
 Share supporting files through the evidence route agreed with the WEED technical team and link them from the relevant register entry. Do not include credentials or sensitive personal data. Confirm access permissions before sharing evidence.
