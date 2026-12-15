@@ -2,6 +2,13 @@
 
 This guide explains how Champion Users assess ecosystem maps produced by WEED (World Ecosystem Extent Dynamics), using local knowledge alongside the maps, input data and validation results available for each product.
 
+## Contents
+
+1. [How the three components fit together](#how-the-three-components-fit-together)
+2. [Start an assessment](#start-an-assessment)
+3. [Data Viewer guide](data_viewer.md)
+4. [Related access guides](#related-access-guides)
+
 ## How the three components fit together
 
 | Component | Champion User activity | Technical or automated activity |
@@ -9,6 +16,8 @@ This guide explains how Champion Users assess ecosystem maps produced by WEED (W
 | [WEED application](weed_application.md) | Explore the country and local area, request or view the ecosystem product, and assess the map visually. | WEED computes requested maps and presents product data, documentation and model dataflows. A new computation may be required before a map can be validated in RDM. |
 | [Reference Data Module (RDM)](reference_data_module.md) | Where suitable maps and reference data are available, calculate agreement statistics and investigate sampled disagreements. | RDM produces validation outputs. A Champion User preserves and submits the original Excel export through the route agreed with the technical team. |
 | [Champion User Assessment Register](assessment_register.md) | Select assessments, record qualitative findings and progress, and link supporting evidence. | The WEED technical team confirms assessment associations, performs controlled imports where available, reviews proposals and coordinates follow-up actions. |
+
+For a country-wide QGIS view of a model's data at its original resolution, see the optional [Data Viewer guide](data_viewer.md).
 
 ## Start an assessment
 

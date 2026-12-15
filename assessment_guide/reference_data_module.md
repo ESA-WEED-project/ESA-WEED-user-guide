@@ -1,6 +1,20 @@
 # Reference Data Module: quantitative validation and reference data review
 
-**Guide navigation:** [Overview](README.md) · [WEED application](weed_application.md) · [RDM](reference_data_module.md) · [Assessment Register](assessment_register.md)
+**Guide navigation:** [Overview](README.md) · [WEED application](weed_application.md) · [Data Viewer](data_viewer.md) · [RDM](reference_data_module.md) · [Assessment Register](assessment_register.md)
+
+## Contents
+
+1. [Open RDM](#open-rdm)
+2. [Configure the validation](#configure-the-validation)
+3. [Generate and download the result](#generate-and-download-the-result)
+4. [Understand the Excel workbook](#understand-the-excel-workbook)
+   1. [How to read a confusion matrix](#how-to-read-a-confusion-matrix)
+   2. [Understand the accuracy indicators](#understand-the-accuracy-indicators)
+   3. [Worked example for Level 3](#worked-example-for-level-3)
+   4. [Compare accuracy across hierarchical levels](#compare-accuracy-across-hierarchical-levels)
+   5. [Consider the limitations of the quantitative results](#consider-the-limitations-of-the-quantitative-results)
+5. [Identify individual disagreements and assess reference data quality](#identify-individual-disagreements-and-assess-reference-data-quality)
+6. [Review reference data](#review-reference-data)
 
 Use RDM when suitable maps and reference samples are available. You can produce a useful visual assessment even if a quantitative check is impractical. Document any limitations in the register.
 
