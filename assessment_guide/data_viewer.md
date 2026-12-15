@@ -10,7 +10,7 @@ Use it as a detailed view alongside the WEED application. It does not run a mode
 
 ## Open the downloaded project
 
-1. In WEED, download the Data Viewer package for the country and model you want to inspect ().
+1. In WEED, download the Data Viewer package for the country and model you want to inspect (https://github.com/ESA-WEED-project/ESA-WEED-user-guide/blob/docs/champion-guide-restructure/images/aries_app_use/country_overview/6.%20data_viewer_download.png) [Download the data viewer from the WEED app](https://github.com/ESA-WEED-project/ESA-WEED-user-guide/blob/docs/champion-guide-restructure/assessment_guide/weed_application.md#compare-maps-in-a-gis-optional).
 2. Extract the compressed package. Keep the QGIS project and its companion files together in the extracted folder.
 3. Open the QGIS project in QGIS. The package includes the project, layer style files and a project macro script.
 
@@ -42,7 +42,7 @@ The screenshots show the installation command and a successful package installat
 
 ![OSGeo4W Shell displaying a QGIS project error traceback with an ItemSearch items AttributeError](../images/map_assessment/data_viewer/data_viewer_opne_qgis_project_troubleshooting_error.png)
 
-*The supplied error screenshot shows `AttributeError: 'ItemSearch' object has no attribute 'items'`, whichis caused by the lack of the missing `pystac_client` module. If this or any other errorremains after the installation and restart steps, share the full traceback with the WEED technical team.*
+*The supplied error screenshot shows `AttributeError: 'ItemSearch' object has no attribute 'items'`, which is caused by the lack of the missing `pystac_client` module. If this or any other error remains after the installation and restart steps, share the full traceback with the WEED technical team.*
 
 ![OSGeo4W Shell running pip install pystac-client](../images/map_assessment/data_viewer/data_viewer_opne_qgis_project_troubleshooting_pystac.png)
 
