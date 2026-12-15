@@ -1,6 +1,18 @@
 # WEED application: product exploration and qualitative assessment
 
-**Guide navigation:** [Overview](README.md) · [WEED application](weed_application.md) · [RDM](reference_data_module.md) · [Assessment Register](assessment_register.md)
+**Guide navigation:** [Overview](README.md) · [WEED application](weed_application.md) · [Data Viewer](data_viewer.md) · [RDM](reference_data_module.md) · [Assessment Register](assessment_register.md)
+
+## Contents
+
+1. [Open WEED and choose a country](#open-weed-and-choose-a-country)
+2. [Check computation coverage in the country overview](#check-computation-coverage-in-the-country-overview-optional)
+3. [Select the local area and request a product](#select-the-local-area-and-request-a-product)
+4. [Explore the result in Data, Documentation and Dataflow](#explore-the-result-in-data-documentation-and-dataflow)
+   1. [View data](#view-data)
+   2. [View documentation](#view-documentation)
+   3. [View data flow](#view-data-flow)
+5. [Perform a visual assessment](#perform-a-visual-assessment)
+6. [Compare maps in a GIS](#compare-maps-in-a-gis-optional)
 
 ## Open WEED and choose a country
 
@@ -207,5 +219,15 @@ When you identify a potential issue, record the location, mapped class, expected
 
 ## Compare maps in a GIS (optional)
 
-If an original-resolution map is available to download, you can inspect it in a GIS such as QGIS and compare it with your own spatial data. Check the coordinate reference system, year, spatial resolution, extent and typology. Use the legend for the product and level you are assessing when interpreting class codes.
+From a country overview, download the national Data Viewer package for the model you want to inspect. Select **Download Rule-Based** or **Download Machine Learning**, as appropriate. The package is a QGIS project for the whole country and shows the selected model's data at its original resolution.
+
+![Cameroon country overview with the Download Rule-Based and Download Machine Learning buttons](../images/aries_app_use/country_overview/6.%20data_viewer_download.png)
+
+*Choose the download button for the model you want to inspect in QGIS.*
+
+![WEED confirmation that the Rule-Based Data Viewer ZIP package has downloaded](../images/aries_app_use/country_overview/7.%20data_viewer_download_2.png)
+
+*WEED confirms that the Data Viewer package was downloaded to the local download folder.*
+
+Open the ZIP package in QGIS and compare the national model data with your own spatial information. Check the coordinate reference system, year, spatial resolution, extent and typology. Use the legend for the product and level you are assessing when interpreting class codes. See the [Data Viewer guide](data_viewer.md) for extraction, project opening and troubleshooting instructions.
 

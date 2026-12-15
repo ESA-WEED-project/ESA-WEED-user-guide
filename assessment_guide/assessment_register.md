@@ -1,6 +1,6 @@
 # Champion User Assessment Register: record findings and progress
 
-**Guide navigation:** [Overview](README.md) · [WEED application](weed_application.md) · [RDM](reference_data_module.md) · [Assessment Register](assessment_register.md)
+**Guide navigation:** [Overview](README.md) · [WEED application](weed_application.md) · [Data Viewer](data_viewer.md) · [RDM](reference_data_module.md) · [Assessment Register](assessment_register.md)· [Folder to import confusion matrices](https://drive.google.com/drive/folders/1kUy358NXlbysB-UqJIrwNP1NIL7ws40F?usp=sharing)
 
 Use the links below to open your country-filtered register views. The table shows how the register supports assessment choices, findings, interpretation and agreed follow-up. Filter views affect your own view; changes to cells are shared with other users.
 
@@ -9,7 +9,7 @@ Use the links below to open your country-filtered register views. The table show
 
 Choose your country and the sheet you need. Each link opens a named filter view for that country. The view applies to your session, so colleagues can use their own country views at the same time. Cell edits remain shared.
 
-| Country | [Assessment register](https://docs.google.com/spreadsheets/d/1HfxkSCN03wiaF6ovjMcJL-lP-BW0GjPq0HjonPsWIrs/edit#gid=1698637199) | [Findings](https://docs.google.com/spreadsheets/d/1HfxkSCN03wiaF6ovjMcJL-lP-BW0GjPq0HjonPsWIrs/edit#gid=415791595) | [Quantitative results](https://docs.google.com/spreadsheets/d/1HfxkSCN03wiaF6ovjMcJL-lP-BW0GjPq0HjonPsWIrs/edit#gid=619313710) | [Reference review](https://docs.google.com/spreadsheets/d/1HfxkSCN03wiaF6ovjMcJL-lP-BW0GjPq0HjonPsWIrs/edit#gid=1917446777) |
+| Country | [Context inventory](https://docs.google.com/spreadsheets/d/1HfxkSCN03wiaF6ovjMcJL-lP-BW0GjPq0HjonPsWIrs/edit#gid=196497568) |[Assessment register](https://docs.google.com/spreadsheets/d/1HfxkSCN03wiaF6ovjMcJL-lP-BW0GjPq0HjonPsWIrs/edit#gid=1698637199) | [Findings](https://docs.google.com/spreadsheets/d/1HfxkSCN03wiaF6ovjMcJL-lP-BW0GjPq0HjonPsWIrs/edit#gid=415791595) | [Quantitative results](https://docs.google.com/spreadsheets/d/1HfxkSCN03wiaF6ovjMcJL-lP-BW0GjPq0HjonPsWIrs/edit#gid=619313710) | [Reference review](https://docs.google.com/spreadsheets/d/1HfxkSCN03wiaF6ovjMcJL-lP-BW0GjPq0HjonPsWIrs/edit#gid=1917446777) |
 | --- | --- | --- | --- | --- |
 | Cameroon | [Open](https://docs.google.com/spreadsheets/d/1HfxkSCN03wiaF6ovjMcJL-lP-BW0GjPq0HjonPsWIrs/edit#gid=1698637199&fvid=610970784) | [Open](https://docs.google.com/spreadsheets/d/1HfxkSCN03wiaF6ovjMcJL-lP-BW0GjPq0HjonPsWIrs/edit#gid=415791595&fvid=254800576) | [Open](https://docs.google.com/spreadsheets/d/1HfxkSCN03wiaF6ovjMcJL-lP-BW0GjPq0HjonPsWIrs/edit#gid=619313710&fvid=649632924) | [Open](https://docs.google.com/spreadsheets/d/1HfxkSCN03wiaF6ovjMcJL-lP-BW0GjPq0HjonPsWIrs/edit#gid=1917446777&fvid=663053092) |
 | Colombia | [Open](https://docs.google.com/spreadsheets/d/1HfxkSCN03wiaF6ovjMcJL-lP-BW0GjPq0HjonPsWIrs/edit#gid=1698637199&fvid=1491785343) | [Open](https://docs.google.com/spreadsheets/d/1HfxkSCN03wiaF6ovjMcJL-lP-BW0GjPq0HjonPsWIrs/edit#gid=415791595&fvid=1723481904) | [Open](https://docs.google.com/spreadsheets/d/1HfxkSCN03wiaF6ovjMcJL-lP-BW0GjPq0HjonPsWIrs/edit#gid=619313710&fvid=226766237) | [Open](https://docs.google.com/spreadsheets/d/1HfxkSCN03wiaF6ovjMcJL-lP-BW0GjPq0HjonPsWIrs/edit#gid=1917446777&fvid=1829603994) |
@@ -134,7 +134,7 @@ An approved import can add candidate findings from a confusion matrix. Imported 
 
 <!-- Publication review: this source capture includes example finding IDs, evidence links and imported values. Replace with a sanitized authentic capture before publishing. -->
 
-## Submit and review quantitative results
+## Submit and review quantitative results (request import of connfusion matrix)
 
 Keep each original RDM Excel export unchanged and retain its original filename. Use a separate working copy for analysis. Submit the workbook through the current route agreed with the WEED technical team, and identify the related **Assessment ID** and **RDM run ID** or exact filename. Flag any uncertainty about the match.
 

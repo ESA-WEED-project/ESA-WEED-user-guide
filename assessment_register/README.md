@@ -139,3 +139,18 @@ New imports populate the count columns once the headers are installed.
 Existing evidence and manual findings keep their current values. Counts for
 historic evidence require a separate backfill from verified sources. The
 importer continues to support registers where these columns are absent.
+
+### Plan Context inventory country views
+
+`node plan_context_inventory_views.cjs <local-register-snapshot.json> [additional country ...]`
+creates a local-only plan for country-specific **Context inventory** filter views.
+The snapshot must contain `spreadsheetId`, `sheets` metadata (including the
+Context inventory sheet's `filterViews`), and `values['Context inventory']`
+covering the header and data rows. The planner discovers country names from
+column A and adds an exact `TEXT_EQ` filter for each country without a matching
+`WEED | Context inventory | <country>` view. Optional country arguments support
+planned countries that do not yet have inventory rows. The JSON includes
+`addFilterView` requests and links for views that already exist; the Sheets API
+assigns IDs to newly added views, so retrieve the updated metadata to produce
+their `fvid` links. Review requests and target IDs before any separately
+approved production write. The script only prints a plan and never applies it.
