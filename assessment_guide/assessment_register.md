@@ -32,29 +32,36 @@ The sheet names link to the corresponding tabs for the four assessment sheets. T
 
 | Sheet | Champion User role | Automated or technical-team role |
 | --- | --- | --- |
-| [**Context inventory (select tab)**](https://docs.google.com/spreadsheets/d/1HfxkSCN03wiaF6ovjMcJL-lP-BW0GjPq0HjonPsWIrs/edit?gid=196497568#gid=196497568) | Find the context and application label that correspond to the area in WEED. Request missing or unclear contexts from the team. | The WEED technical team reviews context, label and boundary changes and coordinates approved updates. |
-| [**Assessment register**](https://docs.google.com/spreadsheets/d/1HfxkSCN03wiaF6ovjMcJL-lP-BW0GjPq0HjonPsWIrs/edit#gid=1698637199) | Select assessment rows, record assessor and date, update progress, add a qualitative evaluation, summarize limitations and link evidence. | The register maintains the assessment identity and calculates **Overall status**. The technical team manages IDs and map metadata. |
-| [**Findings**](https://docs.google.com/spreadsheets/d/1HfxkSCN03wiaF6ovjMcJL-lP-BW0GjPq0HjonPsWIrs/edit#gid=415791595) | Enter a distinct manual finding or review an imported finding. Record evidence and your confidence, severity and recommended action. | The technical team assigns IDs to manual findings. An approved import can add candidate findings from an RDM workbook. |
-| [**Quantitative results**](https://docs.google.com/spreadsheets/d/1HfxkSCN03wiaF6ovjMcJL-lP-BW0GjPq0HjonPsWIrs/edit#gid=619313710) | Review imported run metadata, sample counts, metrics and the original workbook link. Summarize your interpretation and limitations on the **Assessment register**. | The technical team validates a submission and performs an approved import when that workflow is available. Imported evidence is retained with its source. |
+| [**Context inventory (select tab)**](https://docs.google.com/spreadsheets/d/1HfxkSCN03wiaF6ovjMcJL-lP-BW0GjPq0HjonPsWIrs/edit?gid=196497568#gid=196497568) | Find the context and application label that correspond to the area in WEED application. Request missing or unclear contexts from the team. | The WEED technical team reviews context, label and boundary changes and coordinates approved updates. |
+| [**Assessment register**](https://docs.google.com/spreadsheets/d/1HfxkSCN03wiaF6ovjMcJL-lP-BW0GjPq0HjonPsWIrs/edit#gid=1698637199) | Select assessment rows, record **assessor** and **date**, update **progress**, add a **qualitative evaluation**, **summarize limitations** and **link evidence**. | The register automatically maintains the assessment identity and calculates Overall status. The technical team manages IDs and map metadata. |
+| [**Findings**](https://docs.google.com/spreadsheets/d/1HfxkSCN03wiaF6ovjMcJL-lP-BW0GjPq0HjonPsWIrs/edit#gid=415791595) | Enter a distinct manual finding or **review an imported finding**. Record evidence and your **confidence**, **severity** and **recommended action**. | The technical team assigns IDs to manual findings. An approved import can add candidate findings from an RDM workbook. |
+| [**Quantitative results**](https://docs.google.com/spreadsheets/d/1HfxkSCN03wiaF6ovjMcJL-lP-BW0GjPq0HjonPsWIrs/edit#gid=619313710) | Review imported run metadata, sample counts, metrics and the original workbook link. Summarize your **interpretation and limitations** on the **Assessment register**. | The technical team validates a submission and performs an approved import when that workflow is available. Imported evidence is retained with its source. |
 | [**Reference review**](https://docs.google.com/spreadsheets/d/1HfxkSCN03wiaF6ovjMcJL-lP-BW0GjPq0HjonPsWIrs/edit#gid=1917446777) | Record a proposed review or assess a draft row. Check independent evidence before proposing a label or action. | Eligible imports may create draft reviews. The technical team reviews proposals, manages status and coordinates any RDM update. A register edit does not change RDM. |
 | [**Actions (select tab)**](https://docs.google.com/spreadsheets/d/1HfxkSCN03wiaF6ovjMcJL-lP-BW0GjPq0HjonPsWIrs/edit?gid=1769594832#gid=1769594832) | Update an existing action's status and follow-up evidence when assigned. | The technical team reviews findings and creates or assigns agreed actions. RDM imports do not create actions. |
 
 ## Register colour legend
 
-Use light-blue cells for Champion User entry. Fill colour identifies the role of a cell; it does not by itself mean that every cell can be edited. Protected ranges and dropdowns still apply.
+The five role colours below describe how a cell is used. A fill does not grant edit access: protected ranges and dropdown validation still apply.
 
-| Background |Cell colour| Meaning |
+| Background | Cell colour | Meaning |
 | --- | --- | --- |
-|Light blue |![Light blue swatch #E0F3FF](../images/map_assessment/register/swatch-e0f3ff.svg) | Champion User entry cells. Manual Findings fields use this fill. On imported Findings rows, **Confidence**, **Severity**, **Action required?**, **Suggested action** and **Date** are editable and use the same fill. |
-|Light grey |![Light grey swatch #D9D9D9](../images/map_assessment/register/swatch-d9d9d9.svg) | Protected imported evidence in populated **Findings**, **Quantitative results** and **Reference review** rows in the current production register. |
-|Pale mint |![Pale mint swatch #F2F6F3](../images/map_assessment/register/swatch-f2f6f3.svg) | Context and lookup information. |
-|Pale blue |![Very pale blue swatch #EAF4FC](../images/map_assessment/register/swatch-eaf4fc.svg) | Base fill used by some managed fields, including **Map year**, **Map version / filename** and **Overall status**. It does not indicate user input. |
-|Medium grey |![Medium grey swatch #B7B7B7](../images/map_assessment/register/swatch-b7b7b7.svg) | Managed IDs and status fields, including the generated **Finding ID** and **Review ID**, and **Reference review** status/date fields. |
-|Light green |![Light green swatch #B7E1CD](../images/map_assessment/register/swatch-b7e1cd.svg) | Conditional highlight on a few populated cells. It is not a Champion User entry cue; confirm the purpose of isolated highlights with the register owner. |
-|Pale red |![Pale red swatch #FCE1DC](../images/map_assessment/register/swatch-fce1dc.svg) | Automatic warning for a duplicate ID. |
-Pale amber |![Pale amber swatch #FBE6C8](../images/map_assessment/register/swatch-fbe6c8.svg) | Automatic warning when a context annotation is not found. |
-|Dark teal & dark slate |![Dark teal swatch #173C42](../images/map_assessment/register/swatch-173c42.svg) ![Dark slate swatch #24445C](../images/map_assessment/register/swatch-24445c.svg) | Table header fills; dark slate is used on RDM import views. |
-| White |![White swatch #FFFFFF](../images/map_assessment/register/swatch-ffffff.svg) | Blank background or unused cells. |
+| Light blue | ![Light blue swatch #E0F3FF](../images/map_assessment/register/swatch-e0f3ff.svg) | Champion User entry or review fields, whether blank or already filled. |
+| Light green | ![Light green swatch #B7E1CD](../images/map_assessment/register/swatch-b7e1cd.svg) | Formula cells and populated automatically managed or imported cells, including confusion-matrix evidence. Formula cells can be green even when their displayed result is blank. |
+| Light yellow | ![Light yellow swatch #FBE6C8](../images/map_assessment/register/swatch-fbe6c8.svg) | Blank fields in an active row that are reserved for managed or imported data. Do not fill these manually. The same fill warns when a context annotation is not found. |
+| Light grey | ![Light grey swatch #D9D9D9](../images/map_assessment/register/swatch-d9d9d9.svg) | Example rows provided to illustrate how to use the register. |
+| Pale red | ![Pale red swatch #FCE1DC](../images/map_assessment/register/swatch-fce1dc.svg) | Automatic warning for a duplicate ID or an Assessment ID that does not match the Assessment register list. |
+
+Other fills may still appear on blank or inactive cells because older static formatting remains in the register. These are not editing cues:
+
+| Background | Cell colour | Meaning |
+| --- | --- | --- |
+| Pale mint | ![Pale mint swatch #F2F6F3](../images/map_assessment/register/swatch-f2f6f3.svg) | Older base fill used in some context and lookup cells. |
+| Pale blue | ![Pale blue swatch #EAF4FC](../images/map_assessment/register/swatch-eaf4fc.svg) | Older base fill that may remain on some managed or blank cells. |
+| Medium grey | ![Medium grey swatch #B7B7B7](../images/map_assessment/register/swatch-b7b7b7.svg) | Older base fill that may remain on some generated ID or status cells. |
+| Dark teal and dark slate | ![Dark teal swatch #173C42](../images/map_assessment/register/swatch-173c42.svg) ![Dark slate swatch #24445C](../images/map_assessment/register/swatch-24445c.svg) | Table header fills; dark slate is also used on RDM import views. |
+| White | ![White swatch #FFFFFF](../images/map_assessment/register/swatch-ffffff.svg) | Blank background or unused cells. |
+
+``TODO:Clean up register to make sure there are no such cases``
 
 ## Update assessment progress
 
@@ -91,13 +98,15 @@ Update **Visual status**, **Quantitative status** and **Reference review status*
 
 ## Document a finding
 
-Use one manual-entry row for each distinct issue. Select the **Assessment ID** and enter **Scope**, **Level**, **Issue category**, **Location / boundary link**, **Description / expected result**, **Method**, **Evidence link**, **Expected ecosystem code** and **Mapped ecosystem code**, as applicable. Add **Confidence**, **Severity**, **Action required?**, **Suggested action** and **Date** when useful. The register looks up **Country**, **Model** and **Context key** from the Assessment ID; the technical team assigns the **Finding ID**. Use an existing finding when following up on the same issue rather than creating a duplicate.
+Findings can eb added manually or it quantitative assessment cna be generated automatically whne a ocnfusino matrix is imported (saved in the dedicated folder and notify the technical team for that conufsion matrix to be imported in th eregister).
 
-An approved import can add candidate findings from an RDM workbook. Imported evidence fields are protected; the light-blue **Confidence**, **Severity**, **Action required?**, **Suggested action** and **Date** fields are for Champion User review. An import may prefill **Action required?** and **Suggested action** as a starting point. Check the source workbook and add your own judgement.
+If you decide to add it _manually_ use a manual-entry row for each distinct issue, select the **Assessment ID** and enter **Scope**, **Level**, **Issue category**, **Location / boundary link**, **Description / expected result**, **Method**, **Evidence link**, **Expected ecosystem code** and **Mapped ecosystem code**, as applicable (NB: these fields are automatically filled in when a confusion matrix is imported). The rest of the fields, require the user to report on: **Confidence**, **Severity**, **Action required?**, **Suggested action** and **Date**. The register looks up **Country**, **Model** and **Context key** from the Assessment ID; the technical team assigns the **Finding ID**. Use an existing finding when following up on the same issue rather than creating a duplicate.
 
-| Field / column | Open the Findings column |
-| --- | --- |
-| **Assessment ID** | [Open column B](https://docs.google.com/spreadsheets/d/1HfxkSCN03wiaF6ovjMcJL-lP-BW0GjPq0HjonPsWIrs/edit#gid=415791595&range=B4) |
+An approved import can add candidate findings from a confusion matrix. Imported evidence fields are protected; the light-blue **Confidence**, **Severity**, **Action required?**, **Suggested action** and **Date** fields are for Champion User review. An import may prefill **Action required?** and **Suggested action** as a starting point. Check the source workbook and add your own judgement.
+
+| Field / column | Open the Findings column|
+| --- | --- | 
+| **Assessment ID** | [Open column B](https://docs.google.com/spreadsheets/d/1HfxkSCN03wiaF6ovjMcJL-lP-BW0GjPq0HjonPsWIrs/edit#gid=415791595&range=B4)|
 | **Scope** | [Open column F](https://docs.google.com/spreadsheets/d/1HfxkSCN03wiaF6ovjMcJL-lP-BW0GjPq0HjonPsWIrs/edit#gid=415791595&range=F4) |
 | **Level** | [Open column G](https://docs.google.com/spreadsheets/d/1HfxkSCN03wiaF6ovjMcJL-lP-BW0GjPq0HjonPsWIrs/edit#gid=415791595&range=G4) |
 | **Expected ecosystem code** | [Open column H](https://docs.google.com/spreadsheets/d/1HfxkSCN03wiaF6ovjMcJL-lP-BW0GjPq0HjonPsWIrs/edit#gid=415791595&range=H4) |
@@ -108,6 +117,16 @@ An approved import can add candidate findings from an RDM workbook. Imported evi
 | **Method** | [Open column M](https://docs.google.com/spreadsheets/d/1HfxkSCN03wiaF6ovjMcJL-lP-BW0GjPq0HjonPsWIrs/edit#gid=415791595&range=M4) |
 | **Evidence link** | [Open column N](https://docs.google.com/spreadsheets/d/1HfxkSCN03wiaF6ovjMcJL-lP-BW0GjPq0HjonPsWIrs/edit#gid=415791595&range=N4) |
 | **Confidence**, **Severity**, **Action required?**, **Suggested action**, **Date** | [Open columns O–S](https://docs.google.com/spreadsheets/d/1HfxkSCN03wiaF6ovjMcJL-lP-BW0GjPq0HjonPsWIrs/edit#gid=415791595&range=O4:S4) |
+
+| Field / column | How to fill it in
+| --- | --- |
+|**Assessment ID**| Use Assessment ID from the Assessment Register, either select an option form the dropdwon menu ![finding_register_assessment_id_fillin_instructions](../images/map_assessment/register/findings/finding_register_assessment_id_fillin_instructions.png) or type in the context and select the one assessed ![finding_register_assessment_id_fillin_instructions_2](../images/map_assessment/register/findings/finding_register_assessment_id_fillin_instructions_2.png)
+| **Scope**,**Level**,**Expected ecosystem code**,**Mapped ecosystem code**,**Issue category**,**Location / boundary link**, Description / expected result, **Method**, **Evidence link**| Automatically filled in when the confusion matrix is imported, otherwise select an option from the dropdown-menu|
+|**Confidence**, **Severity**, **Action required?**, **Suggested action**, **Date** | Always require User input |
+
+
+
+![Finding_register_dropdown_menu_fillin_instructions] (../images/map_assessment/register/findings/finding_register_dropdown_menu_fillin_instructions.png)
 
 ![Findings sheet with editable review fields](../images/map_assessment/register/findings_sheet_overview.png)
 
