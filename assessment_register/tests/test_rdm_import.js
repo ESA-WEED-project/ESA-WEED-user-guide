@@ -9,7 +9,7 @@ const cases={1038:['GET RB','Onsite','Polygon',[28,28,28],[93,93,86],28,4],1048:
 const headers=copy(evalJS('RDM_HEADERS'));const result=[];
 // In-memory sheet mock exercises planning and generated batch updates, not Google services.
 function mock(p,id,country){
- const sheets={};let sid=0;for(const [name,h] of Object.entries(headers)){const vals=Array.from({length:1000},()=>Array(h.length).fill('')),forms=vals.map(r=>r.map(()=>''));const sh={id:++sid,name,vals,forms,getSheetId(){return this.id},getMaxRows(){return 1004},getRange(row,col,n,m){return {getDisplayValues:()=>[h],getValues:()=>vals,getFormulas:()=>forms}}};sheets[name]=sh;}
+ const sheets={};let sid=0;for(const [name,h] of Object.entries(headers)){const vals=Array.from({length:1000},()=>Array(h.length).fill('')),forms=vals.map(r=>r.map(()=>''));const sh={id:++sid,name,vals,forms,getSheetId(){return this.id},getMaxRows(){return 1004},getMaxColumns(){return h.length},getRange(row,col,n,m){return {getDisplayValues:()=>[h],getValues:()=>vals,getFormulas:()=>forms}}};sheets[name]=sh;}
  const a=sheets['Assessment register'].vals[0];Object.assign(a,{0:id,1:country,2:'test-context',4:p.model.product,11:p.model.year,12:p.model.version});return {getSheetByName:n=>sheets[n],sheets};
 }
 function apply(ss,req){for(const {updateCells:u} of req){const sh=Object.values(ss.sheets).find(s=>s.id===u.start.sheetId);const i=u.start.rowIndex-4;u.rows[0].values.forEach((v,j)=>{const x=v.userEnteredValue||{};sh.vals[i][j]=x.stringValue??x.numberValue??'';sh.forms[i][j]=x.formulaValue||'';});}}

@@ -95,7 +95,7 @@ Prepare a read-only preview from this directory.
 pixi run --locked node register_protection.cjs format-preview --mode TEST
 ```
 
-Use `--mode PRODUCTION` for a separate, read-only production preview. The command checks the current row IDs and headers against the managed protections on tabs with user entry fields. It stops if the protections differ from the policy or another hard protection overlaps an editable range. The private `02-editable-highlight-preview.json` journal contains the exact ranges and proposed Google Sheets requests for the pale-blue background (`#E0F3FF`). The same preview uses muted lavender (#DDD2EE) for protected data columns on populated imported rows in Findings, Reference review and Quantitative results. Editable fields on imported rows stay pale blue. Manual rows, headers and empty rows receive no imported-evidence fill. Existing conditional rules keep their priority, so a warning colour can still take precedence.
+Use `--mode PRODUCTION` for a separate, read-only production preview. The command checks the current row IDs and headers against the managed protections on tabs with user entry fields. It stops if the protections differ from the policy or another hard protection overlaps an editable range. The private `02-editable-highlight-preview.json` journal contains the exact ranges and proposed Google Sheets requests for the pale-blue background (`#E0F3FF`). The same preview uses light grey (`#D9D9D9`), matching production, for protected data columns on populated imported rows in Findings, Reference review and Quantitative results. Editable fields on imported rows stay pale blue. Manual rows, headers and empty rows receive no imported-evidence fill. Existing conditional rules keep their priority, so a warning colour can still take precedence.
 
 Before any approved formatting write, verify a separate backup and regenerate the preview against the intended register. Compare the snapshot checksum and requests with the reviewed plan. Apply only the reviewed conditional-format requests with explicit approval. Afterwards, regenerate the preview, expect zero requests, check both colours with an ordinary-editor view, and compare the values, formulas and protections with the pre-write snapshot. Refresh protections and rerun the formatting preview when imports or new rows change which cells users can edit.
 
@@ -120,3 +120,37 @@ before considering another run.
 One-time rollout and inventory migration tools remain in `weed_context_sync`
 with their historical checks. Use the offline discrepancy review for current
 context renames and reactivations. The versioned export has no write operation.
+
+### Preview country-specific Findings ranking
+
+`node plan_findings_ranking.cjs <local-register-snapshot.json>` produces a
+local JSON plan and makes no network calls. Use a fresh private snapshot with
+`meta.sheets` (including protected ranges and filter views) and
+`formulas.Findings` containing the displayed literals and original formulas.
+Review this plan before any register update.
+
+The plan sets up protected columns **Affected count**, **Count metric** and
+**RDM run ID** in U:W. It keeps existing country filter-view IDs, selects the
+exact country in each view, groups by metric, run and classification level,
+and puts higher counts first within each group. The existing all-Findings
+review-priority view still works. No source rows are moved.
+
+New imports populate the count columns once the headers are installed.
+Existing evidence and manual findings keep their current values. Counts for
+historic evidence require a separate backfill from verified sources. The
+importer continues to support registers where these columns are absent.
+
+### Plan Context inventory country views
+
+`node plan_context_inventory_views.cjs <local-register-snapshot.json> [additional country ...]`
+creates a local-only plan for country-specific **Context inventory** filter views.
+The snapshot must contain `spreadsheetId`, `sheets` metadata (including the
+Context inventory sheet's `filterViews`), and `values['Context inventory']`
+covering the header and data rows. The planner discovers country names from
+column A and adds an exact `TEXT_EQ` filter for each country without a matching
+`WEED | Context inventory | <country>` view. Optional country arguments support
+planned countries that do not yet have inventory rows. The JSON includes
+`addFilterView` requests and links for views that already exist; the Sheets API
+assigns IDs to newly added views, so retrieve the updated metadata to produce
+their `fvid` links. Review requests and target IDs before any separately
+approved production write. The script only prints a plan and never applies it.

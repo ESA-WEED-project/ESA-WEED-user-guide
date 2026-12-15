@@ -9,7 +9,18 @@ assert.equal(bundle.deployment_mode,'TEST');assert.equal(bundle.rules.length,2);
 let store={review:approved,base},cfg={mode:'TEST',registerId:bundle.register_id,associationFileId:'base',approvalFileId:'review',approvalSha256:sha(approved),folderId:js('RDM_GUARD_TEST_FOLDER'),revision:'1'};
 const blob=b=>({getBytes:()=>Array.from(b),getDataAsString:()=>b.toString('utf8')});ctx.DriveApp={getFileById:id=>({getBlob:()=>blob(store[id])})};ctx.Utilities={DigestAlgorithm:{SHA_256:'sha'},Charset:{UTF_8:'utf8'},computeDigest:(alg,bytes)=>Array.from(crypto.createHash('sha256').update(Buffer.from(bytes)).digest())};
 const headers=copy(js('RDM_HEADERS')),invFields=copy(js('RDM_APPROVAL_INV')),sheets={};let sid=0;
-for(const [n,h] of Object.entries({...headers,'Context inventory':invFields,'Actions':Array(15).fill('')})){const vals=Array.from({length:1000},()=>Array(h.length).fill('')),forms=vals.map(r=>r.map(()=>''));sheets[n]={name:n,id:++sid,vals,forms,getSheetId(){return this.id},getMaxRows:()=>1004,getRange(r,c,n,m){return {getDisplayValues:()=>r===4?[h]:vals.map(rr=>rr.map(v=>String(v??''))),getValues:()=>vals,getFormulas:()=>forms}}};}
+const countColumns=process.argv.includes('--count-columns');
+for(const [n,h] of Object.entries({...headers,'Context inventory':invFields,'Actions':Array(15).fill('')})){
+ if(n==='Findings'&&countColumns)h.push('Review priority',...copy(js('RDM_FINDING_COUNT_HEADERS')));
+ const vals=Array.from({length:1000},()=>Array(h.length).fill('')),forms=vals.map(r=>r.map(()=>''));
+ if(n==='Findings'&&countColumns)forms[0][19]='=ARRAYFORMULA(0)';
+ sheets[n]={name:n,id:++sid,vals,forms,getSheetId(){return this.id},getMaxRows:()=>1004,getMaxColumns:()=>h.length,
+  getRange(r,c,n,m){
+   const slice=rows=>rows.slice(r-5,r-5+n).map(row=>row.slice(c-1,c-1+m));
+   return {getDisplayValues:()=>r===4?[h.slice(c-1,c-1+m)]:slice(vals).map(row=>row.map(v=>String(v??''))),
+    getValues:()=>slice(vals),getFormulas:()=>slice(forms)};
+  }};
+}
 const r=bundle.rules[0];sheets['Context inventory'].vals[0]=invFields.map(f=>r.inventorySnapshot[f]);sheets['Assessment register'].vals[0]=headers['Assessment register'].map(f=>r.assessmentSnapshot[f]??'');const ar=sheets['Assessment register'].vals[0];assert.equal(ar[11],'');assert.equal(ar[12],'');
 let bookName='WEED TEST';
 const ss={getName:()=>bookName,getId:()=>cfg.registerId,getSheetByName:n=>sheets[n]};ctx.ss=ss;ctx.SpreadsheetApp={openById:()=>ss,flush:()=>{}};ctx.config=()=>cfg;js('rdmConfig=config');let lockAvailable=true;ctx.LockService={getScriptLock:()=>({tryLock:()=>lockAvailable,releaseLock:()=>{}})};
@@ -23,8 +34,22 @@ const spec=()=>({mode:cfg.mode,registerId:cfg.registerId,uploadFolderId:cfg.fold
 const preview=(s=spec())=>{ctx.spec=s;return copy(js('previewWEEDGuardedImport(spec)'));};
 const commit=s=>{ctx.spec=s;return copy(js('processWEEDGuardedImport(spec)'));};
 let count=0;function test(name,fn){fn();count++;console.log('PASS '+name);}
+const withModelHeaders=fn=>{
+  const columns={'Assessment register':4,Findings:3,'Quantitative results':3,'Reference review':3};
+  const renamed=Object.entries(columns).map(([name,column])=>[headers[name],column,headers[name][column]]);
+  renamed.forEach(([row,column])=>{row[column]='Model';});
+  try {return fn();}
+  finally {renamed.forEach(([row,column,original])=>{row[column]=original;});}
+};
 let plan;
 test('guarded preview uses actual parsing/planner, reserves rows and deduplicates metadata',()=>{plan=preview();assert.equal(plan.metadataCells,2);assert.equal(plan.registerModified,false);assert.equal(plan.rows.length,2);assert.equal(plan.rows.reduce((a,r)=>a+r.summary['Quantitative results'].new,0),21);assert.equal(plan.rows.reduce((a,r)=>a+r.summary.Findings.new,0),20);assert.equal(plan.rows.reduce((a,r)=>a+r.summary['Reference review'].new,0),4);assert(plan.rows.every(r=>r.status==='Ready for import'));assert.deepEqual(plan.rows.map(r=>r.fileId),['mock0','mock1']);assert.equal(writes.length,0);assert.equal(logExists,false);assert.equal(preview().planSha256,plan.planSha256);});
+test('guarded preview accepts Model across assessment and evidence tabs',()=>{const p=withModelHeaders(()=>preview());assert.deepEqual(p.rows,plan.rows);assert.equal(p.planSha256,plan.planSha256);assert.equal(writes.length,0);assert.equal(logExists,false);});
+if(countColumns)test('guarded preview rejects conflicting count headers and orphan counts',()=>{
+ const head=headers.Findings, row=sheets.Findings.vals[0];
+ head[20]='Unexpected';try{assert.throws(()=>preview(),/Unexpected Findings count headers/);}finally{head[20]='Affected count';}
+ row[20]=2;try{assert.throws(()=>preview(),/occupied without a Finding ID/);}finally{row[20]='';}
+ assert.equal(writes.length,0);
+});
 test('wrong register or folder blocked',()=>{assert.throws(()=>preview({...spec(),registerId:'wrong'}),/wrong target/);assert.throws(()=>preview({...spec(),uploadFolderId:'wrong'}),/upload folder/);});
 test('duplicate and unapproved runs blocked',()=>{assert.throws(()=>preview({...spec(),runIds:[spec().runIds[0],spec().runIds[0]]}),/distinct approved/);assert.throws(()=>preview({...spec(),runIds:['9999']}),/unapproved/);});
 test('incorrect approval checksum blocked',()=>assert.throws(()=>preview({...spec(),reviewSha256:'c'.repeat(64)}),/approval checksum changed/));
@@ -34,6 +59,20 @@ test('busy lock fails closed',()=>{lockAvailable=false;assert.throws(()=>preview
 test('wrong plan checksum blocks commit before creating log',()=>{assert.throws(()=>commit({...spec(),planSha256:'c'.repeat(64)}),/preview plan changed/);assert.equal(writes.length,0);assert.equal(logExists,false);});
 test('unrelated register edit invalidates reviewed plan',()=>{sheets.Actions.vals[0][0]='changed';assert.throws(()=>commit({...spec(),planSha256:plan.planSha256}),/preview plan changed/);sheets.Actions.vals[0][0]='';assert.equal(writes.length,0);});
 test('production cannot write from TEST folder without explicit opt-in',()=>{const saved={...cfg},prod=copy(bundle);prod.deployment_mode='PRODUCTION';prod.register_id=js('RDM_GUARD_TARGETS.PRODUCTION');store.review=Buffer.from(JSON.stringify(prod));cfg={...cfg,mode:'PRODUCTION',registerId:prod.register_id,approvalSha256:sha(store.review)};bookName='WEED production';const p=preview();assert.throws(()=>commit({...spec(),planSha256:p.planSha256}),/explicit opt-in/);cfg=saved;bookName='WEED TEST';store.review=approved;assert.equal(writes.length,0);});
-test('two-run batch commits once, verifies exact state and log rows',()=>{const out=commit({...spec(),planSha256:plan.planSha256});assert.equal(out.verified,true);assert.equal(out.registerModified,true);assert(out.rows.every(r=>r.status==='Imported'));assert.equal(writes.length,1);assert.equal(history.length,2);assert.equal(writes[0].requests.length,49);assert.equal(ar[11],2024);assert.equal(ar[12],'V330');assert.equal(sheets['Quantitative results'].vals.filter(r=>r[0]).length,21);assert.equal(sheets.Findings.vals.filter(r=>r[0]).length,20);assert.equal(sheets['Reference review'].vals.filter(r=>r[0]).length,4);});
+test('two-run batch commits once, verifies exact state and log rows',()=>{const out=withModelHeaders(()=>commit({...spec(),planSha256:plan.planSha256}));assert.equal(out.verified,true);assert.equal(out.registerModified,true);assert(out.rows.every(r=>r.status==='Imported'));assert.equal(writes.length,1);assert.equal(history.length,2);const findingSheet=sheets.Findings;
+ const countWrites=writes[0].requests.filter(r=>r.updateCells?.start.sheetId===findingSheet.id&&r.updateCells.start.columnIndex===20);
+ assert.equal(writes[0].requests.length,49+countWrites.length);
+ if(countColumns){
+  const populated=findingSheet.vals.filter(row=>row[0]);
+  const mismatches=populated.filter(row=>row[9]==='Ecosystem confusion');
+  assert(mismatches.length>0);
+  for(const row of mismatches){
+   assert.equal(row[20],Number(row[11].match(/(\d+) sample\(s\)/)[1]));
+   assert.equal(row[21],'Mismatching observations');
+   assert(bundle.rules.some(rule=>rule.runId===row[22]));
+  }
+  assert.equal(countWrites.length,populated.filter(row=>Number.isSafeInteger(row[20])).length);
+  assert.equal(findingSheet.forms[0][19],'=ARRAYFORMULA(0)');
+ }else assert.equal(countWrites.length,0);assert.equal(ar[11],2024);assert.equal(ar[12],'V330');assert.equal(sheets['Quantitative results'].vals.filter(r=>r[0]).length,21);assert.equal(sheets.Findings.vals.filter(r=>r[0]).length,20);assert.equal(sheets['Reference review'].vals.filter(r=>r[0]).length,4);});
 test('repeat preview verifies zero new evidence and rejects replay',()=>{const p=preview();assert(p.rows.every(r=>r.status==='Already imported'&&Object.values(r.summary).every(x=>x.new===0)));assert.equal(p.metadataCells,0);assert.throws(()=>commit({...spec(),planSha256:p.planSha256}),/must be new/);assert.throws(()=>commit({...spec(),planSha256:plan.planSha256}),/plan changed/);assert.equal(writes.length,1);assert.equal(history.length,2);});
 console.log(count+' guarded-import integration tests passed (mock services only).');

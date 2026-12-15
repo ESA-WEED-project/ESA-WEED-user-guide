@@ -121,7 +121,7 @@ test('formatting validates input tabs without replacing the existing inventory a
   assert.throws(()=>editableHighlightPreview({meta:after,values},policy),/Protection readback mismatch/);
 });
 
-test('adds a separate imported-evidence fill and retains live manual-entry colours',()=>{
+test('uses the production imported-evidence grey and retains live manual-entry colours',()=>{
   const {meta,values,policy}=highlightFixture();
   const blue=planEditableHighlights(meta,policy);
   const existing=applyHighlights(meta,blue.requests);
@@ -139,7 +139,7 @@ test('adds a separate imported-evidence fill and retains live manual-entry colou
   assert.deepEqual(evidence.Actions,[]);
   for (const {addConditionalFormatRule:{rule}} of preview.requests) {
     const {rgbColor}=rule.booleanRule.format.backgroundColorStyle;
-    assert.deepEqual(Object.values(rgbColor).map(c=>Math.round(c*255)),[221,210,238]);
+    assert.deepEqual(Object.values(rgbColor).map(c=>Math.round(c*255)),[217,217,217]);
   }
   const after=applyHighlights(existing,preview.requests);
   assert(verify(policy,after,values));
@@ -190,4 +190,35 @@ test('Apps Script checks approved assessment identity under either live header',
   assert.throws(()=>context.rdmReadTable(register,'Assessment register'),/Unexpected register headers/);
   assert.throws(()=>context.invRead(register,'Assessment register',HEADERS['Assessment register'].split('|').slice(0,7),0,false),/Unexpected headers/);
   assert.throws(()=>context.rdmApprovalCheckTarget(register,rule),/Unexpected register headers/);
+});
+
+test('Apps Script accepts either evidence model header in the expected column',()=>{
+  const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
+  const context=vm.createContext({});
+  vm.runInContext(fs.readFileSync(path.join(__dirname,'..','apps_script','rdm_import.gs'),'utf8'),context);
+
+  for(const name of ['Findings','Quantitative results','Reference review']){
+    const expected=HEADERS[name].split('|');
+    const actual=expected.slice();
+    const evidenceRow=expected.map((_,i)=>i===3?'GET RB':'');
+    const sheet={
+      getMaxRows:()=>5,
+      getRange:row=>row===4?{getDisplayValues:()=>[actual.slice()]}:
+        {getValues:()=>[evidenceRow],getFormulas:()=>[expected.map(()=> '')]}
+    };
+    const register={getSheetByName:()=>sheet};
+    for(const header of ['Product','Model']){
+      actual[3]=header;
+      const table=context.rdmReadTable(register,name);
+      assert.equal(table.h[3],'Product');
+      assert.deepEqual(table.values,[evidenceRow]);
+    }
+    const fail=()=>assert.throws(()=>context.rdmReadTable(register,name),/Unexpected register headers/);
+    actual[2]='Product'; fail();
+    actual[2]='Model'; fail();
+    actual[3]='Product'; fail();
+    actual[2]=expected[2];
+    actual[3]='Production'; fail();
+    actual[3]=''; fail();
+  }
 });

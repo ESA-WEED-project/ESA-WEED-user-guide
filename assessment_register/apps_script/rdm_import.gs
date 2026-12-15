@@ -6,6 +6,8 @@ const RDM_HEADERS = {
  'Findings':['Finding ID','Assessment ID','Country','Product','Context key','Scope','Level','Expected ecosystem code','Mapped ecosystem code','Issue category','Location / boundary link','Description / expected result','Method','Evidence link','Confidence','Severity','Action required?','Suggested action','Date'],
  'Reference review':['Review ID','Assessment ID','Country','Product','RDM point ID','Collection ID','Current label','Proposed label','Review reason','Evidence link','Proposed action','Status','RDM update date','Comments']
 };
+const RDM_FINDING_COUNT_COLUMN = 20; // U; T is reserved for the review priority formula.
+const RDM_FINDING_COUNT_HEADERS = ['Affected count','Count metric','RDM run ID'];
 const rdmText = x => String(x == null ? '' : x).trim();
 // One unambiguous version token, including underscore-delimited map filenames.
 function rdmVersionMatches(value,expected){
@@ -104,20 +106,37 @@ function rdmParse(source,opts={}){
  const disagreements=[];let repeated=0,conflicts=0;groups.forEach(g=>{if(g.rows>1)repeated++;const conflict=levels.some(l=>new Set(g.comparisons.filter(c=>c.level===l.level).map(c=>JSON.stringify([c.map,c.ref]))).size>1);if(conflict)conflicts++;const diff=g.comparisons.filter(c=>c.map!==c.ref);if(!diff.length)return;const best=diff.sort((a,b)=>b.level-a.level)[0];disagreements.push({...g,map:best.map,ref:best.ref,levels:[...new Set(diff.map(c=>c.level))].sort(),file:best.file,conflict});});
  return {levels,model,method,methodSource,collections:[...collections].sort(),years,disagreements,rows:rows.length,uniquePoints:method==='Onsite'?groups.size:null,repeated,conflicts,mismatchRows,tiles,areaType:m.bbox?'Polygon':'Tiles',geometry:m.bbox?JSON.parse(m.bbox):null,points,runId:runIds[0]||String(opts.runId||''),validationDate:dates[0]||''};
 }
-function rdmMakeRows(parsed,o){
+function rdmHasFindingCounts(sh){
+ if(sh.getMaxColumns()<RDM_FINDING_COUNT_COLUMN+RDM_FINDING_COUNT_HEADERS.length)return false;
+ const [headers]=sh.getRange(4,RDM_FINDING_COUNT_COLUMN+1,1,RDM_FINDING_COUNT_HEADERS.length).getDisplayValues();
+ if(headers.every(value=>value===''))return false;
+ if(!RDM_FINDING_COUNT_HEADERS.every((value,index)=>value===headers[index]))rdmFail('Unexpected Findings count headers');
+ return true;
+}
+function rdmFindingCountCells(run,count,metric){
+ if(!Number.isSafeInteger(count)||count<=0)rdmFail('Invalid affected count');
+ return [count,metric,run];
+}
+function rdmMakeRows(parsed,o,findingCounts=new Map()){
  const p=parsed,m=p.model,a=o.assessmentId,run=String(o.runId),url=o.url,rdm=/^\d+$/.test(run)?'https://weed-rdm.iiasa.ac.at/confusionmatrix/'+run:url,tag='AUTO-'+run+'-'+encodeURIComponent(a)+'-',base=p.levels[0],sourceNote='Automatic evidence; pending expert review.';
  const dataset=[base.refDataset,...p.collections].join('; ');const mapDesc=m.year+' '+m.product+' '+m.version+'; '+base.files.length+' TIF files (see source export)';
  const q=[];p.levels.forEach(l=>{const row=(scope,code,ref,mapped,oa,ua,pa,note)=>[run,a,'','',p.method,o.validationDate||'',dataset,mapDesc,String(l.level),scope,code,l.total,ref,mapped,oa,ua,pa,url,note,rdm];q.push(row('Overall','','','',l.oa,'','',`${l.diagonal}/${l.total} agree; reported OA CI ± ${l.ci||'not provided'} (method unconfirmed). Method source: ${p.methodSource}. ${l.total}/${p.rows} InputData rows comparable. Area: ${p.areaType}; tiles: ${p.tiles.join(', ')}.`));l.stats.forEach(s=>q.push(row('Class',s.code,s.ref,s.mapped,'',s.ua??'',s.pa??'',`${s.correct} matching; ${s.ref} reference; ${s.mapped} mapped. ${!s.ref?'PA undefined. ':''}${!s.mapped?'UA undefined. ':''}Interpret with sample counts.`)));});
- const f=[];const frow=(suffix,scope,level,expected,mapped,category,description,action)=>[tag+'F-'+suffix,a,'','','',scope,String(level),expected,mapped,category,rdm,sourceNote+' '+description,'Quantitative',url,'','','Investigation required',action,''];
- const detailed=p.levels[2];Object.entries(detailed.pairCounts).sort().forEach(([key,n])=>{const [map,ref]=JSON.parse(key);if(map===ref)return;f.push(frow('PAIR-'+encodeURIComponent(ref)+'-'+encodeURIComponent(map),'Both',3,ref,map,'Ecosystem confusion',`${n} sample(s) labelled ${ref} are mapped as ${map}. Not a confirmed map error.`, 'Review independent evidence for this confusion; investigate the model only if errors are confirmed.'));});
+ const f=[];
+ const frow=(suffix,scope,level,expected,mapped,category,description,action,count,metric)=>{
+  const id=tag+'F-'+suffix;
+  if(metric)findingCounts.set(id,rdmFindingCountCells(run,count,metric));
+  return [id,a,'','','',scope,String(level),expected,mapped,category,rdm,sourceNote+' '+description,'Quantitative',url,'','','Investigation required',action,''];
+ };
+ const detailed=p.levels[2];Object.entries(detailed.pairCounts).sort().forEach(([key,n])=>{const [map,ref]=JSON.parse(key);if(map===ref)return;f.push(frow('PAIR-'+encodeURIComponent(ref)+'-'+encodeURIComponent(map),'Both',3,ref,map,'Ecosystem confusion',`${n} sample(s) labelled ${ref} are mapped as ${map}. Not a confirmed map error.`, 'Review independent evidence for this confusion; investigate the model only if errors are confirmed.',n,'Mismatching observations'));});
  const distribution=detailed.stats.map(s=>s.code+': '+s.ref).join('; ');
  f.push(frow('COVERAGE','Geographic area',3,'','','Other',`Reference sample distribution (${detailed.total} total): ${distribution}. Counts alone do not establish representativeness.`, 'Review thematic and spatial coverage; consider additional independent reference data if needed.'));
- const dated=Object.entries(p.years).filter(([y])=>y!=='Unknown'&&Number(y)!==m.year).reduce((a,[y,n])=>a+n,0);if(dated)f.push(frow('TIME','Geographic area',3,'','','Temporal inconsistency',`${dated}/${p.rows} InputData row timestamps differ in year from map ${m.year}. Distribution: ${JSON.stringify(p.years)}. Timestamp meaning requires confirmation.`, 'Check timestamp meaning and temporal compatibility before interpreting disagreements.'));
+ const dated=Object.entries(p.years).filter(([y])=>y!=='Unknown'&&Number(y)!==m.year).reduce((a,[y,n])=>a+n,0);if(dated)f.push(frow('TIME','Geographic area',3,'','','Temporal inconsistency',`${dated}/${p.rows} InputData row timestamps differ in year from map ${m.year}. Distribution: ${JSON.stringify(p.years)}. Timestamp meaning requires confirmation.`, 'Check timestamp meaning and temporal compatibility before interpreting disagreements.',dated,'Observations with different years'));
  if(p.levels.some(l=>l.oa!==detailed.oa))f.push(frow('HIERARCHY','Geographic area',3,'','','Other',`Reported OA by level: ${p.levels.map(l=>'L'+l.level+' '+Math.round(l.oa*100)+'%').join('; ')}.`, 'Review disagreements at the relevant hierarchical level.'));
- p.levels.forEach(l=>{const av=l.availability;if(av.included<p.rows)f.push(frow('AVAIL-L'+l.level,'Geographic area',l.level,'','','Other',`${av.included}/${p.rows} rows included; mapped label only missing ${av.mapMissing}; reference label only missing ${av.refMissing}; both missing ${av.bothMissing}. Missing labels are not confirmed map gaps.`, 'Review availability and tile duplication before interpreting accuracy.'));});
- if(p.repeated)f.push(frow('REPEATED','Reference data',3,'','','Other',`${p.repeated} reference IDs occur on multiple rows; ${p.conflicts} have conflicting comparable labels at a level.`, 'Inspect tile evaluations; do not equate rows with independent points.'));
+ p.levels.forEach(l=>{const av=l.availability;if(av.included<p.rows)f.push(frow('AVAIL-L'+l.level,'Geographic area',l.level,'','','Other',`${av.included}/${p.rows} rows included; mapped label only missing ${av.mapMissing}; reference label only missing ${av.refMissing}; both missing ${av.bothMissing}. Missing labels are not confirmed map gaps.`, 'Review availability and tile duplication before interpreting accuracy.',p.rows-av.included,'Rows missing labels'));});
+ if(p.repeated)f.push(frow('REPEATED','Reference data',3,'','','Other',`${p.repeated} reference IDs occur on multiple rows; ${p.conflicts} have conflicting comparable labels at a level.`, 'Inspect tile evaluations; do not equate rows with independent points.',p.conflicts,p.conflicts?'Conflicting reference IDs':''));
  const review=p.method!=='Onsite'||p.disagreements.length>RDM_IMPORT.maxReviewPoints?[]:p.disagreements.map(r=>[tag+'R-'+encodeURIComponent(r.collection)+'-'+encodeURIComponent(r.id),a,'','',r.id,r.collection,r.ref,'',sourceNote+` Map ${r.map}; reference ${r.ref}; disagreement levels ${r.levels.join(', ')}. ${r.conflict?'Conflicting tile evaluations; ':''}Verify independently.`,url,'Investigate','Proposed','',`Run ${run}; lat ${r.lat}; lng ${r.lng}; timestamp ${r.timestamp}; map ${r.file}`]);
  return {'Quantitative results':q,'Findings':f,'Reference review':review};
+
 }
 function rdmSource(url){
  const match=rdmText(url).match(/^https:\/\/(?:docs\.google\.com\/spreadsheets\/d\/|drive\.google\.com\/file\/d\/)([\w-]+)(?:[/?#].*)?$/);if(!match)rdmFail('Use a Drive file or Google Sheets URL.');const id=match[1],file=DriveApp.getFileById(id);let temp='';
@@ -125,7 +144,19 @@ function rdmSource(url){
  const result={};['Level1Results','Level2Results','Level3Results','InputData'].forEach(n=>{const s=src.getSheetByName(n);if(!s)rdmFail('Missing tab '+n);if(s.getLastRow()>RDM_IMPORT.maxInputRows||s.getLastColumn()>500)rdmFail('Export too large for pilot importer');result[n]=s.getDataRange().getValues().map(row=>row.map(v=>v instanceof Date?Utilities.formatDate(v,src.getSpreadsheetTimeZone(),"yyyy-MM-dd'T'HH:mm:ss"):v));});return {data:result,name:file.getName(),id};
  }finally{if(temp)DriveApp.getFileById(temp).setTrashed(true);}
 }
-function rdmReadTable(ss,name){const sh=ss.getSheetByName(name);if(!sh)rdmFail('Missing register tab: '+name);const h=RDM_HEADERS[name],actual=sh.getRange(4,1,1,h.length).getDisplayValues()[0];const model=name==='Assessment register'&&actual[4]==='Model'&&!actual.includes('Product')&&actual.filter(v=>v==='Model').length===1;if(h.some((v,i)=>v!==actual[i]&&!(model&&i===4)))rdmFail('Unexpected register headers: '+name);const n=sh.getMaxRows()-4;const range=sh.getRange(5,1,n,h.length);return {sh,h,values:range.getValues(),formulas:range.getFormulas()};}
+function rdmReadTable(ss,name){
+ const sh=ss.getSheetByName(name);
+ if(!sh)rdmFail('Missing register tab: '+name);
+ const h=RDM_HEADERS[name];
+ const actual=sh.getRange(4,1,1,h.length).getDisplayValues()[0];
+ const productColumn=h.indexOf('Product');
+ const model=productColumn!==-1&&actual[productColumn]==='Model'&&
+  !actual.includes('Product')&&actual.filter(value=>value==='Model').length===1;
+ if(h.some((value,index)=>value!==actual[index]&&!(model&&index===productColumn)))
+  rdmFail('Unexpected register headers: '+name);
+ const range=sh.getRange(5,1,sh.getMaxRows()-4,h.length);
+ return {sh,h,values:range.getValues(),formulas:range.getFormulas()};
+}
 function rdmKey(name,row){if(name==='Quantitative results')return [row[0],row[1],row[8],row[9],row[10]].map(rdmText).join('|');if(name==='Reference review')return [row[0]].map(rdmText).join('|');return rdmText(row[0]);}
 function rdmPlan(ss,parsed,opts){
  if(!rdmValidRunId(String(opts.runId||''))||String(opts.runId)!==parsed.runId)rdmFail('Verified RDM run ID required for import');
@@ -135,9 +166,16 @@ function rdmPlan(ss,parsed,opts){
  if(opts.approvedRule){const rule=opts.approvedRule;rdmApprovalAssert(rule.assessmentId===opts.assessmentId&&rule.runId===parsed.runId,'approval target mismatch');rdmApprovalCheckTarget(ss,rule);for(const [field,change] of Object.entries(rule.metadataUpdates||{})){const j=a.h.indexOf(field);if(j<0||!['Map year','Map version / filename'].includes(field))rdmFail('Invalid approved map metadata field');if(String(ar.r[j]??'')===change.old){if(a.formulas[ar.row-5][j])rdmFail('Cannot fill formula-backed map metadata');effective[j]=change.new;metadataRequests.push({updateCells:{start:{sheetId:a.sh.getSheetId(),rowIndex:ar.row-1,columnIndex:j},rows:[{values:[rdmCell(field==='Map year'?Number(change.new):change.new)]}],fields:'userEnteredValue'}});metadataFilled.push(field);}else if(String(ar.r[j]??'')!==change.new)rdmFail('Approved map metadata changed');}}
  if(rdmText(effective[4])!==parsed.model.product||rdmText(effective[11])!==String(parsed.model.year)||!rdmVersionMatches(effective[12],parsed.model.version))rdmFail('Product, map year or version differs from selected assessment.');
  const qt=rdmReadTable(ss,'Quantitative results');if(qt.values.some(r=>rdmText(r[0])===String(opts.runId)&&rdmText(r[1])!==opts.assessmentId))rdmFail('Run already associated with a different assessment');
- const requests=[...metadataRequests],summary={},warnings=[];const rows=rdmMakeRows(parsed,opts);const esc=String(opts.assessmentId);if(parsed.method==='Offsite')warnings.push('Offsite: no individual RDM reference correction requests generated.');if(parsed.disagreements.length>RDM_IMPORT.maxReviewPoints)warnings.push('Point review not populated: '+parsed.disagreements.length+' disagreements exceed cap '+RDM_IMPORT.maxReviewPoints+'. See original InputData.');
+ const requests=[...metadataRequests],summary={},warnings=[];const findingCounts=new Map(),rows=rdmMakeRows(parsed,opts,findingCounts);const esc=String(opts.assessmentId);if(parsed.method==='Offsite')warnings.push('Offsite: no individual RDM reference correction requests generated.');if(parsed.disagreements.length>RDM_IMPORT.maxReviewPoints)warnings.push('Point review not populated: '+parsed.disagreements.length+' disagreements exceed cap '+RDM_IMPORT.maxReviewPoints+'. See original InputData.');
  if(ar.row===5)warnings.push('Example is in row 5. Existing lookup formulas may omit it; new imported rows will use a lookup starting at row 5.');
- Object.entries(rows).forEach(([name,items])=>{const t=rdmReadTable(ss,name),lookup=name==='Findings'?[2,3,4]:[2,3],existing=new Map(),vacant=[];t.values.forEach((r,i)=>{const nonLookup=r.some((v,j)=>!lookup.includes(j)&&(rdmText(v)!==''||rdmText(t.formulas[i][j])!==''));if(nonLookup){const k=rdmKey(name,r);if(rdmText(r[0])){if(existing.has(k))rdmFail(name+': duplicate existing key '+k);existing.set(k,r);}}else if(lookup.every(j=>rdmText(r[j])==='')&&!opts.reservedRows?.[name]?.has(i+5))vacant.push(i+5);});
+ Object.entries(rows).forEach(([name,items])=>{const t=rdmReadTable(ss,name);
+ const hasCounts=name==='Findings'&&rdmHasFindingCounts(t.sh);
+ const countRange=hasCounts?t.sh.getRange(5,RDM_FINDING_COUNT_COLUMN+1,t.values.length,RDM_FINDING_COUNT_HEADERS.length):null;
+ const countValues=countRange?.getValues(),countFormulas=countRange?.getFormulas();
+ const lookup=name==='Findings'?[2,3,4]:[2,3],existing=new Map(),vacant=[];t.values.forEach((r,i)=>{
+ if(hasCounts&&!rdmText(r[0])&&(countValues[i].some(v=>v!=='')||countFormulas[i].some(Boolean)))
+  rdmFail('Findings count cells are occupied without a Finding ID');
+ const nonLookup=r.some((v,j)=>!lookup.includes(j)&&(rdmText(v)!==''||rdmText(t.formulas[i][j])!==''));if(nonLookup){const k=rdmKey(name,r);if(rdmText(r[0])){if(existing.has(k))rdmFail(name+': duplicate existing key '+k);existing.set(k,r);}}else if(lookup.every(j=>rdmText(r[j])==='')&&!opts.reservedRows?.[name]?.has(i+5))vacant.push(i+5);});
  if(name==='Findings'){
  const run=String(opts.runId),legacy=[...existing.values()].filter(r=>rdmLegacyFinding(r,run));
  for(const old of legacy){if(rdmText(old[1])!==opts.assessmentId)rdmFail('Legacy finding associated with a different assessment: '+rdmText(old[0]));const matches=items.filter(item=>rdmFindingEquivalent(old,item));if(matches.length!==1)rdmFail('Legacy finding '+rdmText(old[0])+' cannot be reconciled uniquely; review before import');}
@@ -145,6 +183,9 @@ function rdmPlan(ss,parsed,opts){
  let inserted=0,skipped=0;items.forEach(item=>{const key=rdmKey(name,item),old=existing.get(key);
  if(name==='Findings'){const aliases=rdmLegacyFindingMatch(existing,item,String(opts.runId));if(aliases.length){skipped++;warnings.push('Preserved legacy finding '+aliases.map(r=>rdmText(r[0])).join(', ')+(old?'; existing duplicate '+key+' requires review':''));return;}}
 if(old){skipped++;if(name==='Quantitative results'){[4,11,12,13,14,15,16].forEach(j=>{const x=old[j],y=item[j];const equal=rdmText(x)===rdmText(y)||(y===''&&['—','N/A','-'].includes(rdmText(x)));if(!equal)rdmFail(name+' existing '+key+' differs in '+t.h[j]+': '+rdmText(x)+' vs '+rdmText(y));});if(rdmText(old[3])!==parsed.model.product)warnings.push(name+' existing '+key+' has noncanonical product '+rdmText(old[3]));}return;}
- if(!vacant.length)rdmFail('Not enough preformatted empty rows in '+name+'; extend the register before importing.');const row=vacant.shift();const vals=item.map((v,j)=>{if(lookup.includes(j)){const col=j===2?2:j===3?5:3;return {userEnteredValue:{formulaValue:`=IF(B${row}="","",IFERROR(VLOOKUP(B${row},'Assessment register'!$A$5:$G$${a.sh.getMaxRows()},${col},FALSE),"Check ID"))`}};}if(v===''||v==null)return {};if(typeof v==='number')return {userEnteredValue:{numberValue:v}};return {userEnteredValue:{stringValue:String(v)}};});requests.push({updateCells:{start:{sheetId:t.sh.getSheetId(),rowIndex:row-1,columnIndex:0},rows:[{values:vals}],fields:'userEnteredValue'}});inserted++;existing.set(key,item);});summary[name]={new:inserted,skipped};});
+ if(!vacant.length)rdmFail('Not enough preformatted empty rows in '+name+'; extend the register before importing.');const row=vacant.shift();const vals=item.map((v,j)=>{if(lookup.includes(j)){const col=j===2?2:j===3?5:3;return {userEnteredValue:{formulaValue:`=IF(B${row}="","",IFERROR(VLOOKUP(B${row},'Assessment register'!$A$5:$G$${a.sh.getMaxRows()},${col},FALSE),"Check ID"))`}};}if(v===''||v==null)return {};if(typeof v==='number')return {userEnteredValue:{numberValue:v}};return {userEnteredValue:{stringValue:String(v)}};});requests.push({updateCells:{start:{sheetId:t.sh.getSheetId(),rowIndex:row-1,columnIndex:0},rows:[{values:vals}],fields:'userEnteredValue'}});
+  const counts=hasCounts?findingCounts.get(item[0]):null;
+  if(counts)requests.push({updateCells:{start:{sheetId:t.sh.getSheetId(),rowIndex:row-1,columnIndex:RDM_FINDING_COUNT_COLUMN},rows:[{values:counts.map(rdmCell)}],fields:'userEnteredValue'}});
+  inserted++;existing.set(key,item);});summary[name]={new:inserted,skipped};});
  return {requests,summary,metadataFilled,warnings:[...new Set(warnings)],assessment:esc,model:parsed.model,method:parsed.method,methodSource:parsed.methodSource,years:parsed.years,disagreements:parsed.disagreements.length};
 }
