@@ -26,9 +26,9 @@ Open the Reference Data Module and follow the current sign-in process. Open **Va
 
 ## Configure the validation
 
-1. Use **Draw Polygon** or **Upload GeoJSON** to define the validation area. Use an area consistent with the WEED assessment and keep a copy or description of the boundary used.
+1. Use **Draw Polygon** or **Upload GeoJSON** to define the validation area, or select individual tiles. Use an area consistent with the WEED assessment and keep a copy or description of the boundary used.
 2. Match **Ecosystem Model** and **Typology** to the assessment product. The example shows **RuleBased** with **GET** (IUCN Global Ecosystem Typology). The product may instead use **Machine Learning** with **GET** or **EUNIS**.
-3. Choose the **Validation Method** agreed for your assessment and record the selected option, **Onsite** or **Offsite**. Check with the WEED technical team if you are unsure which to use.
+3. Choose the **Validation Method** agreed for your assessment and record the selected option, **Onsite** or **Offsite**. Check with the WEED technical team if you are unsure which to use. Onsite is the default, if there are no or few overlapping points, please select offsite.
 4. Check the selected TIF footprints and file count. Verify the map year and version against the WEED product using the available map metadata and file names. Keep the validation boundary, selected footprints and the scope documented in the run with your evidence. Ask the team to confirm the scope or product if either is unclear.
 
 <!-- Screenshot pending: ../images/map_assessment/rdm_assessment_validation.png. -->
