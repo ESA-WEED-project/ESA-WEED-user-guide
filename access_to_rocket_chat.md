@@ -1,5 +1,5 @@
-# How to access the WEED CU Rocket Chat channel
-Access to Champions Users' dedicated Rocket Chat channel
+# How to access the WEED User Rocket Chat channel
+Access to the Users dedicated Rocket Chat channel
 
 
 ### 1. Register in the k.HUB
