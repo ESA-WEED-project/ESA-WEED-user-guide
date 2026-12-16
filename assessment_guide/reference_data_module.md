@@ -16,7 +16,7 @@
 5. [Identify individual disagreements and assess reference data quality](#identify-individual-disagreements-and-assess-reference-data-quality)
 6. [Review reference data](#review-reference-data)
 
-Use the RDM when suitable maps and reference samples are available. You can produce a useful visual assessment even if a quantitative check is impractical. Document any limitations in the register.
+The RDM is designed to upload, store and visualize reference data for global ecosystem map training and validation. If maps are available for a given area, you may conduct a pixel-based quality assessment. Furthermore, you can produce a useful visual assessment even if a quantitative check is impractical. Document any limitations in the register.
 
 ## Open RDM
 
