@@ -1,4 +1,4 @@
-# *WEED champion user guide:*
+# *WEED Users guide:*
 ## _How to define and share an area of interest?_
 
 **Audience:** WEED application users  
@@ -8,7 +8,7 @@
 You do **not** need to write k.LAB observation code. The WEED technical team will use your boundary to configure the observation.
 
 ## _Which areas of interest are currently used?_
-You can check which are are used directly in the WEED application or in [this QGIS project](https://drive.google.com/drive/folders/1VxrGTC7qqHhDvlrBR15VjfIJNWapf4qt), also shared in the Rocket chat channel dedicated to the champion users [WEED-CU](https://chat.integratedmodelling.org/group/dPGBCCXJu8rZ9AFE5).
+You can check which are are used directly in the WEED application or in [this QGIS project](https://drive.google.com/drive/folders/1VxrGTC7qqHhDvlrBR15VjfIJNWapf4qt), also shared in the Rocket chat channel dedicated to the users [WEED-Users](https://chat.integratedmodelling.org/group/dPGBCCXJu8rZ9AFE5).
 
 #### ESA_WEED_New_Contexts_for_map_validation
 This project contains the areas of interest and the global refernce data available for each country
@@ -184,7 +184,7 @@ Please include the following information with your file or copied WKT:
 |---|---|
 | **Area name** | Zina study area |
 | **Country / region** | Cameroon — Extrême-Nord |
-| **Champion user / contact** | Name and email |
+| **User / contact** | Name and email |
 | **Boundary format** | WKT copied from k.Explorer / zipped shapefile |
 | **Coordinate reference system** | EPSG:4326 |
 | **Boundary source** | Drawn in k.Explorer / official GIS layer |
