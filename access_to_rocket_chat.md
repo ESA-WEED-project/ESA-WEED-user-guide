@@ -1,4 +1,4 @@
-# How to access the WEED CU Rocket Chat channel
+# How to access the WEED User Rocket Chat channel
 Access to Champions Users' dedicated Rocket Chat channel
 
 
