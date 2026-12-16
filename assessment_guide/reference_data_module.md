@@ -42,10 +42,11 @@ Open the Reference Data Module and follow the current sign-in process. Open **Va
 
 ## Understand the Excel workbook
 
-The example Excel export contains four worksheets:
+The example Excel export contains five worksheets:
 
 | Worksheet | Contents |
 | --- | --- |
+| `OverallResults` | Overall confusion matrix and accuracy results . |
 | `Level1Results` | Confusion matrix and accuracy results at the broadest classification level. |
 | `Level2Results` | Results at the second classification level. |
 | `Level3Results` | Results at the more detailed third classification level. |
