@@ -16,7 +16,7 @@
 5. [Identify individual disagreements and assess reference data quality](#identify-individual-disagreements-and-assess-reference-data-quality)
 6. [Review reference data](#review-reference-data)
 
-Use RDM when suitable maps and reference samples are available. You can produce a useful visual assessment even if a quantitative check is impractical. Document any limitations in the register.
+The RDM is designed to upload, store and visualize reference data for global ecosystem map training and validation. If maps are available for a given area, you may conduct a pixel-based quality assessment. Furthermore, you can produce a useful visual assessment even if a quantitative check is impractical. Document any limitations in the register.
 
 ## Open RDM
 
@@ -26,9 +26,9 @@ Open the Reference Data Module and follow the current sign-in process. Open **Va
 
 ## Configure the validation
 
-1. Use **Draw Polygon** or **Upload GeoJSON** to define the validation area. Use an area consistent with the WEED assessment and keep a copy or description of the boundary used.
+1. Use **Draw Polygon** or **Upload GeoJSON** to define the validation area, or select individual tiles. Use an area consistent with the WEED assessment and keep a copy or description of the boundary used.
 2. Match **Ecosystem Model** and **Typology** to the assessment product. The example shows **RuleBased** with **GET** (IUCN Global Ecosystem Typology). The product may instead use **Machine Learning** with **GET** or **EUNIS**.
-3. Choose the **Validation Method** agreed for your assessment and record the selected option, **Onsite** or **Offsite**. Check with the WEED technical team if you are unsure which to use.
+3. Choose the **Validation Method** agreed for your assessment and record the selected option, **Onsite** or **Offsite**. Check with the WEED technical team if you are unsure which to use. Onsite is the default, if there are no or few overlapping points, please select offsite.
 4. Check the selected TIF footprints and file count. Verify the map year and version against the WEED product using the available map metadata and file names. Keep the validation boundary, selected footprints and the scope documented in the run with your evidence. Ask the team to confirm the scope or product if either is unclear.
 
 <!-- Screenshot pending: ../images/map_assessment/rdm_assessment_validation.png. -->
@@ -42,10 +42,11 @@ Open the Reference Data Module and follow the current sign-in process. Open **Va
 
 ## Understand the Excel workbook
 
-The example Excel export contains four worksheets:
+The example Excel export contains five worksheets:
 
 | Worksheet | Contents |
 | --- | --- |
+| `OverallResults` | Overall confusion matrix and accuracy results . |
 | `Level1Results` | Confusion matrix and accuracy results at the broadest classification level. |
 | `Level2Results` | Results at the second classification level. |
 | `Level3Results` | Results at the more detailed third classification level. |
@@ -77,7 +78,7 @@ Read an off-diagonal cell by combining its row and column labels. For example, a
 | **Producer Accuracy (PA)**, also called producer's accuracy | Matching samples of a class / column total for that class | Of the reference samples of this class, how many are mapped as the same class? Lower PA indicates more omission disagreement. |
 | **Overall Accuracy (CI) ±** | Check the method and confidence level in the documentation for your RDM run. | Reports uncertainty associated with the overall accuracy estimate. |
 
-Multiply the first three ratios by 100 to express them as percentages. In conventional accuracy terminology, commission error is 100% minus UA, and omission error is 100% minus PA, when the corresponding denominator is non-zero and the reference labels are treated as correct.
+In conventional accuracy terminology, commission error is 100% minus UA, and omission error is 100% minus PA, when the corresponding denominator is non-zero and the reference labels are treated as correct.
 
 If a class has **no reference samples**, PA cannot be estimated for that class. If a class has **no mapped samples**, UA cannot be estimated for that class. Check the totals first. The example workbook displays some undefined values as 0%.
 
