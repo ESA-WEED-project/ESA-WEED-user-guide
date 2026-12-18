@@ -1,4 +1,4 @@
-# WEED Champion User Assessment Guide
+# WEED User Assessment Guide
 
 Use the [guide overview](assessment_guide/README.md) to navigate the three parts of the Champion User assessment workflow:
 
