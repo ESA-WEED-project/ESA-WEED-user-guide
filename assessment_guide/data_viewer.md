@@ -10,7 +10,14 @@ Use it as a detailed view alongside the WEED application. It does not run a mode
 
 ## Open the downloaded project
 
-1. In WEED, download the Data Viewer package for the country and model you want to inspect (https://github.com/ESA-WEED-project/ESA-WEED-user-guide/blob/docs/champion-guide-restructure/images/aries_app_use/country_overview/6.%20data_viewer_download.png) [Download the data viewer from the WEED app](https://github.com/ESA-WEED-project/ESA-WEED-user-guide/blob/docs/champion-guide-restructure/assessment_guide/weed_application.md#compare-maps-in-a-gis-optional).
+1. In WEED, download the Data Viewer package for the country and model you want to inspect ![Download data from the WEED app](../images/aries_app_use/country_overview/6.%20data_viewer_download.png)
+*Select the model*
+![Download data from the WEED app 2](../images/aries_app_use/country_overview/7.%20data_viewer_download_2.png)
+*The compressed folder appear in your local _Downloads_ folder*
+
+   [Download the data viewer from the WEED app](https://github.com/ESA-WEED-project/ESA-WEED-user-guide/blob/docs/champion-guide-restructure/assessment_guide/weed_application.md#compare-maps-in-a-gis-optional).
+
+
 2. Extract the compressed package. Keep the QGIS project and its companion files together in the extracted folder.
 3. Open the QGIS project in QGIS. The package includes the project, layer style files and a project macro script.
 
