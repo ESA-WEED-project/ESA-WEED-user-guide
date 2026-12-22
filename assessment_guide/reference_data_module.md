@@ -22,7 +22,7 @@ The RDM is designed to upload, store and visualize reference data for global eco
 
 Open the Reference Data Module and follow the current sign-in process. Open **Validation**. [Open the Reference Data Module](https://weed-rdm.iiasa.ac.at/).
 
-<!-- Screenshot pending: ../images/map_assessment/rdm/rdm_navigation_current.png. Show the sign-in or signed-in Validation navigation for the intended Champion User access level, with account details hidden. -->
+<!-- Screenshot pending: ../images/map_assessment/rdm/rdm_navigation_current.png. Show the sign-in or signed-in Validation navigation for the intended user access, with account details hidden. -->
 
 ## Configure the validation
 
@@ -31,7 +31,7 @@ Open the Reference Data Module and follow the current sign-in process. Open **Va
 3. Choose the **Validation Method** agreed for your assessment and record the selected option, **Onsite** or **Offsite**. Check with the WEED technical team if you are unsure which to use. Onsite is the default, if there are no or few overlapping points, please select offsite.
 4. Check the selected TIF footprints and file count. Verify the map year and version against the WEED product using the available map metadata and file names. Keep the validation boundary, selected footprints and the scope documented in the run with your evidence. Ask the team to confirm the scope or product if either is unclear.
 
-<!-- Screenshot pending: ../images/map_assessment/rdm_assessment_validation.png. -->
+<!-- Screenshot pending: ../images/map_assessment/rdm/rdm_assessment_validation.png. -->
 
 ## Generate and download the result
 
@@ -151,5 +151,5 @@ Use independent evidence to assess a suspect point. Check its location, ecosyste
 
 The WEED technical team can advise on RDM permissions and coordinate corrections or contributions. If you have data to contribute, describe its source, dates, typology, coverage and suitability for validation. A proposal entered in the register records a review request. Applying a change in RDM and incorporating it into a validation dataset are separate steps coordinated by the team.
 
-<!-- Screenshot pending: ../images/map_assessment/rdm_reference_point.png -->
+<!-- Screenshot pending: ../images/map_assessment/rdm/rdm_reference_point.png -->
 

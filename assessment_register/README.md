@@ -1,4 +1,4 @@
-# WEED Champion User Assessment Register tooling
+# WEED Assessment Register tooling
 
 The register tooling validates original Reference Data Module (RDM) Excel exports,
 associates approved runs with an existing Assessment ID, and imports quantitative
@@ -87,7 +87,7 @@ Use these column ranges on data rows starting at row 5. Existing assessment and 
 | Reference review | Imported | H, K |
 | Actions | Existing action | J, N:O |
 
-Instructions, Dashboard, Context inventory, Quantitative results, RDM imports and Inventory sync log have no Champion User entry ranges.
+Instructions, Dashboard, Context inventory, Quantitative results, RDM imports and Inventory sync log have no user-entry ranges.
 
 Prepare a read-only preview from this directory.
 
