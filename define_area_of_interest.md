@@ -1,5 +1,5 @@
 # *WEED user guide:*
-## _How to define and share an area of interest?_
+## _How to define and share an area of interest (AOIs)?_
 
 **Audience:** WEED application users  
 **Purpose:** Provide the geographic boundary to observe in WEED.  
@@ -8,10 +8,10 @@
 You do **not** need to write k.LAB observation code. The WEED technical team will use your boundary to configure the observation.
 
 ## _Which areas of interest are currently used?_
-You can check which are are used directly in the WEED application or in [this QGIS project](https://drive.google.com/drive/folders/1VxrGTC7qqHhDvlrBR15VjfIJNWapf4qt), also shared in the Rocket chat channel dedicated to the users [WEED-CU](https://chat.integratedmodelling.org/group/dPGBCCXJu8rZ9AFE5).
+You can check which AOIs are observables through the WEED application or in [the data viewer specific to each country](assessment_guide\data_viewer.md) and downloadable from the WEED app.
 
-#### ESA_WEED_New_Contexts_for_map_validation
-This project contains the areas of interest and the global refernce data available for each country
+#### Data Viewer
+This project contains, for each country, the areas of interest and the global reference data available for each country
 <img width="960" height="564" alt="image" src="https://github.com/user-attachments/assets/b4726402-1367-44e8-b640-840d9b87803c" />
 
 
