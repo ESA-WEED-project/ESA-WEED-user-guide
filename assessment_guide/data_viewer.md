@@ -15,7 +15,7 @@ Use it as a detailed view alongside the WEED application. It does not run a mode
 ![Download data from the WEED app 2](../images/aries_app_use/country_overview/7.%20data_viewer_download_2.png)
 *The compressed folder appear in your local _Downloads_ folder*
 
-   [Download the data viewer from the WEED app](https://github.com/ESA-WEED-project/ESA-WEED-user-guide/blob/docs/champion-guide-restructure/assessment_guide/weed_application.md#compare-maps-in-a-gis-optional).
+   [Download the data viewer from the WEED app](weed_application.md#compare-maps-in-a-gis-optional).
 
 
 2. Extract the compressed package. Keep the QGIS project and its companion files together in the extracted folder.

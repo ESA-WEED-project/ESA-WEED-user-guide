@@ -1,4 +1,4 @@
-# Champion User Assessment Register: record findings and progress
+# Assessment Register: record findings and progress
 
 **Guide navigation:** [Overview](README.md) · [WEED application](weed_application.md) · [Data Viewer](data_viewer.md) · [RDM](reference_data_module.md) · [Assessment Register](assessment_register.md)· [Folder to import confusion matrices](https://drive.google.com/drive/folders/1kUy358NXlbysB-UqJIrwNP1NIL7ws40F?usp=sharing)
 
@@ -30,7 +30,7 @@ If you need a blank row for a manual entry, close the filter view to locate an u
 
 The sheet names link to the corresponding tabs for the four assessment sheets. The country-specific links above open filtered views of those same tabs. For **Context inventory** and **Actions**, open the [register workbook](https://docs.google.com/spreadsheets/d/1HfxkSCN03wiaF6ovjMcJL-lP-BW0GjPq0HjonPsWIrs/edit) and select the named tab; direct tab links for these supporting sheets are not included here.
 
-| Sheet | Champion User role | Automated or technical-team role |
+| Sheet | User role | Automated or technical-team role |
 | --- | --- | --- |
 | [**Context inventory (select tab)**](https://docs.google.com/spreadsheets/d/1HfxkSCN03wiaF6ovjMcJL-lP-BW0GjPq0HjonPsWIrs/edit?gid=196497568#gid=196497568) | Find the context and application label that correspond to the area in WEED application. Request missing or unclear contexts from the team. | The WEED technical team reviews context, label and boundary changes and coordinates approved updates. |
 | [**Assessment register**](https://docs.google.com/spreadsheets/d/1HfxkSCN03wiaF6ovjMcJL-lP-BW0GjPq0HjonPsWIrs/edit#gid=1698637199) | Select assessment rows, record **assessor** and **date**, update **progress**, add a **qualitative evaluation**, **summarize limitations** and **link evidence**. | The register automatically maintains the assessment identity and calculates Overall status. The technical team manages IDs and map metadata. |
@@ -45,7 +45,7 @@ The five role colours below describe how a cell is used. A fill does not grant e
 
 | Background | Cell colour | Meaning |
 | --- | --- | --- |
-| Light blue | ![Light blue swatch #E0F3FF](../images/map_assessment/register/swatch-e0f3ff.svg) | Champion User entry or review fields, whether blank or already filled. |
+| Light blue | ![Light blue swatch #E0F3FF](../images/map_assessment/register/swatch-e0f3ff.svg) | User entry or review fields, whether blank or already filled. |
 | Light green | ![Light green swatch #B7E1CD](../images/map_assessment/register/swatch-b7e1cd.svg) | Formula cells and populated automatically managed or imported cells, including confusion-matrix evidence. Formula cells can be green even when their displayed result is blank. |
 | Light yellow | ![Light yellow swatch #FBE6C8](../images/map_assessment/register/swatch-fbe6c8.svg) | Blank fields in an active row that are reserved for managed or imported data. Do not fill these manually. The same fill warns when a context annotation is not found. |
 | Light grey | ![Light grey swatch #D9D9D9](../images/map_assessment/register/swatch-d9d9d9.svg) | Example rows provided to illustrate how to use the register. |
@@ -60,8 +60,6 @@ Other fills may still appear on blank or inactive cells because older static for
 | Medium grey | ![Medium grey swatch #B7B7B7](../images/map_assessment/register/swatch-b7b7b7.svg) | Older base fill that may remain on some generated ID or status cells. |
 | Dark teal and dark slate | ![Dark teal swatch #173C42](../images/map_assessment/register/swatch-173c42.svg) ![Dark slate swatch #24445C](../images/map_assessment/register/swatch-24445c.svg) | Table header fills; dark slate is also used on RDM import views. |
 | White | ![White swatch #FFFFFF](../images/map_assessment/register/swatch-ffffff.svg) | Blank background or unused cells. |
-
-``TODO:Clean up register to make sure there are no such cases``
 
 ## Update assessment progress
 
@@ -94,15 +92,17 @@ Update **Visual status**, **Quantitative status** and **Reference review status*
 
 *Assessment register: an example of the Visual status dropdown options.*
 
-<!-- Publication review: the source captures show example IDs, a Champion User name, sample evidence filenames, and/or Google links. Replace with sanitized authentic captures before publishing these images publicly. -->
+<!-- Publication review: the first register screenshot shows an assessor name; the captures also show example IDs and evidence filenames. Replace the three screenshots with sanitized authentic captures before publication. -->
 
 ## Document a finding
 
-Findings can eb added manually or it quantitative assessment cna be generated automatically whne a ocnfusino matrix is imported (saved in the dedicated folder and notify the technical team for that conufsion matrix to be imported in th eregister).
+Findings can be recorded **manually** or generated as candidate findings through an approved import of an RDM confusion-matrix workbook.
 
-If you decide to add it _manually_ use a manual-entry row for each distinct issue, select the **Assessment ID** and enter **Scope**, **Level**, **Issue category**, **Location / boundary link**, **Description / expected result**, **Method**, **Evidence link**, **Expected ecosystem code** and **Mapped ecosystem code**, as applicable (NB: these fields are automatically filled in when a confusion matrix is imported). The rest of the fields, require the user to report on: **Confidence**, **Severity**, **Action required?**, **Suggested action** and **Date**. The register looks up **Country**, **Model** and **Context key** from the Assessment ID; the technical team assigns the **Finding ID**. Use an existing finding when following up on the same issue rather than creating a duplicate.
+For a manual finding, select the appropriate **Assessment ID** and document the issue and supporting evidence in the Findings sheet. Use an existing finding when following up on the same issue rather than creating a duplicate.
 
-An approved import can add candidate findings from a confusion matrix. Imported evidence fields are protected; the light-blue **Confidence**, **Severity**, **Action required?**, **Suggested action** and **Date** fields are for Champion User review. An import may prefill **Action required?** and **Suggested action** as a starting point. Check the source workbook and add your own judgement.
+For quantitative validation, save the original RDM Excel export in the designated submission folder and notify the WEED technical team. Following review and approval, the technical team can import the eligible results and candidate findings into the register.
+
+Users should then review the imported findings, assess their significance and complete the relevant editable fields. Imported evidence fields are protected. The light-blue **Confidence**, **Severity**, **Action required?**, **Suggested action** and **Date** fields are for user review; an import may prefill **Action required?** and **Suggested action** as a starting point. Check the source workbook and add your own judgement. The register looks up **Country**, **Model** and **Context key** from the Assessment ID; the technical team assigns the **Finding ID**.
 
 | Field / column | Open the Findings column|
 | --- | --- | 
@@ -118,23 +118,30 @@ An approved import can add candidate findings from a confusion matrix. Imported 
 | **Evidence link** | [Open column N](https://docs.google.com/spreadsheets/d/1HfxkSCN03wiaF6ovjMcJL-lP-BW0GjPq0HjonPsWIrs/edit#gid=415791595&range=N4) |
 | **Confidence**, **Severity**, **Action required?**, **Suggested action**, **Date** | [Open columns O–S](https://docs.google.com/spreadsheets/d/1HfxkSCN03wiaF6ovjMcJL-lP-BW0GjPq0HjonPsWIrs/edit#gid=415791595&range=O4:S4) |
 
-| Field / column | How to fill it in
+| Field / column | How to fill it in |
 | --- | --- |
-|**Assessment ID**| Use Assessment ID from the Assessment Register, either select an option form the dropdwon menu ![finding_register_assessment_id_fillin_instructions](../images/map_assessment/register/findings/finding_register_assessment_id_fillin_instructions.png) or type in the context and select the one assessed ![finding_register_assessment_id_fillin_instructions_2](../images/map_assessment/register/findings/finding_register_assessment_id_fillin_instructions_2.png)
-| **Scope**,**Level**,**Expected ecosystem code**,**Mapped ecosystem code**,**Issue category**,**Location / boundary link**, Description / expected result, **Method**, **Evidence link**| Automatically filled in when the confusion matrix is imported, otherwise select an option from the dropdown-menu|
-|**Confidence**, **Severity**, **Action required?**, **Suggested action**, **Date** | Always require User input |
+| **Assessment ID** | Select the existing Assessment ID for the context and model you assessed. |
+| **Scope**, **Level**, **Expected ecosystem code**, **Mapped ecosystem code**, **Issue category**, **Location / boundary link**, **Description / expected result**, **Method**, **Evidence link** | Enter these fields for a manual finding. An eligible approved import may add candidate values for review. Use dropdowns where provided. |
+| **Confidence**, **Severity**, **Action required?**, **Suggested action**, **Date** | User review and input fields; some may be prefilled by an approved import. |
+
+![Assessment ID dropdown in the Findings sheet](../images/map_assessment/register/findings/finding_register_assessment_id_fillin_instructions.png)
+
+*Findings: select the existing Assessment ID for the context and model you assessed.*
+
+![Assessment ID dropdown filtered by context in the Findings sheet](../images/map_assessment/register/findings/finding_register_assessment_id_fillin_instructions_2.png)
+
+*Findings: type part of a context label in the dropdown to locate the corresponding Assessment ID.*
 
 
-
-![Finding_register_dropdown_menu_fillin_instructions] (../images/map_assessment/register/findings/finding_register_dropdown_menu_fillin_instructions.png)
+![Findings sheet dropdown menu](../images/map_assessment/register/findings/finding_register_dropdown_menu_fillin_instructions.png)
 
 ![Findings sheet with editable review fields](../images/map_assessment/register/findings_sheet_overview.png)
 
 *Findings sheet: the light-blue review fields are outlined; imported evidence fields remain protected.*
 
-<!-- Publication review: this source capture includes example finding IDs, evidence links and imported values. Replace with a sanitized authentic capture before publishing. -->
+<!-- Publication review: Findings screenshots show example Assessment IDs, RDM run identifiers and Drive/Sheets evidence URLs. Replace the embedded captures with sanitized authentic screenshots before publication. -->
 
-## Submit and review quantitative results (request import of connfusion matrix)
+## Submit and review quantitative results (request import of a confusion matrix)
 
 Keep each original RDM Excel export unchanged and retain its original filename. Use a separate working copy for analysis. Submit the workbook through the current route agreed with the WEED technical team, and identify the related **Assessment ID** and **RDM run ID** or exact filename. Flag any uncertainty about the match.
 
@@ -144,7 +151,7 @@ The technical team checks the workbook, confirms the assessment match and carrie
 
 *Quantitative results sheet: review imported run metadata and metrics here; this sheet is protected, and user interpretations belong in the Assessment register.*
 
-<!-- Publication review: this source capture includes a run ID, example assessment identifiers and reference data metadata. Replace with a sanitized authentic capture before publishing. -->
+<!-- Publication review: the Quantitative results screenshot shows a run ID, example assessment identifiers and reference-data metadata. Replace it with a sanitized authentic screenshot before publication. -->
 
 ## Propose a reference data review
 
@@ -165,7 +172,7 @@ For an eligible **Onsite** import with identifiable disagreements, the importer 
 
 *Reference review sheet: proposed label and proposed action are editable; status and RDM update date are managed.*
 
-<!-- Publication review: this source capture includes point identifiers, evidence links and imported review details. Replace with a sanitized authentic capture before publishing. -->
+<!-- Publication review: the Reference review screenshot shows point identifiers and evidence URLs. Replace it with a sanitized authentic screenshot before publication. -->
 
 ## Review progress and follow up
 
