@@ -45,7 +45,17 @@ In the expanded country menu, select its overview under **Context at national sc
 
 ![Annotated Cameroon overview with a red uncomputed priority area and two shades of green for computed areas](../images/aries_app_use/country_overview/5.%20priority_areas_computed_overview_legend.png)
 
-*Read the coverage legend for the model. In this example, red shows a priority area still to be computed.*
+*Read the coverage legend for the selected model. Red shows a priority area whose result has not yet been computed; the green shades show computed coverage.*
+
+The tile colours indicate both computation status and whether an area is a priority context:
+
+- **Red tiles** are already selectable Areas of Interest (AOIs), but results for the selected model are not computed yet. Selecting the model result for one of these areas starts a background computation called a **Slow Request**. The result becomes available in the application after the computation finishes.
+- **Dark green tiles** have computed results and are available as observable AOIs in the application.
+- **Light green tiles** have computed results but are not designated as priority areas, so they are not available as selectable observable contexts in the application.
+
+![Philippines 2024 Machine Learning country overview showing red uncomputed priority AOIs and green computed coverage](../images/aries_app_use/country_overview/8.%20areas_computed_overview.png)
+
+*In this Philippines example, red tiles are selectable but still need computation, dark green tiles are computed and observable, and light green tiles have results but are not selectable priority contexts.*
 
 </details>
 

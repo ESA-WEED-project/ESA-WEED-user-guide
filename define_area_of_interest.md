@@ -14,6 +14,18 @@ You can check which AOIs are observables through the WEED application or in [the
 This project contains, for each country, the areas of interest and the global reference data available for each country
 <img width="960" height="564" alt="image" src="https://github.com/user-attachments/assets/b4726402-1367-44e8-b640-840d9b87803c" />
 
+### Read computation status in the country overview
+
+The country overview distinguishes priority areas by computation status:
+
+- **Red tiles** are priority areas that are already available to select in the WEED application, but their results have not yet been computed. Selecting the model result for one of these areas starts a background computation called a **Slow Request**. When it finishes, the result becomes available to view in the application.
+- **Dark green tiles** have computed results and are available as observable areas in the application.
+- **Light green tiles** have computed results but are not designated as priority areas, so they are not available as selectable observable contexts in the application.
+
+![Example of the Philippines 2024 Machine Learning country overview showing red uncomputed priority areas and green computed coverage](images/aries_app_use/country_overview/8.%20areas_computed_overview.png)
+
+*Example country overview: red marks selectable priority areas awaiting computation; dark green marks computed priority areas available to observe; light green marks computed areas that are not priority contexts.*
+
 
 
 ## 1. Choose the easiest method
