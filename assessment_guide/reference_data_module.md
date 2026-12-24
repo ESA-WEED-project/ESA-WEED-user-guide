@@ -22,7 +22,13 @@ The RDM is designed to upload, store and visualize reference data for global eco
 
 Open the Reference Data Module and follow the current sign-in process. Open **Validation**. [Open the Reference Data Module](https://weed-rdm.iiasa.ac.at/).
 
-<!-- Screenshot pending: ../images/map_assessment/rdm/rdm_navigation_current.png. Show the sign-in or signed-in Validation navigation for the intended user access, with account details hidden. -->
+![Reference Data Module home page with the sign-in control and Get Started link](../images/map_assessment/rdm/rdm_home.png)
+
+*Open the RDM and sign in using the current access process.*
+
+![RDM navigation with the Validation tab highlighted](../images/map_assessment/rdm/rdm_validation_tab.png)
+
+*Open **Validation** from the top navigation.*
 
 ## Configure the validation
 
@@ -31,7 +37,9 @@ Open the Reference Data Module and follow the current sign-in process. Open **Va
 3. Choose the **Validation Method** agreed for your assessment and record the selected option, **Onsite** or **Offsite**. Check with the WEED technical team if you are unsure which to use. Onsite is the default, if there are no or few overlapping points, please select offsite.
 4. Check the selected TIF footprints and file count. Verify the map year and version against the WEED product using the available map metadata and file names. Keep the validation boundary, selected footprints and the scope documented in the run with your evidence. Ask the team to confirm the scope or product if either is unclear.
 
-<!-- Screenshot pending: ../images/map_assessment/rdm/rdm_assessment_validation.png. -->
+![RDM validation configuration showing ecosystem model, typology, validation method, map tiles and the selected area](../images/map_assessment/rdm/rdm_validation_settings.png)
+
+*Check the model, typology, method and selected map footprints before generating the confusion matrix.*
 
 ## Generate and download the result
 
@@ -39,10 +47,30 @@ Open the Reference Data Module and follow the current sign-in process. Open **Va
 2. Open **Results** and wait for your run to complete.
 3. Open your completed run and check the area, map files and available reference points. Select **Excel** in the completed run to download the original workbook. Keep the file and its original filename for submission. Use a separate working copy for calculations or filters.
 
+![RDM validation page with Generate Confusion Matrix highlighted](../images/map_assessment/rdm/rdm_generate_matrix.png)
+
+*Start the validation run after confirming its configuration.*
+
+![RDM validation page showing a confusion matrix job in progress](../images/map_assessment/rdm/rdm_processing.png)
+
+*A processing message appears while the RDM creates the confusion matrix. Wait for the run to complete before downloading its workbook.*
+
+![RDM Results page showing a completed validation run and its map area](../images/map_assessment/rdm/rdm_results.png)
+
+*Open the completed run to inspect its area, map layers and validation points.*
+
+![Excel download button in a completed RDM result](../images/map_assessment/rdm/rdm_download_excel.png)
+
+*Select **Excel** to download the original result workbook.*
+
 
 ## Understand the Excel workbook
 
 The example Excel export contains five worksheets:
+
+![Example RDM confusion matrix workbook open on the Level3Results worksheet](../images/map_assessment/rdm/rdm_excel_example.png)
+
+*The workbook contains confusion matrices and accuracy summaries for multiple hierarchical levels, plus an InputData worksheet.*
 
 | Worksheet | Contents |
 | --- | --- |
@@ -151,5 +179,9 @@ Use independent evidence to assess a suspect point. Check its location, ecosyste
 
 The WEED technical team can advise on RDM permissions and coordinate corrections or contributions. If you have data to contribute, describe its source, dates, typology, coverage and suitability for validation. A proposal entered in the register records a review request. Applying a change in RDM and incorporating it into a validation dataset are separate steps coordinated by the team.
 
-<!-- Screenshot pending: ../images/map_assessment/rdm/rdm_reference_point.png -->
+![RDM Data page showing User Collections and the Upload New control](../images/map_assessment/rdm/rdm_upload_dataset.png)
+
+*The **Data** page shows user collections and the **Upload New** control. Coordinate a proposed contribution with the WEED technical team before uploading data for validation.*
+
+<!-- Screenshot pending: ../images/map_assessment/rdm/rdm_reference_point.png. A screenshot showing an individual reference point being inspected is still needed. -->
 
